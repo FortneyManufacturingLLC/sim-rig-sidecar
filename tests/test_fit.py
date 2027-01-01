@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Fit, clearance, motion-envelope, rack and mass checks for the Sim-Rig-Sidecar (concept v0.4)."""
+"""Fit, clearance, motion-envelope, rack and mass checks for the Sim-Rig-Sidecar (concept v0.5)."""
 from __future__ import annotations
 
 import pytest
@@ -9,9 +9,12 @@ from sim_rig_sidecar.fit import (
     FitReport,
     check_sidecar,
     estimate_mass_kg,
+    shelf_rail_bearing_mm,
+    shelf_rail_bolt_overlap_mm,
     sidecar_boxes_world,
     slide_rail_bearing_mm,
     slide_rail_bolt_overlap_mm,
+    slide_rail_mid_overlap_mm,
 )
 from sim_rig_sidecar.params import (
     RIG_CHASSIS_LEFT_X_MM,
@@ -27,8 +30,10 @@ from sim_rig_sidecar.params import (
 SPEC_CHECKS = [
     "long_rails",
     "end_frames",
+    "mid_uprights",
     "rack_19inch",
-    "rack_rails",
+    "rack_plate",
+    "shelf_rails",
     "monitor_clearance",
     "rig_motion_clearance",
     "pc_inside_at_top",
@@ -55,45 +60,52 @@ def test_spec_checks_all_pass():
 def test_report_numbers():
     report = check_sidecar(SIDECAR).to_dict()
     dims = report["dimensions_mm"]
-    assert dims["sidecar_frame"] == pytest.approx([596.9, 1381.76, 685.8])
-    assert dims["sidecar_with_plexi"] == pytest.approx([602.9, 1384.76, 685.8])
-    assert dims["sidecar_with_torrent"] == pytest.approx([602.9, 1384.76, 685.8])
-    assert dims["world_min"] == pytest.approx([-938.4, 148.24, -220.0])
+    assert dims["sidecar_frame"] == pytest.approx([609.6, 1381.76, 685.8])
+    assert dims["sidecar_with_plexi"] == pytest.approx([615.6, 1384.76, 685.8])
+    assert dims["sidecar_with_torrent"] == pytest.approx([615.6, 1384.76, 685.8])
+    assert dims["world_min"] == pytest.approx([-951.1, 145.065, -220.0])
     assert dims["world_max"] == pytest.approx([-335.5, 1533.0, 465.8])
-    assert dims["torrent_world"][0] == pytest.approx([-893.95, 986.0, 185.7])
-    assert dims["torrent_world"][1] == pytest.approx([-379.95, 1530.0, 427.7])
+    assert dims["torrent_world"][0] == pytest.approx([-900.3, 986.0, 185.7])
+    assert dims["torrent_world"][1] == pytest.approx([-386.3, 1530.0, 427.7])
     assert dims["pc_top_z"] == pytest.approx([647.7])
     assert dims["pc_top_below_frame_top"] == pytest.approx([38.1])
     assert dims["pc_across"] == pytest.approx([514.0])  # feet removed
-    assert dims["front_opening"] == pytest.approx([520.7, 609.6])
-    assert dims["front_side_clearance"] == pytest.approx([3.35])
+    assert dims["front_opening"] == pytest.approx([533.4, 609.6])
+    assert dims["front_side_clearance"] == pytest.approx([9.7])
     assert dims["rack_to_pc_gap"] == pytest.approx([0.0])  # rack bay flush against the PC
     assert dims["rack_clear_opening"] == pytest.approx([450.0])
-    assert dims["rack_rail_beam_overlap"] == pytest.approx([15.45], abs=1e-6)
+    assert dims["rack_depth"] == pytest.approx([840.935])
+    assert dims["rack_frame_depth"] == pytest.approx([761.56])
+    assert dims["rack_plate_thickness"] == pytest.approx([3.175])
+    assert dims["mid_upright_centre_y"] == pytest.approx([690.88])
+    assert dims["mid_upright_len"] == pytest.approx([533.4])
     assert dims["rig_swept_left_x"] == pytest.approx([-325.5])
     assert dims["rig_motion_clearance"] == pytest.approx([10.0])
     assert dims["static_clearance_to_platform"] == pytest.approx([75.5])
     assert dims["static_clearance_to_chassis"] == pytest.approx([295.5])
     assert dims["clearance_to_arm"] == pytest.approx([554.2])  # 1020 - 465.8
     assert dims["clearance_to_monitor_hardware"] == pytest.approx([411.8])  # 877.6 - 465.8
-    assert report["cut_list"] == {"1229.36": 4, "596.9": 4, "609.6": 4}
+    assert report["cut_list"] == {"1229.36": 4, "609.6": 8, "533.4": 2}
     rack = report["rack"]
     assert rack["units"] == 12
     assert rack["hole_columns_mm"] == pytest.approx(465.1248)
     assert rack["u_space_mm"] == pytest.approx(533.4)
-    assert rack["depth_mm"] == pytest.approx(761.56)  # 30.0 in, back end frame to PC
-    assert rack["hole_columns_x_mm"] == pytest.approx([65.8876, 531.0124])
+    assert rack["depth_mm"] == pytest.approx(840.935)
+    assert rack["frame_bay_depth_mm"] == pytest.approx(761.56)
+    assert rack["hole_columns_x_mm"] == pytest.approx([72.2376, 537.3624])
     assert rack["depth_mm_z"] == pytest.approx([76.2, 609.6])
-    assert rack["rack_y_mm"] == pytest.approx([76.2, 837.76])
+    assert rack["rack_y_mm"] == pytest.approx([-3.175, 837.76])
     assert rack["clear_opening_mm"] == pytest.approx(450.0)
-    assert rack["rail_size_mm"] == pytest.approx(50.8)
-    assert rack["rail_thickness_mm"] == pytest.approx(3.175)
-    assert rack["rail_length_mm"] == pytest.approx(533.4)
-    assert rack["rail_holes"] == 36
-    assert rack["rail_hole_mm"] == pytest.approx(9.5)
-    assert rack["rail_hole_x_from_bend_mm"] == pytest.approx(43.2376)
-    assert rack["rail_beam_overlap_mm"] == pytest.approx(15.45, abs=1e-6)
-    assert rack["back_opening_mm"] == pytest.approx([520.7, 609.6])
+    assert rack["opening_mm"] == pytest.approx([450.0, 533.4])
+    assert rack["plate_outer_mm"] == pytest.approx([609.6, 685.8])
+    assert rack["plate_thickness_mm"] == pytest.approx(3.175)
+    assert rack["plate_holes"] == 72  # 36 per side, 3 per U per column
+    assert rack["hole_mm"] == pytest.approx(9.5)
+    assert rack["plate_bolt_holes"] == 16
+    assert rack["plate_bolt_hole_mm"] == pytest.approx(6.6)
+    assert rack["back_opening_mm"] == pytest.approx([533.4, 609.6])
+    assert rack["shelf_top_z_mm"] == pytest.approx(120.65)
+    assert rack["shelf_bearing_mm"] == pytest.approx([9.1, 9.1])
     assert report["mass_estimate_kg"]["torrent_kg"] == pytest.approx(11.1)
 
 
@@ -111,7 +123,7 @@ def test_rig_clearance_checks_pass_against_the_real_sim_rig(rig_bodies):
     assert "left monitor arm X -580.73..-142.32 Z 1020..1100" in ref.detail
     assert "room floor Z = -220" in ref.detail
     assert len(rig_bodies) == 143
-    # swept envelope: leftmost reach -325.25 mm (vertex check) vs reference -325.5 mm
+    # swept envelope: leftmost reach ~-325.25 mm (vertex check) vs reference -325.5 mm
     assert "leftmost reach X = -325." in swept.detail
     assert "rs-vertical-actuator-front-left" in swept.detail
     assert "swept clearance 10." in swept.detail
@@ -130,49 +142,59 @@ def test_layout_boxes_cover_every_part():
     assert sum(n.startswith("long-rail-") for n in names) == 4
     assert sum(n.startswith("end-") and "horizontal" in n for n in names) == 4
     assert sum(n.startswith("end-") and "vertical" in n for n in names) == 4
-    assert sum(n.startswith("rack-rail-") for n in names) == 4
-    assert not any("rack-post" in n or "rack-top-rail" in n or "rack-bottom-rail" in n for n in names)
+    assert sum(n.startswith("mid-upright-") for n in names) == 2
+    assert names.count("rack-plate-rear") == 1
+    assert sum(n.startswith("shelf-rail-") for n in names) == 2
     assert sum(n.startswith("slide-rail-") for n in names) == 2
     assert "torrent" in names and "plexi-front-lower" in names
-    assert len(boxes) == 22  # 12 frame + 4 rack rails + 3 plexi + 2 slide rails + PC
+    assert len(boxes) == 23  # 14 frame + 1 rack plate + 2 shelf rails + 3 plexi + 2 slide rails + PC
     for name, lo, hi in boxes:
         assert hi[2] <= 465.8 + 1e-6
         assert lo[2] >= -220.0 - 1e-6
 
 
-def test_rack_rail_boxes_are_flush_and_disjoint():
+def test_plate_shelf_and_mid_upright_boxes():
     boxes = {b[0]: (b[1], b[2]) for b in sidecar_boxes_world(SIDECAR)}
-    oy, oz = SIDECAR.world_origin_mm[1:]
-    back_left = boxes["rack-rail-back-left"]
-    assert back_left[0][0] == pytest.approx(-935.4 + 22.65)  # 15.45 mm onto the left long beam
-    assert back_left[1][0] == pytest.approx(-935.4 + 73.45)  # 450 mm opening inboard edge
-    assert back_left[0][1] == pytest.approx(oy + 76.2)  # flush with back end-frame inner face
-    assert back_left[1][1] == pytest.approx(oy + 76.2 + 50.8)
-    back_right = boxes["rack-rail-back-right"]
-    assert back_right[0][0] == pytest.approx(-935.4 + 523.45)
-    assert back_right[1][0] == pytest.approx(-935.4 + 574.25)
-    pc_left = boxes["rack-rail-pc-left"]
-    assert pc_left[1][1] == pytest.approx(oy + 837.76)  # flush with the PC inner face
-    assert pc_left[0][1] == pytest.approx(oy + 837.76 - 50.8)
-    for name in ("rack-rail-back-left", "rack-rail-back-right", "rack-rail-pc-left", "rack-rail-pc-right"):
-        lo, hi = boxes[name]
-        assert lo[2] == pytest.approx(oz + 76.2)
-        assert hi[2] == pytest.approx(oz + 609.6)
+    ox, oy, oz = SIDECAR.world_origin_mm
+    plate = boxes["rack-plate-rear"]
+    assert plate[0] == pytest.approx((ox + 0.0, oy - 3.175, oz + 0.0))
+    assert plate[1] == pytest.approx((ox + 609.6, oy, oz + 685.8))
+    for side, (x0, x1) in (("left", (38.1, 88.9)), ("right", (520.7, 571.5))):
+        shelf = boxes[f"shelf-rail-{side}"]
+        assert shelf[0] == pytest.approx((ox + x0, oy, oz + 69.85))
+        assert shelf[1] == pytest.approx((ox + x1, oy + 1381.76, oz + 120.65))
+        slide = boxes[f"slide-rail-{side}"]
+        assert slide[0] == pytest.approx((ox + x0, oy + 652.78, oz + 354.9))
+        assert slide[1] == pytest.approx((ox + x1, oy + 1381.76, oz + 405.7))
+        mid = boxes[f"mid-upright-{side}"]
+        assert mid[0][1] == pytest.approx(oy + 652.78)
+        assert mid[1][1] == pytest.approx(oy + 728.98)
+        assert mid[0][2] == pytest.approx(oz + 76.2)
+        assert mid[1][2] == pytest.approx(oz + 609.6)
 
 
-def test_slide_rail_helpers():
-    assert slide_rail_bearing_mm(SIDECAR) == pytest.approx((47.45, 47.45))
+def test_slide_and_shelf_rail_helpers():
+    assert slide_rail_bearing_mm(SIDECAR) == pytest.approx((41.1, 41.1))
     assert slide_rail_bolt_overlap_mm(SIDECAR) == pytest.approx(1381.76 - 1305.56)  # 76.2 mm
+    assert slide_rail_mid_overlap_mm(SIDECAR) == pytest.approx(728.98 - 652.78)  # 76.2 mm
+    assert shelf_rail_bolt_overlap_mm(SIDECAR) == pytest.approx(728.98 - 652.78)  # 76.2 mm
+    assert shelf_rail_bearing_mm(SIDECAR) == pytest.approx((9.1, 9.1))
 
 
 def test_rules_fail_when_violated():
     assert _errors(SidecarSpec(rig_motion_clearance_mm=2.0)) == {"rig_motion_clearance"}
 
     narrow = _errors(SidecarSpec(width_mm=22.5 * 25.4))
-    assert {"end_frames", "pc_inside_at_top", "pc_slides_out_front"} <= narrow
+    assert {"long_rails", "end_frames", "pc_inside_at_top", "pc_slides_out_front"} <= narrow
 
     feet = _errors(SidecarSpec(pc_feet_installed=True))
-    assert {"pc_inside_at_top", "pc_slides_out_front"} <= feet
+    assert "pc_slides_out_front" in feet  # 530 mm PC only 1.7 mm/side < 3.0 mm rule
+
+    low_shelf = _errors(SidecarSpec(shelf_rail_top_z_mm=60.0))
+    assert "shelf_rails" in low_shelf  # dangling below the rack (and into the frame)
+
+    thin_plate = _errors(SidecarSpec(rack_plate_mm=1.0))
+    assert "rack_plate" in thin_plate  # also shifts the rack depth check
 
     short_rail = _errors(SidecarSpec(long_rail_mm=1200.0))
     assert "long_rails" in short_rail
@@ -181,13 +203,13 @@ def test_rules_fail_when_violated():
     assert {"pc_inside_at_top", "pc_slides_out_front"} <= low_pc
 
     not_flush = _errors(SidecarSpec(pc_rear_flush=False))
-    assert {"pc_inside_at_top", "pc_slide_rails", "rack_19inch", "rack_rails"} <= not_flush
+    assert {"pc_inside_at_top", "pc_slide_rails", "rack_19inch"} <= not_flush
 
     short_rack = _errors(SidecarSpec(rack_units=6))
-    assert {"end_frames", "rack_19inch", "rack_rails"} <= short_rack
+    assert {"end_frames", "mid_uprights", "rack_19inch"} <= short_rack
 
     stub_rails = _errors(SidecarSpec(slide_rail_len_mm=400.0))
-    assert stub_rails == {"pc_slide_rails"}
+    assert "pc_slide_rails" in stub_rails  # no longer reaches the mid uprights
 
     tall_front = _errors(SidecarSpec(plexi_front_z_mm=(40.0, 500.0)))
     assert tall_front == {"pc_slides_out_front", "plexi_mounting"}
@@ -205,29 +227,38 @@ def test_spec_validation_raises():
     with pytest.raises(ValueError):
         check_sidecar(SidecarSpec(plexi_mm=0.0))
     with pytest.raises(ValueError):
-        check_sidecar(SidecarSpec(rack_rail_size_mm=2.0))
+        check_sidecar(SidecarSpec(rack_plate_mm=0.0))
     with pytest.raises(ValueError):
         check_sidecar(SidecarSpec(rack_clear_opening_mm=500.0))
+    with pytest.raises(ValueError):
+        check_sidecar(SidecarSpec(shelf_rail_size_mm=2.0))
 
 
 def test_mass_estimate_breakdown():
     mass = estimate_mass_kg(SIDECAR)
     assert set(mass) == {
         "extrusions_kg",
-        "rack_rails_kg",
+        "rack_plate_kg",
+        "shelf_rails_kg",
         "plexi_kg",
         "slide_rails_kg",
         "torrent_kg",
         "sidecar_kg",
         "total_kg",
     }
-    assert mass["extrusions_kg"] == pytest.approx(49.96, abs=0.3)  # 9.743 m at ~5.13 kg/m
-    assert mass["rack_rails_kg"] == pytest.approx(1.69, abs=0.05)  # 4 x 2x2x1/8 angle, 533.4 mm
-    assert mass["plexi_kg"] == pytest.approx(6.89, abs=0.2)
-    assert mass["slide_rails_kg"] == pytest.approx(0.92, abs=0.05)
+    assert mass["extrusions_kg"] == pytest.approx(55.69, abs=0.3)  # 10.861 m at ~5.13 kg/m
+    assert mass["rack_plate_kg"] == pytest.approx(1.47, abs=0.05)  # 1/8" Al plate, 609.6 x 685.8
+    assert mass["shelf_rails_kg"] == pytest.approx(2.33, abs=0.05)  # 2 x 2" angle, 54.4"
+    assert mass["plexi_kg"] == pytest.approx(6.90, abs=0.2)
+    assert mass["slide_rails_kg"] == pytest.approx(1.23, abs=0.05)  # 2 x 2" angle, 28.7"
     assert mass["torrent_kg"] == pytest.approx(11.1)
     assert mass["sidecar_kg"] == pytest.approx(
-        mass["extrusions_kg"] + mass["rack_rails_kg"] + mass["plexi_kg"] + mass["slide_rails_kg"], abs=0.03
+        mass["extrusions_kg"]
+        + mass["rack_plate_kg"]
+        + mass["shelf_rails_kg"]
+        + mass["plexi_kg"]
+        + mass["slide_rails_kg"],
+        abs=0.03,
     )
     assert mass["total_kg"] == pytest.approx(mass["sidecar_kg"] + mass["torrent_kg"], abs=0.03)
-    assert mass["total_kg"] == pytest.approx(70.55, abs=0.5)
+    assert mass["total_kg"] == pytest.approx(78.72, abs=0.5)

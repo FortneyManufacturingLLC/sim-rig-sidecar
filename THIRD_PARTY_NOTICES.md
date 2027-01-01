@@ -22,10 +22,11 @@ not bundled here:
 ## Product information
 
 The sidecar uses generic 15-series 1530 T-slot extrusion (1.5" x 3.0"), 3 mm
-clear plexiglass sheet, 2" x 2" x 1/8" aluminium angle (both the PC slide
-rails and the rack rails), EIA-310 19-inch rack dimensions (1U = 44.45 mm,
-18.312" hole columns) and standard 1/4"-20 / M6 fasteners. The Torrent TG
-reference is seated with its four screw-in feet omitted. The section in
+clear plexiglass sheet, 2" x 2" x 1/8" aluminium angle (PC slide rails and
+server shelf rails), 1/8" laser-cut aluminium plate (rear rack plate),
+EIA-310 19-inch rack dimensions (1U = 44.45 mm, 18.312" hole columns) and
+standard 1/4"-20 / M6 fasteners. The Torrent TG reference is seated with its
+four screw-in feet omitted. The section in
 `src/sim_rig_sidecar/profiles.py` is a first-party parametric simplification,
 not a vendor profile drawing. No vendor CAD, photos or manuals are
 redistributed here.

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Checks for the interactive hardware-viewer asset, manifest and exports (v0.3)."""
+"""Checks for the interactive hardware-viewer asset, manifest and exports (v0.5)."""
 from __future__ import annotations
 
 import json
@@ -17,7 +17,8 @@ MODELS = ROOT / "models"
 NODES = (
     "sim_rig",
     "sidecar_frame",
-    "rack_rails",
+    "rack_plate",
+    "shelf_rails",
     "sidecar_plexi",
     "slide_rails",
     "torrent_body",
@@ -26,7 +27,8 @@ NODES = (
 MATERIALS = (
     "sim_rig_reference_grey",
     "aluminium_1530_raw_silver",
-    "rack_rail_angle_raw_silver",
+    "aluminium_plate_raw_silver",
+    "shelf_angle_raw_silver",
     "plexiglass_clear_3mm",
     "aluminium_angle_raw_silver",
     "torrent_charcoal",
@@ -52,17 +54,21 @@ def test_glb_contains_all_nodes_and_materials():
     assert "sim_rig_sidecar" in names
     mats = {m["name"]: m for m in doc["materials"]}
     assert set(mats) == set(MATERIALS)
-    for silver_name in ("aluminium_1530_raw_silver", "aluminium_angle_raw_silver"):
+    for silver_name in (
+        "aluminium_1530_raw_silver",
+        "aluminium_plate_raw_silver",
+        "aluminium_angle_raw_silver",
+        "shelf_angle_raw_silver",
+    ):
         silver = mats[silver_name]["pbrMetallicRoughness"]
         assert silver["metallicFactor"] > 0.8  # raw aluminium
         assert mats[silver_name].get("alphaMode", "OPAQUE") == "OPAQUE"
     assert mats["aluminium_1530_raw_silver"]["pbrMetallicRoughness"]["baseColorFactor"][:3] == pytest.approx(
         [0.72, 0.74, 0.77]
     )
-    rail = mats["rack_rail_angle_raw_silver"]["pbrMetallicRoughness"]
-    assert rail["metallicFactor"] > 0.8
-    assert mats["rack_rail_angle_raw_silver"].get("alphaMode", "OPAQUE") == "OPAQUE"
-    assert rail["baseColorFactor"][:3] == pytest.approx([0.64, 0.66, 0.69])  # same stock as the PC slides
+    assert mats["aluminium_angle_raw_silver"]["pbrMetallicRoughness"]["baseColorFactor"][:3] == pytest.approx(
+        [0.64, 0.66, 0.69]
+    )
     for glass in ("plexiglass_clear_3mm", "torrent_tempered_glass"):
         assert mats[glass]["alphaMode"] == "BLEND"
         assert len(mats[glass]["pbrMetallicRoughness"]["baseColorFactor"]) == 4
@@ -78,7 +84,7 @@ def test_manifest_covers_all_nodes():
         c = controls[f"show_{node}"]
         assert c["type"] == "checkbox" and c["default"] is True and c["label"] and c["section"]
     layers = manifest["layers"]
-    assert len(layers) == len(VIEWER_NODES) == 7
+    assert len(layers) == len(VIEWER_NODES) == 8
     for layer in layers:
         node = layer["node"]
         assert node in VIEWER_NODES
@@ -88,9 +94,10 @@ def test_manifest_covers_all_nodes():
     assert {l["node"] for l in layers} == set(VIEWER_NODES)
     assert manifest["build"]["outputs"] == ["docs/index.html", "exports/sim-rig-sidecar-viewer.html"]
     lead = manifest["page"]["lead_html"]
-    assert "RS ULTIMATE Gen 2" in lead and "12 cuts" in lead
+    assert "RS ULTIMATE Gen 2" in lead and "14 cuts" in lead
     assert "swept envelope" in lead
-    assert "23.5 in wide" in lead and "feet removed" in lead and "aluminium" in lead
+    assert "24 in wide" in lead and "feet removed" in lead and "laser-cut rear rack plate" in lead
+    assert "aluminium angle server shelf rails" in lead
 
 
 def test_presets_are_valid_and_distinct():
@@ -113,22 +120,25 @@ def test_presets_are_valid_and_distinct():
     assert frame["show_sidecar_frame"] is True and frame["show_sim_rig"] is True
     assert not any(
         frame[f"show_{n}"]
-        for n in ("rack_rails", "sidecar_plexi", "slide_rails", "torrent_body", "torrent_glass")
+        for n in ("rack_plate", "shelf_rails", "sidecar_plexi", "slide_rails", "torrent_body", "torrent_glass")
     )
-    assert "12 x 1530" in presets["sidecar-frame"]["label"]
+    assert "14 x 1530" in presets["sidecar-frame"]["label"]
     plexi_off = presets["sidecar-plexi-off"]["controls"]
     assert plexi_off["show_sidecar_plexi"] is False and plexi_off["show_torrent_body"] is True
-    assert plexi_off["show_slide_rails"] is True and plexi_off["show_rack_rails"] is True
+    assert plexi_off["show_slide_rails"] is True and plexi_off["show_rack_plate"] is True
+    assert plexi_off["show_shelf_rails"] is True
     no_torrent = presets["sidecar-no-torrent"]["controls"]
     assert no_torrent["show_torrent_body"] is False and no_torrent["show_torrent_glass"] is False
     assert no_torrent["show_sidecar_plexi"] is True and no_torrent["show_slide_rails"] is True
-    assert no_torrent["show_rack_rails"] is True
+    assert no_torrent["show_rack_plate"] is True and no_torrent["show_shelf_rails"] is True
     assert presets["sidecar-rear-rack"]["view"] == "front"
-    assert presets["sidecar-rear-rack"]["controls"]["show_rack_rails"] is True
+    assert presets["sidecar-rear-rack"]["controls"]["show_rack_plate"] is True
+    assert presets["sidecar-rear-rack"]["controls"]["show_shelf_rails"] is True
     assert presets["sidecar-top-deck"]["view"] == "top"
     assert SIDECAR_NODES == (
         "sidecar_frame",
-        "rack_rails",
+        "rack_plate",
+        "shelf_rails",
         "sidecar_plexi",
         "slide_rails",
         "torrent_body",
@@ -142,7 +152,7 @@ def test_built_viewer_pages_exist():
         assert page.is_file() and page.stat().st_size > 5_000_000
         text = page.read_text(encoding="utf-8", errors="ignore")
         assert "Sidecar" in text
-        assert "slide_rails" in text and "rack_rails" in text
+        assert "slide_rails" in text and "rack_plate" in text and "shelf_rails" in text
 
 
 def test_exports_exist():
@@ -160,46 +170,59 @@ def test_exports_exist():
     assert fit["ok"] is True
     names = [c["name"] for c in fit["checks"]]
     assert names[-3:] == ["rig_reference", "rig_no_overlap", "rig_motion_swept"]
-    assert len(names) == 15
+    assert len(names) == 17
 
     parts = sorted(p.stem for p in (exports / "parts").glob("*.step"))
-    assert len(parts) == 25
+    assert len(parts) == 26
     assert {
         "extrusion-1530-1229.36",
-        "extrusion-1530-596.9",
         "extrusion-1530-609.6",
-        "rack-rail-angle-2x2x1-8-533.4",
+        "extrusion-1530-533.4",
+        "rack-plate-rear-609.6x685.8x3.175",
+        "shelf-rail-angle-2x2x1-8-1381.76",
         "plexi-panel-side-1361.76x630x3",
-        "plexi-panel-front-602.9x355x3",
-        "slide-rail-angle-2x2x1-8-544",
+        "plexi-panel-front-615.6x355x3",
+        "slide-rail-angle-2x2x1-8-728.98",
         "glass-panel",
         "fan-180x38",
     } <= set(parts)
     assert not any(
-        p.startswith(("extrusion-1530-660.4", "extrusion-1530-533.4", "extrusion-1530-584.2"))
+        p.startswith(
+            (
+                "extrusion-1530-660.4",
+                "extrusion-1530-596.9",
+                "rack-rail-angle",
+                "slide-rail-angle-2x2x1-8-544",
+                "plexi-panel-front-602.9",
+            )
+        )
         for p in parts
     )
-    assert "rack-rail-19in-12u-vertical" not in parts and "foot" not in parts
+    assert "foot" not in parts
 
     bom = {row["part_key"]: row for row in json.loads((exports / "bom.json").read_text(encoding="utf-8"))}
     assert bom["extrusion-1530-1229.36"]["qty"] == 4
-    assert bom["extrusion-1530-596.9"]["qty"] == 4
-    assert bom["extrusion-1530-609.6"]["qty"] == 4
-    assert not any(k.startswith(("extrusion-1530-660.4", "extrusion-1530-533.4", "extrusion-1530-584.2")) for k in bom)
+    assert bom["extrusion-1530-609.6"]["qty"] == 8
+    assert bom["extrusion-1530-533.4"]["qty"] == 2
+    assert not any(k.startswith(("extrusion-1530-660.4", "extrusion-1530-596.9")) for k in bom)
     assert "foot" not in bom
-    assert bom["rack-rail-angle-2x2x1-8-533.4"]["qty"] == 4
-    assert bom["rack-rail-angle-2x2x1-8-533.4"]["group"] == "rack_rails"
+    assert bom["rack-plate-rear-609.6x685.8x3.175"]["qty"] == 1
+    assert bom["rack-plate-rear-609.6x685.8x3.175"]["group"] == "rack_plate"
+    assert bom["shelf-rail-angle-2x2x1-8-1381.76"]["qty"] == 2
+    assert bom["shelf-rail-angle-2x2x1-8-1381.76"]["group"] == "shelf_rails"
     assert bom["plexi-panel-side-1361.76x630x3"]["qty"] == 2
-    assert bom["plexi-panel-front-602.9x355x3"]["qty"] == 1
-    assert bom["slide-rail-angle-2x2x1-8-544"]["qty"] == 2
+    assert bom["plexi-panel-front-615.6x355x3"]["qty"] == 1
+    assert bom["slide-rail-angle-2x2x1-8-728.98"]["qty"] == 2
     assert bom["glass-panel"]["qty"] == 2
     assert bom["extrusion-1530-1229.36"]["name"].startswith("15-series 1530 T-slot extrusion, 1229.36 mm")
-    assert bom["slide-rail-angle-2x2x1-8-544"]["name"].startswith("Aluminium angle slide rail")
-    assert bom["rack-rail-angle-2x2x1-8-533.4"]["name"].startswith("Aluminium angle rack rail, 2 in x 2 in x 1/8 in, 12U")
+    assert bom["slide-rail-angle-2x2x1-8-728.98"]["name"].startswith("Aluminium angle slide rail")
+    assert bom["shelf-rail-angle-2x2x1-8-1381.76"]["name"].startswith("Aluminium angle server shelf rail")
+    assert bom["rack-plate-rear-609.6x685.8x3.175"]["name"].startswith("Laser-cut rear rack plate, 1/8 in aluminium")
 
     metrics = json.loads((exports / "metrics.json").read_text(encoding="utf-8"))
-    assert metrics["cut_list_mm"] == {"1229.36": 4, "596.9": 4, "609.6": 4}
-    assert metrics["sidecar"]["solid_count"] == 139  # 12 + 4 + 3 + 2 + 118 (Torrent without 4 feet)
-    assert metrics["frame"]["solid_count"] == 12
-    assert metrics["sidecar"]["size_mm"] == pytest.approx([602.9, 1384.76, 685.8])
+    assert metrics["cut_list_mm"] == {"1229.36": 4, "609.6": 8, "533.4": 2}
+    assert metrics["sidecar"]["solid_count"] == 140  # 14 + 1 + 2 + 3 + 2 + 118
+    assert metrics["frame"]["solid_count"] == 14
+    # with the 3.175 mm rear rack plate and the 3 mm front plexi: 1387.935 mm long
+    assert metrics["sidecar"]["size_mm"] == pytest.approx([615.6, 1387.935, 685.8])
     assert metrics["mass_estimate_kg"]["torrent_kg"] == pytest.approx(11.1)

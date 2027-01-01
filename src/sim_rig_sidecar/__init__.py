@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""Sim-Rig-Sidecar: 1530 sidecar with rear rack, plexi and an internal Torrent deck.
+"""Sim-Rig-Sidecar: 1530 sidecar with rear rack plate, angle shelves, plexi and an internal Torrent bay.
 
 Quick start::
 
@@ -7,9 +7,9 @@ Quick start::
         SIDECAR, check_sidecar, cut_list, build_sidecar_assembly, estimate_mass_kg,
     )
 
-    spec = SIDECAR                                  # 23.5 x 54.4 in footprint, 27 in tall, 12U rack
-    print(cut_list(spec))                           # {1229.36: 4, 596.9: 4, 609.6: 4}: 12-piece 1530 cut list
-    report = check_sidecar(spec)                    # 12 design-rule checks (15 with the full sim-rig bodies)
+    spec = SIDECAR                                  # 24 x 54.4 in footprint, 27 in tall, 12U rack
+    print(cut_list(spec))                           # {1229.36: 4, 609.6: 8, 533.4: 2}: 14-piece 1530 cut list
+    report = check_sidecar(spec)                    # 14 design-rule checks (17 with the full sim-rig bodies)
     model = build_sidecar_assembly(spec)            # sidecar + footless Torrent TG inside at the top (world frame)
 """
 from .fit import (
@@ -17,10 +17,14 @@ from .fit import (
     FitReport,
     check_sidecar,
     estimate_mass_kg,
-    rack_rail_mass_kg,
+    rack_plate_mass_kg,
+    shelf_rail_bearing_mm,
+    shelf_rail_bolt_overlap_mm,
+    shelf_rail_mass_kg,
     sidecar_boxes_world,
     slide_rail_bearing_mm,
     slide_rail_bolt_overlap_mm,
+    slide_rail_mid_overlap_mm,
 )
 from .frame import (
     cut_list,
@@ -78,12 +82,18 @@ from .plexi import (
     side_panel_holes,
 )
 from .profiles import mass_kg_per_m, profile_1530, section_1530
-from .rack_rails import (
-    RACK_RAIL_KEY,
-    build_rack_rail,
-    rack_rail_hole_centres_z,
-    rack_rail_instances,
-    rack_rail_key,
+from .rack_plate import (
+    RACK_PLATE_PREFIX,
+    build_rack_plate,
+    rack_plate_instances,
+    rack_plate_key,
+    rack_plate_square_holes_xz,
+)
+from .shelf_rails import (
+    build_shelf_rail,
+    shelf_rail_instances,
+    shelf_rail_key,
+    shelf_rail_section_pts,
 )
 from .slide_rails import (
     build_slide_rail,
@@ -107,7 +117,7 @@ __all__ = [
     "NEUTRAL",
     "PROFILE_LONG_MM",
     "PROFILE_SHORT_MM",
-    "RACK_RAIL_KEY",
+    "RACK_PLATE_PREFIX",
     "RIG_CHASSIS_LEFT_X_MM",
     "RIG_FLOOR_Z_MM",
     "RIG_FRONT_Y_MM",
@@ -127,7 +137,8 @@ __all__ = [
     "bom",
     "bom_from_instances",
     "build_front_panel",
-    "build_rack_rail",
+    "build_rack_plate",
+    "build_shelf_rail",
     "build_side_panel",
     "build_sidecar_assembly",
     "build_sidecar_frame_assembly",
@@ -147,12 +158,18 @@ __all__ = [
     "plexi_instances",
     "pose_feasible",
     "profile_1530",
-    "rack_rail_hole_centres_z",
-    "rack_rail_instances",
-    "rack_rail_key",
-    "rack_rail_mass_kg",
+    "rack_plate_instances",
+    "rack_plate_key",
+    "rack_plate_mass_kg",
+    "rack_plate_square_holes_xz",
     "rig_points",
     "section_1530",
+    "shelf_rail_bearing_mm",
+    "shelf_rail_bolt_overlap_mm",
+    "shelf_rail_instances",
+    "shelf_rail_key",
+    "shelf_rail_mass_kg",
+    "shelf_rail_section_pts",
     "side_panel_holes",
     "sidecar_boxes_world",
     "sidecar_instances_local",
@@ -161,6 +178,7 @@ __all__ = [
     "slide_rail_bolt_overlap_mm",
     "slide_rail_instances",
     "slide_rail_key",
+    "slide_rail_mid_overlap_mm",
     "slide_rail_section_pts",
     "strokes",
     "swept_envelope",

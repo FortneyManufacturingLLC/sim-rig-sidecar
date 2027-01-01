@@ -1,23 +1,33 @@
 {
   "checks": [
     {
-      "detail": "4 x 1530 x 1229.36 mm (48.4 in) left/right beams, 38.1 mm (1.5 in) wide x 76.2 mm (3.0 in) tall, butted between the front and back end frames; overall length 1381.76 mm (54.4 in); single 1530 cut list = 12 pieces (4 x 48.4, 4 x 23.5, 4 x 24.0 in), 9.743 m",
+      "detail": "4 x 1530 x 1229.36 mm (48.4 in) left/right beams, 38.1 mm (1.5 in) wide x 76.2 mm (3.0 in) tall, butted between the front and back end frames; overall length 1381.76 mm (54.4 in); complete 1530 cut list = 14 pieces: 4 x 48.4 in, 8 x 24.0 in (4 end-frame horizontals + 4 corner verticals), 2 x 21.0 in (mid uprights), 10.861 m",
       "name": "long_rails",
       "ok": true
     },
     {
-      "detail": "front + back end frames each: 2 horizontals 596.9 mm (23.5 in) x 38.1 mm tall x 76.2 mm deep + 2 verticals 609.6 mm (24.0 in) x 38.1 mm wide butted between them -> a 1.5 in bezel all the way around; clear width between the verticals 520.7 mm (20.5 in)",
+      "detail": "front + back end frames each: 2 horizontals 609.6 mm (24.0 in) x 38.1 mm tall x 76.2 mm deep + 2 verticals 609.6 mm (24.0 in, same stock length) x 38.1 mm wide butted between them -> a 1.5 in bezel all the way around; clear width between the uprights 533.4 mm (21.0 in) -> a standard 24 in board fits on top as a table top",
       "name": "end_frames",
       "ok": true
     },
     {
-      "detail": "12U (U space 533.4 mm) between the bottom long beams (top Z 76.2) and top long beams (underside Z 609.6); EIA hole columns 465.1248 mm (18.312 in) apart at local X 65.8876 / 531.0124; no separate rack rails or extra 1530 members; bay Y 76.2..837.76 = 761.56 mm (30.0 in) from the back end-frame inner face flush to the PC inner face; back opening 520.7 x 609.6 mm; 19 in equipment panel 482.6 mm fits with 19.05 mm each side",
+      "detail": "2 x 1530 x 533.4 mm (21.0 in = 12U) mid uprights, 1.5 in wide x 3.0 in deep, centred half way along the sidecar at Y 690.88 mm (Y 652.78..728.98), X 0..38.1 and 571.5..609.6, butted between the bottom long beams (top Z 76.2) and top long beams (underside Z 609.6); inner faces give the mid bolt station: 76.2 mm overlap for the shelf rails and 76.2 mm for the PC slide rails",
+      "name": "mid_uprights",
+      "ok": true
+    },
+    {
+      "detail": "12U (U space 533.4 mm) between the bottom long beams (top Z 76.2) and top long beams (underside Z 609.6); EIA hole columns 465.1248 mm (18.312 in) apart at local X 72.2376 / 537.3624 on the rear plate; mounting face Y -3.175 (plate rear face) to the PC inner face Y 837.76 = 840.935 mm (33.11 in) usable depth (frame bay behind the plate 761.56 mm = 30.0 in); back opening 533.4 x 609.6 mm takes a 19 in panel (482.6 mm) with 25.4 mm each side; plate cutout 450 mm wide = standard 19 in clear opening",
       "name": "rack_19inch",
       "ok": true
     },
     {
-      "detail": "4 aluminium angle rack rails (rack-rail-angle-2x2x1-8-533.4): 2 x 2 x 1/8 in angle cut to 533.4 mm (12U, Z 76.2..609.6), 36 x 9.5 mm square cage-nut holes per rail on the EIA 3-per-U pattern at local X 65.8876 / 531.0124 (43.2376 mm from the bend, 2.81 mm material inboard of the hole); clear opening between the left/right hole legs 450 mm (450 mm); each rail overlaps the bottom/top long beams by 15.45 mm in X (X 22.65..73.45 and 523.45..574.25); back pair flush with the back end-frame inner face (Y 76.2), PC-side pair flush with the PC inner face (Y 837.76)",
-      "name": "rack_rails",
+      "detail": "flat laser-cut rear rack plate (rack-plate-rear-609.6x685.8x3.175): 3.175 mm (1/8 in) aluminium, 609.6 x 685.8 mm, bolted onto the back face of the rear end frame (Y -3.175..0) with 16 x O6.6 holes on the slot centres of the two rear corner verticals (X 19.05 / 590.55) and the bottom/top horizontals (Z 19.05 / 666.75); equipment opening 450 x 533.4 mm (X 79.8..529.8, Z 76.2..609.6) for the server chassis; 72 x 9.5 mm square cage-nut holes (R1.2 corners; 36 per side, 3 per U per column) on the EIA pattern at X 72.2376 / 537.3624, 2.81 mm of plate between the square hole and the opening",
+      "name": "rack_plate",
+      "ok": true
+    },
+    {
+      "detail": "provisional angle-stock server shelf rails (shelf-rail-angle-2x2x1-8-1381.76): 2 x 2 x 1/8 in aluminium angle, 1381.76 mm (54.4 in) long, Y 0..1381.76, at X 38.1..88.9 and 520.7..571.5; shelf top face Z 120.65 (bottom of U1; vertical leg Z 69.85..117.475, clears the bottom end-frame horizontals at Z 0..38.1); bolted to the rear end-frame verticals, the mid uprights and the front end-frame verticals (76.2 mm overlap each); bearing 9.10 mm per side under a 450 mm-wide chassis; add one pair per server U",
+      "name": "shelf_rails",
       "ok": true
     },
     {
@@ -31,7 +41,7 @@
       "ok": true
     },
     {
-      "detail": "PC top at Z = 647.7 mm = 685.8 - 38.1 (1.5 in below the very top); PC inside the frame at X 41.45..555.45 (514 mm across, feet removed), Y 837.76..1381.76 (rear face flush with the sidecar front face Y 1381.76 = 54.4 in; rack bay flush against its inner face at Y 837.76), Z 405.7..647.7 mm",
+      "detail": "PC top at Z = 647.7 mm = 685.8 - 38.1 (1.5 in below the very top); PC inside the frame at X 47.8..561.8 (514 mm across, feet removed; 9.70 mm clear each side of the uprights), Y 837.76..1381.76 (rear face flush with the sidecar front face Y 1381.76 = 54.4 in; rack bay flush against its inner face at Y 837.76), Z 405.7..647.7 mm",
       "name": "pc_inside_at_top",
       "ok": true
     },
@@ -41,22 +51,22 @@
       "ok": true
     },
     {
-      "detail": "front opening 520.7 x 609.6 mm; PC 514 wide passes with 3.35 mm each side and flush under the 1.5 in top bezel (top clearance 0.0 mm, bottom clearance 367.6 mm); forward sweep Y 1381.76..1382.76 clear",
+      "detail": "front opening 533.4 x 609.6 mm; PC 514 wide passes with 9.70 mm each side and flush under the 1.5 in top bezel (top clearance 0.0 mm, bottom clearance 367.6 mm); forward sweep Y 1381.76..1382.76 clear",
       "name": "pc_slides_out_front",
       "ok": true
     },
     {
-      "detail": "2 x 2 in x 1/8 in angle rails, 544 mm long, Y 837.76..1381.76 (flush from the PC inner face to the front face); top flange flush with the PC underside at Z = 405.7; bearing 47.45 mm per side; 76.2 mm overlap on the inner faces of the front end-frame verticals for bolting",
+      "detail": "2 x 2 in x 1/8 in angle rails, 728.98 mm (28.7 in) long, Y 652.78..1381.76 (from the mid uprights' rear face to the front face); top flange flush with the PC underside at Z = 405.7; bearing 41.10 mm per side; bolted to the mid uprights (76.2 mm overlap) and the front end-frame verticals (76.2 mm overlap)",
       "name": "pc_slide_rails",
       "ok": true
     },
     {
-      "detail": "side panels: 8 x O6.6 holes per side on the bottom/top long-rail slots at Z = 57.15 / 628.65 mm; lower front panel: 4 holes on the front vertical slot centres X = 19.05 / 577.85 mm, top edge 395 mm stays 10.7 mm below the PC",
+      "detail": "side panels: 8 x O6.6 holes per side on the bottom/top long-rail slots at Z = 57.15 / 628.65 mm; lower front panel: 4 holes on the front vertical slot centres X = 19.05 / 590.55 mm, top edge 395 mm stays 10.7 mm below the PC",
       "name": "plexi_mounting",
       "ok": true
     },
     {
-      "detail": "all 22 sidecar parts (frame, rack rails, plexi, slide rails, Torrent) have disjoint bounding boxes, touching allowed",
+      "detail": "all 23 sidecar parts (frame, rack plate, shelf rails, plexi, slide rails, Torrent) have disjoint bounding boxes, touching allowed",
       "name": "junctions_disjoint",
       "ok": true
     },
@@ -71,15 +81,15 @@
       "ok": true
     },
     {
-      "detail": "full actuator-feasible 6-DOF sweep (143 bodies, window Y 148.2..1533.0, Z -220..465.8): leftmost reach X = -325.25 mm - rs-vertical-actuator-front-left at heave -0.00, pitch -0.00 deg, roll -11.43 deg, surge -48.80, sway -3.53, yaw -11.45 deg; sidecar right face X = -335.50: swept clearance 10.25 mm (reference RIG_SWEPT_LEFT_X_MM -325.5 mm); static platform reach -260.0 mm, upper-layer reach -290.37 mm",
+      "detail": "full actuator-feasible 6-DOF sweep (143 bodies, window Y 145.1..1533.0, Z -220..465.8): leftmost reach X = -325.25 mm - rs-vertical-actuator-front-left at heave -0.00, pitch -0.00 deg, roll -11.43 deg, surge -48.80, sway -3.53, yaw -11.45 deg; sidecar right face X = -335.50: swept clearance 10.25 mm (reference RIG_SWEPT_LEFT_X_MM -325.5 mm); static platform reach -260.0 mm, upper-layer reach -290.37 mm",
       "name": "rig_motion_swept",
       "ok": true
     }
   ],
   "cut_list": {
     "1229.36": 4,
-    "596.9": 4,
-    "609.6": 4
+    "533.4": 2,
+    "609.6": 8
   },
   "dimensions_mm": {
     "clearance_to_arm": [
@@ -89,11 +99,17 @@
       411.8
     ],
     "front_opening": [
-      520.7,
+      533.4,
       609.6
     ],
     "front_side_clearance": [
-      3.35
+      9.7
+    ],
+    "mid_upright_centre_y": [
+      690.88
+    ],
+    "mid_upright_len": [
+      533.4
     ],
     "pc_across": [
       514.0
@@ -107,8 +123,14 @@
     "rack_clear_opening": [
       450.0
     ],
-    "rack_rail_beam_overlap": [
-      15.45
+    "rack_depth": [
+      840.935
+    ],
+    "rack_frame_depth": [
+      761.56
+    ],
+    "rack_plate_thickness": [
+      3.175
     ],
     "rack_to_pc_gap": [
       0.0
@@ -120,17 +142,17 @@
       -325.5
     ],
     "sidecar_frame": [
-      596.9,
+      609.6,
       1381.76,
       685.8
     ],
     "sidecar_with_plexi": [
-      602.9,
+      615.6,
       1384.76,
       685.8
     ],
     "sidecar_with_torrent": [
-      602.9,
+      615.6,
       1384.76,
       685.8
     ],
@@ -142,12 +164,12 @@
     ],
     "torrent_world": [
       [
-        -893.95,
+        -900.3,
         986.0,
         185.7
       ],
       [
-        -379.95,
+        -386.3,
         1530.0,
         427.7
       ]
@@ -158,50 +180,63 @@
       465.8
     ],
     "world_min": [
-      -938.4,
-      148.24,
+      -951.1,
+      145.065,
       -220.0
     ]
   },
   "mass_estimate_kg": {
-    "extrusions_kg": 49.96,
-    "plexi_kg": 6.89,
-    "rack_rails_kg": 1.69,
-    "sidecar_kg": 59.45,
-    "slide_rails_kg": 0.92,
+    "extrusions_kg": 55.69,
+    "plexi_kg": 6.9,
+    "rack_plate_kg": 1.47,
+    "shelf_rails_kg": 2.33,
+    "sidecar_kg": 67.62,
+    "slide_rails_kg": 1.23,
     "torrent_kg": 11.1,
-    "total_kg": 70.55
+    "total_kg": 78.72
   },
   "ok": true,
   "rack": {
     "back_opening_mm": [
-      520.7,
+      533.4,
       609.6
     ],
     "clear_opening_mm": 450.0,
-    "depth_mm": 761.56,
+    "depth_mm": 840.935,
     "depth_mm_z": [
       76.2,
       609.6
     ],
+    "frame_bay_depth_mm": 761.56,
     "hole_columns_mm": 465.1248,
     "hole_columns_x_mm": [
-      65.8876,
-      531.0124
+      72.2376,
+      537.3624
     ],
+    "hole_mm": 9.5,
     "one_u_mm": 44.45,
+    "opening_mm": [
+      450.0,
+      533.4
+    ],
     "panel_width_mm": 482.6,
+    "plate_bolt_hole_mm": 6.6,
+    "plate_bolt_holes": 16,
+    "plate_holes": 72,
+    "plate_outer_mm": [
+      609.6,
+      685.8
+    ],
+    "plate_thickness_mm": 3.175,
     "rack_y_mm": [
-      76.2,
+      -3.175,
       837.76
     ],
-    "rail_beam_overlap_mm": 15.45,
-    "rail_hole_mm": 9.5,
-    "rail_hole_x_from_bend_mm": 43.2376,
-    "rail_holes": 36,
-    "rail_length_mm": 533.4,
-    "rail_size_mm": 50.8,
-    "rail_thickness_mm": 3.175,
+    "shelf_bearing_mm": [
+      9.1,
+      9.1
+    ],
+    "shelf_top_z_mm": 120.65,
     "u_space_mm": 533.4,
     "units": 12
   }

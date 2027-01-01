@@ -6,12 +6,12 @@ Run from the repository root::
     uv run python tools/generate_viewer.py
     python ../hardware-viewer/tools/build_viewer.py viewer.json
 
-Writes ``models/sim-rig-sidecar.glb`` (7 nodes: the full ``sim_rig`` reference
+Writes ``models/sim-rig-sidecar.glb`` (8 nodes: the full ``sim_rig`` reference
 - 85 rig CAD bodies + 42 RS ULTIMATE bottom-assembly solids + 4 RS vertical
-actuators + 12 monitor solids - then ``sidecar_frame``, ``rack_rails``,
-``sidecar_plexi``, ``slide_rails``, ``torrent_body``, ``torrent_glass``) and
-``viewer.json``. The manifest's ``build.outputs`` point the shared
-hardware-viewer builder at ``docs/index.html`` and
+actuators + 12 monitor solids - then ``sidecar_frame``, ``rack_plate``,
+``shelf_rails``, ``sidecar_plexi``, ``slide_rails``, ``torrent_body``,
+``torrent_glass``) and ``viewer.json``. The manifest's ``build.outputs`` point
+the shared hardware-viewer builder at ``docs/index.html`` and
 ``exports/sim-rig-sidecar-viewer.html``.
 """
 from __future__ import annotations
@@ -52,7 +52,8 @@ GLB_NAME = "models/sim-rig-sidecar.glb"
 MATERIALS: dict[str, tuple[str, tuple[float, float, float], float, float, float | None]] = {
     "sim_rig": ("sim_rig_reference_grey", (0.155, 0.165, 0.185), 0.40, 0.55, None),
     "sidecar_frame": ("aluminium_1530_raw_silver", (0.720, 0.740, 0.770), 0.88, 0.32, None),
-    "rack_rails": ("rack_rail_angle_raw_silver", (0.640, 0.660, 0.690), 0.88, 0.36, None),
+    "rack_plate": ("aluminium_plate_raw_silver", (0.700, 0.720, 0.750), 0.88, 0.34, None),
+    "shelf_rails": ("shelf_angle_raw_silver", (0.640, 0.660, 0.690), 0.88, 0.36, None),
     "sidecar_plexi": ("plexiglass_clear_3mm", (0.540, 0.780, 0.860), 0.0, 0.08, 0.32),
     "slide_rails": ("aluminium_angle_raw_silver", (0.640, 0.660, 0.690), 0.88, 0.36, None),
     "torrent_body": ("torrent_charcoal", (0.050, 0.055, 0.065), 0.45, 0.50, None),
@@ -62,7 +63,8 @@ MATERIALS: dict[str, tuple[str, tuple[float, float, float], float, float, float 
 EXPLODE: dict[str, float] = {
     "sim_rig": 0.0,
     "sidecar_frame": 0.0,
-    "rack_rails": 0.2,
+    "rack_plate": 0.25,
+    "shelf_rails": 0.2,
     "sidecar_plexi": 0.35,
     "slide_rails": 0.15,
     "torrent_body": 0.45,
@@ -76,14 +78,21 @@ NODE_CONTROLS: dict[str, tuple[str, str]] = {
     ),
     "sidecar_frame": (
         "Sidecar",
-        "1530 frame, raw silver - 23.5 in wide: 4 x 48.4 in beams + 2 bezel end frames, 12 cuts",
+        "1530 frame, raw silver - 24 in wide: 4 x 48.4 in beams + 8 x 24.0 in + 2 x 21.0 in mid uprights (14 cuts)",
     ),
-    "rack_rails": (
+    "rack_plate": (
         "Sidecar",
-        "4 aluminium angle rack rails, 2 x 2 x 1/8 in, 12U (533.4 mm), 36 square cage-nut holes each",
+        "Flat laser-cut rear rack plate, 1/8 in aluminium: 12U EIA square holes + 450 x 533.4 mm opening",
+    ),
+    "shelf_rails": (
+        "Sidecar",
+        "Provisional 2 x 2 x 1/8 in aluminium angle server shelf rails, 54.4 in long, bolted rear + mid + front",
     ),
     "sidecar_plexi": ("Sidecar", "3 mm clear plexiglass - left + right side panels and the lower front panel"),
-    "slide_rails": ("Sidecar", "2 x 2 x 1/8 in aluminium angle slide rails under the PC, 544 mm long"),
+    "slide_rails": (
+        "Sidecar",
+        "2 x 2 x 1/8 in aluminium angle PC slide rails, 28.7 in long, bolted to the mid uprights + front verticals",
+    ),
     "torrent_body": (
         "Torrent (TG)",
         "Torrent TG inside at the top, feet removed, flush with the front face: case, fans and internals",
@@ -260,7 +269,8 @@ def _manifest() -> dict:
 
     everything = set(VIEWER_NODES)
     frame = {"sidecar_frame"}
-    rack = {"rack_rails"}
+    rack = {"rack_plate"}
+    shelves = {"shelf_rails"}
     plexi = {"sidecar_plexi"}
     rails = {"slide_rails"}
     rig = {"sim_rig"}
@@ -268,8 +278,8 @@ def _manifest() -> dict:
         preset(
             "sidecar-full",
             "Sidecar + rig + Torrent",
-            "The whole scene: the full sim rig with its RS ULTIMATE motion platform and monitors, the 1530 sidecar "
-            "with rack rails and plexi, and the Torrent TG inside at the top.",
+            "The whole scene: the full sim rig with its RS ULTIMATE motion platform and monitors, the 24 in 1530 "
+            "sidecar with its laser-cut rack plate, angle shelf rails and plexi, and the Torrent TG inside at the top.",
             everything,
         ),
         preset(
@@ -280,27 +290,29 @@ def _manifest() -> dict:
         ),
         preset(
             "sidecar-frame",
-            "Frame only - 12 x 1530",
-            "Just the raw-silver 1530 frame (4 long rails + 2 bezel end frames) beside the rig.",
+            "Frame only - 14 x 1530",
+            "Just the raw-silver 1530 frame (4 long rails + 2 bezel end frames + 2 mid uprights) beside the rig.",
             frame | rig,
         ),
         preset(
             "sidecar-plexi-off",
             "Plexi panels off",
-            "Rig, frame, rack rails, slide rails and Torrent with the three plexiglass panels hidden.",
+            "Rig, frame, rack plate, shelf rails, slide rails and Torrent with the three plexiglass panels hidden.",
             everything - plexi,
         ),
         preset(
             "sidecar-no-torrent",
-            "No Torrent - see rack + rails",
-            "Rig, sidecar frame, rack rails, plexi and the angle slide rails: empty top bay, 12U rack and slide path visible.",
-            rig | frame | rack | plexi | rails,
+            "No Torrent - see rack plate + shelves",
+            "Rig, sidecar frame, laser-cut rack plate, angle shelf rails, plexi and the PC slide rails: empty top bay, "
+            "12U rack plate and shelf pair visible.",
+            rig | frame | rack | shelves | plexi | rails,
         ),
         preset(
             "sidecar-rear-rack",
-            "Rear rack view - frame + rack rails",
-            "Looking at the rear of the rig and the 12U rear rack bay of the sidecar (plexi, slide rails and Torrent hidden).",
-            frame | rack | rig,
+            "Rear rack view - plate + shelves",
+            "Looking at the rear of the rig and the laser-cut rack plate with its square holes and the angle shelf rails "
+            "(plexi, slide rails and Torrent hidden).",
+            frame | rack | shelves | rig,
             view="front",
         ),
         preset(
@@ -320,27 +332,28 @@ def _manifest() -> dict:
             "kicker": "FORTNEYMFG / SIM-RIG SIDECAR",
             "heading_html": "Sim-Rig <span>Sidecar</span>",
             "lead_html": (
-                "Working concept (v0.4) for a <strong>23.5 in wide 15-series 1530 sidecar</strong> that parks to "
+                "Working concept (v0.5) for a <strong>24 in wide 15-series 1530 sidecar</strong> that parks to "
                 "the left of the Fortney sim rig: raw-silver aluminium extrusion, 3 mm clear plexiglass panels, a "
-                "<strong>12U 19-inch rear server rack</strong> built from four <strong>2 x 2 x 1/8 in aluminium "
-                "angle rails</strong> (same stock as the PC slides, no separate rack rails), and the "
-                "<strong>Fractal Design Torrent TG inside the enclosure at the very top with its feet removed</strong> "
-                "&mdash; 514 mm across, sliding through the 520.7 mm front opening with 3.35 mm each side. Top face "
-                "1.5 in below the top of the frame, glass side panel up, top-panel controls facing the rig, PC rear "
-                "flush with the front (pedal end) face. Front and back end frames show a 1.5 in bezel all around; "
-                "the four 48.4 in beams butt between them and double as the rack's top and bottom rails &mdash; the "
-                "whole 1530 frame is just <strong>12 cuts: 4 x 48.4 in, 4 x 23.5 in, 4 x 24.0 in</strong>. The rack "
-                "bay runs flush from the back end frame to the PC's inner face. The sidecar stands on the same "
-                "floor as the rig's <strong>RS ULTIMATE Gen 2 motion platform</strong> (220 mm below the rig base "
-                "frame) and clears the rig's swept envelope over its full actuator-feasible 6-DOF motion range by "
-                "10 mm. <strong>Concept only, not for fabrication.</strong>"
+                "<strong>flat 1/8 in laser-cut rear rack plate</strong> bolted onto the rear end frame with a "
+                "450 x 533.4 mm equipment opening and 72 square EIA cage-nut holes, dirt-cheap <strong>2 x 2 x 1/8 "
+                "in aluminium angle server shelf rails</strong> bolted rear + mid + front, and the <strong>Fractal "
+                "Design Torrent TG inside at the very top with its feet removed</strong> &mdash; 514 mm across, "
+                "9.7 mm each side of the 533.4 mm opening, top face 1.5 in below the top of the frame, glass panel "
+                "up, controls facing the rig, PC rear flush with the front face. Front and back end frames show a "
+                "1.5 in bezel; the four 48.4 in beams butt between them and double as the rack's top and bottom "
+                "rails &mdash; the whole 1530 frame is <strong>14 cuts: 4 x 48.4 in, 8 x 24.0 in, 2 x 21.0 in mid "
+                "uprights</strong>. The sidecar stands on the same floor as the rig's <strong>RS ULTIMATE Gen 2 "
+                "motion platform</strong> (220 mm below the rig base frame) and clears the rig's swept envelope "
+                "over its full actuator-feasible 6-DOF motion range by 10 mm. <strong>Concept only, not for "
+                "fabrication.</strong>"
             ),
             "specs": [
-                {"label": "Frame", "value": "23.5 &times; 54.4 &times; 27.0 in &middot; 597 &times; 1382 &times; 686 mm"},
-                {"label": "1530 cuts", "value": "12 pcs &middot; 9.74 m &middot; raw silver"},
-                {"label": "Clear opening", "value": "20.5 in &middot; 520.7 mm between the verticals"},
-                {"label": "Rear rack", "value": "12U &middot; 19 in EIA &middot; 30 in bay &middot; 450 mm opening"},
-                {"label": "Torrent", "value": "inside at top, feet off &middot; 1.5 in down &middot; flush with front"},
+                {"label": "Frame", "value": "24.0 &times; 54.4 &times; 27.0 in &middot; 610 &times; 1382 &times; 686 mm"},
+                {"label": "1530 cuts", "value": "14 pcs &middot; 4 x 48.4 in + 8 x 24.0 in + 2 x 21.0 in &middot; 10.86 m"},
+                {"label": "Clear opening", "value": "21.0 in &middot; 533.4 mm between the uprights"},
+                {"label": "Rear rack", "value": "12U &middot; 19 in EIA &middot; laser-cut plate &middot; 450 x 533.4 mm opening"},
+                {"label": "Shelves", "value": "2 x 2 x 1/8 in angle &middot; 54.4 in &middot; rear + mid + front bolts"},
+                {"label": "Torrent", "value": "inside at top, feet off &middot; 9.7 mm each side &middot; flush with front"},
                 {"label": "Rig motion", "value": "RS ULTIMATE Gen 2 6-DOF &middot; 10 mm swept clearance"},
             ],
             "hints": [
@@ -356,14 +369,14 @@ def _manifest() -> dict:
                 "Gen 2 bottom assembly and 4 vertical actuators + 3 LG 27GP83B-B monitors; motion kinematics "
                 "mirroring <code>rs-ultimate</code> @ b7fad8a; Torrent TG: <code>fractal-torrent</code> @ 39f40fe, "
                 "modelled with its four feet removed). The 1530 profile is a simplified section; plexiglass panels "
-                "are 3 mm clear acrylic; the 2 x 2 x 1/8 in angle slide rails and the matching angle rack rails "
-                "(533.4 mm, 36 square cage-nut holes each) are simplified fabrications; no rack gear is modelled "
-                "yet. The rig reference is viewer-only, not part of the sidecar BOM or STEP. See "
+                "are 3 mm clear acrylic; the 1/8 in laser-cut rack plate and the 2 x 2 x 1/8 in angle PC slide / "
+                "server shelf rails are simplified fabrications (one provisional shelf pair shown at U1); no rack "
+                "gear is modelled yet. The rig reference is viewer-only, not part of the sidecar BOM or STEP. See "
                 "<code>docs/SIDECAR_DESIGN.md</code> for dimensions, cut list, motion clearance and open "
                 "questions."
             ),
             "count_noun": "bodies visible",
-            "stage_badge": "Sim-Rig-Sidecar / 23.5 in 1530 + angle rack + plexi + Torrent TG / concept v0.4",
+            "stage_badge": "Sim-Rig-Sidecar / 24 in 1530 + rack plate + angle shelves + Torrent TG / concept v0.5",
         },
         "controls": controls,
         "layers": layers,

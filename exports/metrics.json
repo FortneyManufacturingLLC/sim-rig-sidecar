@@ -1,8 +1,8 @@
 {
   "cut_list_mm": {
     "1229.36": 4,
-    "596.9": 4,
-    "609.6": 4
+    "533.4": 2,
+    "609.6": 8
   },
   "dimensions_mm": {
     "clearance_to_arm": [
@@ -12,11 +12,17 @@
       411.8
     ],
     "front_opening": [
-      520.7,
+      533.4,
       609.6
     ],
     "front_side_clearance": [
-      3.35
+      9.7
+    ],
+    "mid_upright_centre_y": [
+      690.88
+    ],
+    "mid_upright_len": [
+      533.4
     ],
     "pc_across": [
       514.0
@@ -30,8 +36,14 @@
     "rack_clear_opening": [
       450.0
     ],
-    "rack_rail_beam_overlap": [
-      15.45
+    "rack_depth": [
+      840.935
+    ],
+    "rack_frame_depth": [
+      761.56
+    ],
+    "rack_plate_thickness": [
+      3.175
     ],
     "rack_to_pc_gap": [
       0.0
@@ -43,17 +55,17 @@
       -325.5
     ],
     "sidecar_frame": [
-      596.9,
+      609.6,
       1381.76,
       685.8
     ],
     "sidecar_with_plexi": [
-      602.9,
+      615.6,
       1384.76,
       685.8
     ],
     "sidecar_with_torrent": [
-      602.9,
+      615.6,
       1384.76,
       685.8
     ],
@@ -65,12 +77,12 @@
     ],
     "torrent_world": [
       [
-        -893.95,
+        -900.3,
         986.0,
         185.7
       ],
       [
-        -379.95,
+        -386.3,
         1530.0,
         427.7
       ]
@@ -81,14 +93,14 @@
       465.8
     ],
     "world_min": [
-      -938.4,
-      148.24,
+      -951.1,
+      145.065,
       -220.0
     ]
   },
   "frame": {
     "max_mm": [
-      596.9,
+      609.6,
       1381.76,
       685.8
     ],
@@ -98,21 +110,22 @@
       -0.0
     ],
     "size_mm": [
-      596.9,
+      609.6,
       1381.76,
       685.8
     ],
-    "solid_count": 12,
-    "volume_mm3": 18502921.3942
+    "solid_count": 14,
+    "volume_mm3": 20625258.5718
   },
   "mass_estimate_kg": {
-    "extrusions_kg": 49.96,
-    "plexi_kg": 6.89,
-    "rack_rails_kg": 1.69,
-    "sidecar_kg": 59.45,
-    "slide_rails_kg": 0.92,
+    "extrusions_kg": 55.69,
+    "plexi_kg": 6.9,
+    "rack_plate_kg": 1.47,
+    "shelf_rails_kg": 2.33,
+    "sidecar_kg": 67.62,
+    "slide_rails_kg": 1.23,
     "torrent_kg": 11.1,
-    "total_kg": 70.55
+    "total_kg": 78.72
   },
   "parts": {
     "badge": {
@@ -229,11 +242,11 @@
       "solid_count": 1,
       "volume_mm3": 2334570.8954
     },
-    "extrusion-1530-596.9": {
+    "extrusion-1530-533.4": {
       "max_mm": [
         19.05,
         38.1,
-        596.9
+        533.4
       ],
       "min_mm": [
         -19.05,
@@ -243,10 +256,10 @@
       "size_mm": [
         38.1,
         76.2,
-        596.9
+        533.4
       ],
       "solid_count": 1,
-      "volume_mm3": 1133520.9926
+      "volume_mm3": 1012933.653
     },
     "extrusion-1530-609.6": {
       "max_mm": [
@@ -438,9 +451,9 @@
       "solid_count": 1,
       "volume_mm3": 192031.7889
     },
-    "plexi-panel-front-602.9x355x3": {
+    "plexi-panel-front-615.6x355x3": {
       "max_mm": [
-        599.9,
+        612.6,
         1384.76,
         395.0
       ],
@@ -450,12 +463,12 @@
         40.0
       ],
       "size_mm": [
-        602.9,
+        615.6,
         3.0,
         355.0
       ],
       "solid_count": 1,
-      "volume_mm3": 641585.2487
+      "volume_mm3": 655110.7487
     },
     "plexi-panel-side-1361.76x630x3": {
       "max_mm": [
@@ -495,24 +508,24 @@
       "solid_count": 1,
       "volume_mm3": 2967000.0
     },
-    "rack-rail-angle-2x2x1-8-533.4": {
+    "rack-plate-rear-609.6x685.8x3.175": {
       "max_mm": [
-        50.8,
-        50.8,
-        533.4
+        609.6,
+        0.0,
+        685.8
       ],
       "min_mm": [
         0.0,
-        0.0,
+        -3.175,
         0.0
       ],
       "size_mm": [
-        50.8,
-        50.8,
-        533.4
+        609.6,
+        3.175,
+        685.8
       ],
       "solid_count": 1,
-      "volume_mm3": 156512.8786
+      "volume_mm3": 543170.3912
     },
     "rear-fan-mount": {
       "max_mm": [
@@ -552,7 +565,26 @@
       "solid_count": 1,
       "volume_mm3": 207538.6369
     },
-    "slide-rail-angle-2x2x1-8-544": {
+    "shelf-rail-angle-2x2x1-8-1381.76": {
+      "max_mm": [
+        88.9,
+        1381.76,
+        120.65
+      ],
+      "min_mm": [
+        38.1,
+        0.0,
+        69.85
+      ],
+      "size_mm": [
+        50.8,
+        1381.76,
+        50.8
+      ],
+      "solid_count": 1,
+      "volume_mm3": 431799.1364
+    },
+    "slide-rail-angle-2x2x1-8-728.98": {
       "max_mm": [
         88.9,
         1381.76,
@@ -560,16 +592,16 @@
       ],
       "min_mm": [
         38.1,
-        837.76,
+        652.78,
         354.9
       ],
       "size_mm": [
         50.8,
-        544.0,
+        728.98,
         50.8
       ],
       "solid_count": 1,
-      "volume_mm3": 169999.66
+      "volume_mm3": 227805.7944
     },
     "top-lid": {
       "max_mm": [
@@ -593,33 +625,45 @@
   },
   "rack": {
     "back_opening_mm": [
-      520.7,
+      533.4,
       609.6
     ],
     "clear_opening_mm": 450.0,
-    "depth_mm": 761.56,
+    "depth_mm": 840.935,
     "depth_mm_z": [
       76.2,
       609.6
     ],
+    "frame_bay_depth_mm": 761.56,
     "hole_columns_mm": 465.1248,
     "hole_columns_x_mm": [
-      65.8876,
-      531.0124
+      72.2376,
+      537.3624
     ],
+    "hole_mm": 9.5,
     "one_u_mm": 44.45,
+    "opening_mm": [
+      450.0,
+      533.4
+    ],
     "panel_width_mm": 482.6,
+    "plate_bolt_hole_mm": 6.6,
+    "plate_bolt_holes": 16,
+    "plate_holes": 72,
+    "plate_outer_mm": [
+      609.6,
+      685.8
+    ],
+    "plate_thickness_mm": 3.175,
     "rack_y_mm": [
-      76.2,
+      -3.175,
       837.76
     ],
-    "rail_beam_overlap_mm": 15.45,
-    "rail_hole_mm": 9.5,
-    "rail_hole_x_from_bend_mm": 43.2376,
-    "rail_holes": 36,
-    "rail_length_mm": 533.4,
-    "rail_size_mm": 50.8,
-    "rail_thickness_mm": 3.175,
+    "shelf_bearing_mm": [
+      9.1,
+      9.1
+    ],
+    "shelf_top_z_mm": 120.65,
     "u_space_mm": 533.4,
     "units": 12
   },
@@ -630,22 +674,22 @@
       465.8
     ],
     "min_mm": [
-      -938.4,
-      148.24,
+      -951.1,
+      145.065,
       -220.0
     ],
     "size_mm": [
-      602.9,
-      1384.76,
+      615.6,
+      1387.935,
       685.8
     ],
-    "solid_count": 139,
-    "volume_mm3": 32475875.7929
+    "solid_count": 140,
+    "volume_mm3": 35508067.8889
   },
   "torrent_origin_world_mm": [
-    -909.95,
+    -916.3,
     986.0,
     427.70000000000005
   ],
-  "total_extrusion_length_mm": 9743.44
+  "total_extrusion_length_mm": 10861.04
 }

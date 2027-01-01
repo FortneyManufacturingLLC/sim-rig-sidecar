@@ -37,15 +37,15 @@
   },
   {
     "group": "sidecar_frame",
-    "name": "15-series 1530 T-slot extrusion, 596.9 mm (23.50 in), raw silver",
-    "part_key": "extrusion-1530-596.9",
-    "qty": 4
+    "name": "15-series 1530 T-slot extrusion, 533.4 mm (21.00 in), raw silver",
+    "part_key": "extrusion-1530-533.4",
+    "qty": 2
   },
   {
     "group": "sidecar_frame",
     "name": "15-series 1530 T-slot extrusion, 609.6 mm (24.00 in), raw silver",
     "part_key": "extrusion-1530-609.6",
-    "qty": 4
+    "qty": 8
   },
   {
     "group": "torrent",
@@ -103,8 +103,8 @@
   },
   {
     "group": "sidecar_plexi",
-    "name": "Plexiglass lower front panel, 3 mm clear (602.9 x 355 x 3 mm)",
-    "part_key": "plexi-panel-front-602.9x355x3",
+    "name": "Plexiglass lower front panel, 3 mm clear (615.6 x 355 x 3 mm)",
+    "part_key": "plexi-panel-front-615.6x355x3",
     "qty": 1
   },
   {
@@ -120,10 +120,10 @@
     "qty": 1
   },
   {
-    "group": "rack_rails",
-    "name": "Aluminium angle rack rail, 2 in x 2 in x 1/8 in, 12U (533.4 mm), raw silver, 36 square cage-nut holes",
-    "part_key": "rack-rail-angle-2x2x1-8-533.4",
-    "qty": 4
+    "group": "rack_plate",
+    "name": "Laser-cut rear rack plate, 1/8 in aluminium, 609.6 x 685.8 x 3.175 mm, 12U EIA square holes + 450 x 533.4 mm opening",
+    "part_key": "rack-plate-rear-609.6x685.8x3.175",
+    "qty": 1
   },
   {
     "group": "torrent",
@@ -138,9 +138,15 @@
     "qty": 1
   },
   {
+    "group": "shelf_rails",
+    "name": "Aluminium angle server shelf rail, 2 in x 2 in x 1/8 in, raw silver",
+    "part_key": "shelf-rail-angle-2x2x1-8-1381.76",
+    "qty": 2
+  },
+  {
     "group": "slide_rails",
     "name": "Aluminium angle slide rail, 2 in x 2 in x 1/8 in, raw silver",
-    "part_key": "slide-rail-angle-2x2x1-8-544",
+    "part_key": "slide-rail-angle-2x2x1-8-728.98",
     "qty": 2
   },
   {

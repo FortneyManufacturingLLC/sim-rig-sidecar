@@ -3,48 +3,63 @@
 # Sim-Rig-Sidecar
 
 <p align="center">
-  <img src="docs/images/sidecar-iso.png" alt="Sim-Rig-Sidecar v0.2: raw-silver 1530 sidecar with 1.5 inch bezel end frames, plexiglass panels, a 12U rear rack and the Fractal Design Torrent TG inside at the top, parked to the left of the Fortney sim rig" width="920">
+  <img src="docs/images/sidecar-iso.png" alt="Sim-Rig-Sidecar v0.3: raw-silver 1530 sidecar with 1.5 inch bezel end frames, plexiglass panels, a 12U rear rack and the Fractal Design Torrent TG inside at the top, parked beside the Fortney sim rig on its RS ULTIMATE motion platform" width="920">
 </p>
 
 <p align="center">
   <a href="https://github.com/gumyr/build123d"><img alt="CAD: build123d" src="https://img.shields.io/badge/CAD-build123d-19457D?style=flat-square&labelColor=BCC4CC"></a>
   <a href="https://github.com/FortneyManufacturingLLC/fortney-cad"><img alt="Toolkit: fortney-cad v0.1.4" src="https://img.shields.io/badge/toolkit-fortney--cad%20v0.1.4-19457D?style=flat-square&labelColor=BCC4CC"></a>
-  <img alt="15-series 1530 raw silver, 20 cuts, 14.62 m" src="https://img.shields.io/badge/frame-1530%20raw%20silver%20%C2%B7%2020%20cuts%20%C2%B7%2014.62%20m-19457D?style=flat-square&labelColor=BCC4CC">
-  <img alt="Rear rack: 12U, 19 inch, 24 inch deep" src="https://img.shields.io/badge/rear%20rack-12U%20%C2%B7%2019%20in%20%C2%B7%2024%20in%20deep-19457D?style=flat-square&labelColor=BCC4CC">
+  <img alt="15-series 1530 raw silver, 12 cuts, 10.00 m" src="https://img.shields.io/badge/frame-1530%20raw%20silver%20%C2%B7%2012%20cuts%20%C2%B7%2010.00%20m-19457D?style=flat-square&labelColor=BCC4CC">
+  <img alt="Rear rack: 12U, 19 inch, 30 inch deep bay, 4 vertical rack rails" src="https://img.shields.io/badge/rear%20rack-12U%20%C2%B7%2019%20in%20%C2%B7%2030%20in%20bay%20%C2%B7%204%20rails-19457D?style=flat-square&labelColor=BCC4CC">
+  <img alt="Clearance: 10 mm to the rig's swept envelope over full 6-DOF motion" src="https://img.shields.io/badge/motion%20clearance-10%20mm%20to%20swept%20envelope-19457D?style=flat-square&labelColor=BCC4CC">
   <a href="https://fortneymanufacturingllc.github.io/sim-rig-sidecar/"><img alt="Interactive 3D viewer" src="https://img.shields.io/badge/LIVE%203D%20VIEWER-Open%20in%20browser-19457D?style=flat-square&labelColor=BCC4CC"></a>
   <a href="LICENSE"><img alt="License: CERN-OHL-S-2.0" src="https://img.shields.io/badge/license-CERN--OHL--S--2.0-2F855A?style=flat-square&labelColor=BCC4CC"></a>
 </p>
 
-Working concept (**v0.2**) for a **15-series 1530 aluminium sidecar** that parks
+Working concept (**v0.3**) for a **15-series 1530 aluminium sidecar** that parks
 to the left of the [Fortney sim rig](https://fortneymanufacturingllc.github.io/sim-rig/)
-and holds the electronics that should not vibrate on the rig.
+(with its full **eRacing-Lab RS ULTIMATE Gen 2** motion setup and triple
+monitors) and holds the electronics that should not vibrate on the rig.
 
 - **Frame** - raw-silver 1530. Front and back **end frames** are picture-frame
   rectangles with a clean **1.5" bezel all the way around** seen from the
   front/back. The four **48.4" left/right beams** (1.5" wide x 3.0" tall) butt
   **between** the two end frames at the very top and bottom corners, so the
-  overall length is 48.4" + 2 x 3.0" = **54.4"**.
-- **Rear server rack** - **12U, 19-inch, 24-inch-deep** bay: 4 rack posts at
-  the EIA hole columns between flat bottom rails and flat full-width top
-  rails, at the back of the enclosure.
-- **Plexiglass** - 3 mm clear: both side panels and a **lower front panel**
-  below the PC slide-out opening.
-- **Torrent TG inside the enclosure at the very top** - its top face is
-  **1.5" below the top of the frame**, so it slides out under the 1.5" top
-  bezel **out the front** (the pedal end of the rig). Glass side panel up,
-  top-panel controls face the rig, PC rear at the front. Two provisional
-  **2" x 2" x 1/8" aluminium angle slide rails** carry it inside the frame.
+  overall length is 48.4" + 2 x 3.0" = **54.4"**. The four beams are also the
+  rack's top and bottom rails - the whole 1530 frame is just **12 cuts**.
+- **Rear server rack** - **12U, 19-inch** bay between the bottom beams (top
+  face Z 76.2) and top beams (underside Z 609.6), carried by **four
+  off-the-shelf 12U vertical rack rails** (1.75" hole face, 2" flange, 2.5 mm
+  steel, 36 square cage-nut holes each). The bay runs **30.0" deep**, flush
+  from the inner face of the back end frame to the PC's inner face.
+- **Plexiglass** - 3 mm clear: both side panels and a lower front panel below
+  the PC slide-out opening.
+- **Torrent TG inside at the top, pushed all the way forward** - top face
+  **1.5" below the top of the frame**, rear (I/O) face **flush with the front
+  face of the chassis**, left glass panel up, top-panel controls facing the
+  rig; it slides out the front (the pedal end) on two provisional **2" x 2" x
+  1/8" aluminium angle slide rails** (544 mm, flush from the PC inner face to
+  the front face).
+- **Placed against the full rig motion**: the sidecar stands on the same room
+  floor as the RS ULTIMATE platform (world Z = -220 mm, 220 mm below the rig
+  base frame) and sits as close as it can get without touching the rig
+  anywhere in its **actuator-feasible 6-DOF range**: its right face clears
+  the rig's swept envelope by **10 mm** (swept left reach X = -325.5 mm, set by
+  the left vertical actuator at full roll + yaw + sway).
 
 Everything is parametric Python on [`fortney-cad`](https://github.com/FortneyManufacturingLLC/fortney-cad).
-The sim rig is pulled in at a pinned commit (`sim-rig` @ a689f7a) as a
-reference overlay and for real clearance checks; the Torrent comes from the
-pinned [`fractal-torrent`](https://github.com/FortneyManufacturingLLC/fractal-torrent)
+The full sim rig is pulled in at a pinned commit (`sim-rig` @ b6874ac: 85 rig
+bodies + 42 RS ULTIMATE bottom-assembly solids + 4 vertical actuators + 12
+monitor solids = 143 solids) as a viewer reference and for real clearance
+checks; the 6-DOF kinematics mirror `rs-ultimate` @ b7fad8a (`tools/motion.js`);
+the Torrent comes from the pinned
+[`fractal-torrent`](https://github.com/FortneyManufacturingLLC/fractal-torrent)
 model (TG variant, @ 39f40fe).
 
-> **Working concept, not for fabrication.** Rack U layout, the provisional
-> slide rails and the internal bay use are still open. See
+> **Working concept, not for fabrication.** The provisional slide rails, the
+> rack rail section and the internal bay use are still open. See
 > [`docs/SIDECAR_DESIGN.md`](docs/SIDECAR_DESIGN.md). Not affiliated with
-> Fractal Design, TK Racing or any extrusion vendor. See
+> Fractal Design, eRacing-Lab, TK Racing or any extrusion vendor. See
 > [`TRADEMARKS.md`](TRADEMARKS.md).
 
 ## Interactive 3D viewer
@@ -52,22 +67,23 @@ model (TG variant, @ 39f40fe).
 **Live:** <https://fortneymanufacturingllc.github.io/sim-rig-sidecar/>
 
 Open [`docs/index.html`](docs/index.html) (offline from disk; same file in
-`exports/sim-rig-sidecar-viewer.html`): six toggleable layers - **sim rig
-reference**, **1530 frame**, **plexiglass panels**, **slide rails**, **Torrent
-TG body**, **Torrent TG glass** - plus presets:
+`exports/sim-rig-sidecar-viewer.html`): seven toggleable layers - **sim rig
+reference** (rig + RS ULTIMATE motion platform + 3 monitors), **1530 frame**,
+**rack rails**, **plexiglass panels**, **slide rails**, **Torrent TG body**,
+**Torrent TG glass** - plus presets:
 
 - **Sidecar + rig + Torrent** (default), **Sidecar + Torrent only**
-- **Frame only - 20 x 1530**, **Plexi panels off**
-- **No Torrent - see rack + rails**, **Rear rack view - frame only**, **Top view - Torrent inside at top**
+- **Frame only - 12 x 1530**, **Plexi panels off**
+- **No Torrent - see rack + rails**, **Rear rack view - frame + rack rails**, **Top view - Torrent inside at top**
 
 <p align="center">
-  <img src="docs/images/sidecar-only-iso.png" alt="Sidecar and Torrent without the sim rig: silver 1530 frame, translucent plexiglass panels and the Torrent TG inside at the top" width="460">
-  <img src="docs/images/sidecar-frame.png" alt="The 20-piece 1530 raw silver frame beside the sim rig, without plexiglass, slide rails or Torrent" width="460">
+  <img src="docs/images/sidecar-only-iso.png" alt="Sidecar and Torrent without the sim rig: silver 1530 frame, translucent plexiglass panels, steel rack rails and the Torrent TG inside at the top" width="460">
+  <img src="docs/images/sidecar-frame.png" alt="The 12-piece 1530 raw silver frame beside the full sim rig, without rack rails, plexiglass, slide rails or Torrent" width="460">
 </p>
 
 <p align="center">
-  <img src="docs/images/sidecar-top-deck.png" alt="Top view: the Torrent TG sits inside the 1530 frame at the top, the rack bay is at the rear (bottom of image)" width="460">
-  <img src="docs/images/sidecar-rear-rack.png" alt="Rear rack view: the 1.5 inch bezel end frame with the 12U rack bay and the Torrent visible through the opening" width="460">
+  <img src="docs/images/sidecar-top-deck.png" alt="Top view: the Torrent TG sits inside the 1530 frame at the top, flush with the front face; the 12U rack bay is at the rear (bottom of image)" width="460">
+  <img src="docs/images/sidecar-rear-rack.png" alt="Rear rack view: the 1.5 inch bezel back end frame with the 12U rack bay and its four steel vertical rack rails" width="460">
 </p>
 
 Regenerate the viewer after geometry changes:
@@ -93,56 +109,59 @@ from sim_rig_sidecar import (
 )
 
 spec = SIDECAR                       # 26.0 x 54.4 in footprint, 27.0 in tall, 12U rack
-cut_list(spec)                       # {1229.36: 4, 660.4: 6, 609.6: 4, 533.4: 4, 584.2: 2}
-report = check_sidecar(spec)         # 11 design-rule checks (13 with the sim-rig bodies)
+cut_list(spec)                       # {1229.36: 4, 660.4: 4, 609.6: 4}
+report = check_sidecar(spec)         # 12 design-rule checks (15 with the sim-rig bodies)
 model = build_sidecar_assembly(spec) # sidecar + Torrent TG inside at the top (sim-rig world frame)
-estimate_mass_kg(spec)               # 1530 74.96 + plexi 6.97 + rails 1.05 + Torrent 11.1 = 94.1 kg
+estimate_mass_kg(spec)               # 1530 51.26 + rack rails 3.74 + plexi 6.97 + slide rails 0.92 + Torrent 11.1 = 73.98 kg
 ```
 
-## Dimensions (v0.2)
+## Dimensions (v0.3)
 
 World frame = the `sim-rig` frame: **X** across (left = negative), **+Y
-toward the pedals = front**, **+Z** up, origin at the rig's rear-left floor
-corner. Sidecar local frame: X 0..width (0 = outer/left face), Y 0 back ..
-length front, Z 0 floor.
+toward the pedals = front**, **+Z** up, origin at the rig's rear-left base
+frame corner; the room floor is **Z = -220 mm**. Sidecar local frame: X
+0..width (0 = outer/left face), Y 0 back .. length front, Z 0 floor.
 
 | Item | mm | inches |
 |---|---|---|
-| Sidecar frame | **660.4 W x 1381.76 L x 685.8 H** | 26.0 x 54.4 x 27.0 |
+| Sidecar frame (12 extrusions) | **660.4 W x 1381.76 L x 685.8 H** | 26.0 x 54.4 x 27.0 |
 | With plexiglass panels | 666.4 x 1384.76 x 685.8 | 26.24 x 54.52 x 27.0 |
-| With the Torrent inside | 666.4 x 1384.76 x 685.8 (PC top 647.7) | 26.24 x 54.52 x 27.0 |
-| World placement | X -734.4..-68.0, Y 148.24..1533.0, Z 0..685.8 | - |
-| Clear width between the long rails / front opening | 584.2 | 23.0 |
-| Gap to the rig's left floor body | 25.0 | 0.98 |
+| With the Torrent inside | 666.4 x 1384.76 x 685.8 (PC top 647.7 local) | 26.24 x 54.52 x 27.0 |
+| World placement (frame) | X -998.9..-338.5, Y 148.24..1530.0, Z -220.0..465.8 | - |
+| World placement (with plexi) | X -1001.9..-335.5, Y 148.24..1533.0, Z -220.0..465.8 | - |
+| Clear width between the long beams / front opening | 584.2 | 23.0 |
+| Rig swept left reach (full 6-DOF motion) | -325.5 | - |
+| Motion clearance (swept envelope to sidecar right face) | **10.0** | 0.39 |
+| Rest gap to the static RS platform footprint (X -260) | 75.5 | 2.97 |
+| Rest gap to the rig's left uprights (X -40) | 295.5 | 11.63 |
 
-## 1530 cut list (raw silver, 20 pieces, 14.62 m, ~75 kg)
+## 1530 cut list (raw silver, 12 pieces, 10.00 m, ~51 kg)
 
 | Length | Inches | Qty | Use |
 |---:|---:|---:|---|
-| 1229.36 mm | 48.4 | 4 | Left/right beams between the end frames: top-left/right + bottom-left/right, 1.5" wide x 3.0" tall |
-| 660.4 mm | 26.0 | 6 | 4 end-frame horizontals (top + bottom, front + back; 1.5" tall x 3.0" deep) + 2 full-width rack top rails (flat, 1.5" tall, under the top beams) |
+| 1229.36 mm | 48.4 | 4 | Left/right beams between the end frames: top-left/right + bottom-left/right, 1.5" wide x 3.0" tall; also the rack's top/bottom rails |
+| 660.4 mm | 26.0 | 4 | End-frame horizontals (top + bottom, front + back), 1.5" tall x 3.0" deep |
 | 609.6 mm | 24.0 | 4 | End-frame corner verticals, butted between the horizontals (1.5" wide x 3.0" deep) |
-| 533.4 mm | 21.0 | 4 | Rack posts at the 19" EIA hole columns, between the flat rack rails |
-| 584.2 mm | 23.0 | 2 | Rack bottom rails, flat 1.5" tall, butted between the bottom long rails |
 
-**Corner scheme (v0.2):** verticals butt between the top/bottom horizontals
+**Corner scheme (v0.3):** verticals butt between the top/bottom horizontals
 of each end frame -> a rectangular 1.5" bezel. The four long beams butt
-between the front and back end frames at the very top/bottom. Rack top rails
-are full-width flat 1530s directly under the top beams; rack bottom rails and
-the rack posts sit between/on them. Total 1530 length 14,620 mm.
+between the front and back end frames at the very top/bottom. No 1530 rack
+members: between the bottom beams' top face (Z 76.2) and the top beams'
+underside (Z 609.6) is exactly 12U (533.4 mm). Total 1530 length 9,997.44 mm.
 
 ## Rear server rack
 
 | Item | Value |
 |---|---|
-| Units | **12U** (1U = 44.45 mm, 533.4 mm between the flat rack rails) |
-| Mounting columns | 465.1248 mm (18.312 in) EIA-310 spacing, centred: X 97.64 / 562.76 mm local |
-| Posts | 4 x 1530, 38.1 mm wide seen from the back x 76.2 mm deep x 533.4 mm tall, Z 38.1..571.5 |
-| Flat rails | 1.5" (38.1 mm) tall: bottom Z 0..38.1 (between the bottom long rails), top Z 571.5..609.6 (full width) |
-| Bay | Y 76.2..685.8 local = **609.6 mm (24.0") deep**, open to the back through the 584.2 x 609.6 mm back-frame opening |
-| Gap to the PC | 75.76 mm between the rack front and the Torrent's inner end |
+| Units | **12U** (1U = 44.45 mm, 533.4 mm between the bottom and top long beams) |
+| Mounting columns | 465.1248 mm (18.312 in) EIA-310 spacing, centred: local X 97.6376 / 562.7624 |
+| Vertical rack rails | 4 x off-the-shelf 12U rails (`rack-rail-19in-12u-vertical`): 533.4 mm tall, 44.45 mm hole face x 2.5 mm, 50.8 mm flange x 2.5 mm, 36 x 9.5 mm square cage-nut holes (3 per U, 1.2 mm corner radius) |
+| Rail placement | Back pair: hole face plane flush with the back end-frame inner face (Y 76.2), flange into the bay. PC-side pair: outer face flush with the PC inner face (Y 837.76), flange into the bay |
+| Bay | Y 76.2..837.76 local = **761.56 mm (30.0") deep**, open to the back through the 584.2 x 609.6 mm back-frame opening |
+| Gap to the PC | **0 mm** - the rack bay runs flush up to the Torrent's inner face |
 
-No rack gear is modelled yet.
+No rack gear is modelled yet. The rail is a simplified L-section; a real
+off-the-shelf rail's bracket/cage-nut details will differ.
 
 ## Plexiglass panels (3 mm clear)
 
@@ -154,65 +173,95 @@ No rack gear is modelled yet.
 The top is open (you can see the PC's glass panel from above) and the rear
 rack face stays open for gear.
 
-## Torrent TG inside at the top
+## Torrent TG inside at the top, flush with the front
 
 - `fractal-torrent` `VARIANTS["tg"]`: 544 x 242 x 530 mm, 4 mm glass both
   sides, 11.1 kg, 122 solids.
-- **Inside the frame**, world box **X -666.2..-136.2, Y 909.8..1453.8,
-  Z 405.7..647.7**: 530 mm across (X, 27.1 mm clear each side of the
-  verticals), 544 mm along (Y), 242 mm tall (Z).
-- **Top face at Z 647.7 = 685.8 - 38.1: 1.5" below the very top of the frame.**
-  The PC's rear (I/O) face sits flush with the inner face of the front end
-  frame (local Y 1305.56, world 1453.8) behind the 1.5" front top bezel.
+- **Inside the frame**, world box **X -933.7..-403.7, Y 986.0..1530.0,
+  Z 185.7..427.7** (local X 65.2..595.2, Y 837.76..1381.76, Z 405.7..647.7):
+  530 mm across (X, 27.1 mm clear each side of the verticals), 544 mm along
+  (Y), 242 mm tall (Z).
+- **Top face at local Z 647.7 = 685.8 - 38.1: 1.5" below the very top of the
+  frame.** The PC's rear (I/O) face is **flush with the front face of the
+  frame** (local Y 1381.76, world 1530.0) behind the 1.5" front top bezel.
 - **Orientation (turned 180 deg vs v0.1):** left glass panel **up**, right
   panel on the slide rails; **top-panel controls / I/O face the rig (+X)**;
   **PC rear faces the front (+Y, pedal end)** so it **slides out the front**;
-  the case front grille faces the rack-side gap.
+  the case front grille faces the rack bay.
 - **Slide-out:** front opening 584.2 x 609.6 mm; PC passes with 27.1 mm each
   side and flush under the 1.5" top bezel; forward sweep is clear.
 - **Provisional slide rails:** two 2" x 2" x 1/8" (50.8 x 50.8 x 3.175 mm)
-  aluminium angle rails, 620 mm long (local Y 740..1360), top flange flush
-  with the PC underside at Z 405.7. Bearing **23.7 mm** under each long edge
-  of the PC; the front 54.4 mm of each rail lies against the inner face of a
-  front end-frame vertical for bolting. Separate part + viewer layer so they
-  are easy to swap when you design the real rails.
+  aluminium angle rails, **544 mm long** (local Y 837.76..1381.76, flush from
+  the PC inner face to the front face), top flange flush with the PC
+  underside at Z 405.7. Bearing **23.7 mm** under each long edge of the PC;
+  the front **76.2 mm** of each rail lies against the inner face of a front
+  end-frame vertical for bolting. Separate part + viewer layer so they are
+  easy to swap when you design the real rails.
+
+## Clearance to the moving rig (full 6-DOF motion)
+
+The sim rig rides on the **eRacing-Lab RS ULTIMATE Gen 2** platform: four
+vertical actuators (150 mm stroke -> +/-75 mm) at (+/-376, +/-510) mm about
+the platform centre (world 290, 725), two Traction-Loss actuators and one
+Surge actuator (100 mm working stroke -> +/-50 mm). The pose domain is the
+exact actuator-feasible set of all seven strokes (`pose_feasible`), which is
+slightly larger than the viewer's pure-axis slider limits (+/-8.4 deg pitch,
++/-11.4 deg roll, +/-10 deg yaw, +/-75 mm heave, +/-50 mm surge/sway).
+
+`motion.swept_envelope` sweeps the actual rig geometry (body vertices) over
+that domain inside the sidecar's Y/Z window (Y 148.24..1533.0, Z -220..465.8):
+
+| Item | Value |
+|---|---|
+| Worst-case left reach | **X = -325.47 mm** (check with body vertices: -325.25 mm; reference constant `RIG_SWEPT_LEFT_X_MM` = -325.5 mm) |
+| Driven by | Left vertical actuator cylinder, top-left corner (-123.7, 184.6, 532) mm |
+| At pose | heave 0.00, pitch 0.00, roll **-11.43 deg**, surge **-48.80 mm**, sway **-3.49 mm**, yaw **-11.46 deg** (all 7 strokes inside limits) |
+| Upper-layer reach (sway/yaw only) | X = -290.42 mm (upper layer D-beam corner) |
+| Static RS platform footprint | X = -260.0 mm |
+| Sidecar right face | X = **-335.5 mm** -> **10.0 mm clearance** to the swept envelope |
+| Rest gaps | 75.5 mm to the RS platform footprint, 295.5 mm to the rig's left uprights |
+| Monitors | sit above the sidecar: at rest the left monitor hardware starts at Z 877.6 mm (shells) / 950 mm (VESA) / 1020 mm (arm) = 411.8 / 484.2 / 554.2 mm above the sidecar top (world Z 465.8) |
 
 ## Fit checks
 
-`check_sidecar(spec)` runs eleven design-rule checks; with the real sim-rig
-bodies it adds two more. All thirteen pass (`exports/fit/sidecar-fit.json`):
+`check_sidecar(spec)` runs twelve design-rule checks; with the full sim-rig
+bodies it adds three more. All fifteen pass (`exports/fit/sidecar-fit.json`):
 
-`long_rails`, `end_frames`, `rack_19inch`, `monitor_arm_clearance`,
-`rig_gap`, `pc_inside_at_top`, `torrent_orientation`, `pc_slides_out_front`,
-`pc_slide_rails`, `plexi_mounting`, `junctions_disjoint`, plus
-`rig_reference` and `rig_no_overlap` (no sidecar part box overlaps any of the
-91 sim-rig body boxes; the sidecar top is 264.2 mm below the lowest left
-monitor hardware).
+`long_rails`, `end_frames`, `rack_19inch`, `rack_rails`, `monitor_clearance`,
+`rig_motion_clearance`, `pc_inside_at_top`, `torrent_orientation`,
+`pc_slides_out_front`, `pc_slide_rails`, `plexi_mounting`,
+`junctions_disjoint`, plus `rig_reference`, `rig_no_overlap` and
+`rig_motion_swept` (no sidecar part overlaps any of the 143 sim-rig bodies at
+rest and the sidecar clears the swept envelope over the full
+actuator-feasible 6-DOF motion range).
 
 ## Design notes and open questions
 
 See [`docs/SIDECAR_DESIGN.md`](docs/SIDECAR_DESIGN.md) for the junction
-diagram, rack details, mass estimate and open items (rack gear presets,
-final slide-rail design, front bay use, feet/levellers, cabling access).
+diagram, rack details, motion-clearance notes, mass estimate and open items
+(rack gear presets, final slide-rail design, clearance to the sidecar in
+special poses, front bay use, feet/levellers, cabling access).
 
 ## Repository layout
 
 | Path | What it is |
 |---|---|
 | `src/sim_rig_sidecar/params.py` | Every dimension as data: `SidecarSpec` (`SIDECAR`), rig reference constants |
-| `src/sim_rig_sidecar/frame.py` | v0.2 1530 layout, 20-piece cut list, placed frame instances |
+| `src/sim_rig_sidecar/frame.py` | v0.3 1530 layout, 12-piece cut list, placed frame instances |
 | `src/sim_rig_sidecar/profiles.py` | 15-series 1530 simplified T-slot section |
+| `src/sim_rig_sidecar/rack_rails.py` | Off-the-shelf 12U vertical rack rails (one part, four placements) |
 | `src/sim_rig_sidecar/plexi.py` | 3 mm plexiglass panels and hole patterns |
-| `src/sim_rig_sidecar/slide_rails.py` | Provisional 2" x 2" x 1/8" angle slide rails |
-| `src/sim_rig_sidecar/torrent_mount.py` | Torrent TG placement inside at the top |
-| `src/sim_rig_sidecar/rig_reference.py` | Sim-rig reference bodies from pinned `sim-rig` |
-| `src/sim_rig_sidecar/fit.py` | Fit, clearance, rack and mass checks |
+| `src/sim_rig_sidecar/slide_rails.py` | Provisional 2" x 2" x 1/8" angle slide rails (544 mm) |
+| `src/sim_rig_sidecar/torrent_mount.py` | Torrent TG placement inside at the top, flush with the front |
+| `src/sim_rig_sidecar/motion.py` | RS ULTIMATE Gen 2 6-DOF kinematics and swept-envelope calculation |
+| `src/sim_rig_sidecar/rig_reference.py` | Full sim-rig reference bodies from pinned `sim-rig` (chassis + RS platform + monitors) |
+| `src/sim_rig_sidecar/fit.py` | Fit, clearance, motion-envelope, rack and mass checks |
 | `src/sim_rig_sidecar/model.py` | Placed instances, unique parts, BOM |
 | `src/sim_rig_sidecar/export.py` | Regenerates `exports/` |
 | `tools/generate_viewer.py` | Writes `models/sim-rig-sidecar.glb` and `viewer.json` |
-| `exports/` | `sidecar-frame.step` (20 extrusions), `sim-rig-sidecar.step` (147 solids), `parts/*.step` (27), `fit/sidecar-fit.json`, `bom.json`, `metrics.json`, viewer HTML |
+| `exports/` | `sidecar-frame.step` (12 extrusions), `sim-rig-sidecar.step` (143 solids), `parts/*.step` (26), `fit/sidecar-fit.json`, `bom.json`, `metrics.json`, viewer HTML |
 | `docs/` | `index.html`, `SIDECAR_DESIGN.md`, images |
-| `tests/` | 27 geometry, fit and viewer regression tests |
+| `tests/` | 34 geometry, motion, fit and viewer regression tests |
 
 Exports are committed: the `CAD` workflow reruns `python -m
 sim_rig_sidecar.export` and fails if the committed files drift. The `Pages`
@@ -223,9 +272,10 @@ workflow deploys `docs/`.
 Mixed-license repository following Fortney Manufacturing LLC policy:
 
 - Sidecar design, geometry source (`params.py`, `geom.py`, `profiles.py`,
-  `frame.py`, `plexi.py`, `slide_rails.py`, `torrent_mount.py`, `fit.py`,
-  `model.py`) and CAD outputs (`exports/`, `models/`): **CERN-OHL-S-2.0**
-  (`LICENSE`, `LICENSES/CERN-OHL-S-2.0.txt`)
+  `frame.py`, `rack_rails.py`, `plexi.py`, `slide_rails.py`,
+  `torrent_mount.py`, `motion.py`, `rig_reference.py`, `fit.py`, `model.py`)
+  and CAD outputs (`exports/`, `models/`): **CERN-OHL-S-2.0** (`LICENSE`,
+  `LICENSES/CERN-OHL-S-2.0.txt`)
 - Python software (`export.py`, `tools/`, `tests/`, workflows):
   **GPL-3.0-only** (`LICENSES/GPL-3.0-only.txt`)
 - Documentation (`README.md`, `docs/SIDECAR_DESIGN.md`, policy documents):

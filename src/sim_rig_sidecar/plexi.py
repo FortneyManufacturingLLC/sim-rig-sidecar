@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""3 mm clear plexiglass panels for the sidecar (concept v0.2).
+"""3 mm clear plexiglass panels for the sidecar (concept v0.3).
 
 Three panels enclose the sides and the lower front of the frame while leaving
 the top open (the Torrent sits inside at the top, its glass panel visible
@@ -37,7 +37,7 @@ PANEL_CORNER_RADIUS_MM = 6.0
 def side_panel_hole_rows_z(spec: SidecarSpec = SIDECAR) -> tuple[float, float]:
     """Z rows of the side-panel holes: the inner slot of the bottom / top rail."""
     bottom = spec.rail_long_mm - spec.rail_short_mm / 2.0  # 57.15
-    top = spec.z_rack_top_top_mm + (spec.rail_long_mm - spec.rail_short_mm) / 2.0  # 628.65
+    top = spec.height_mm - spec.rail_long_mm + (spec.rail_long_mm - spec.rail_short_mm) / 2.0  # 628.65
     return (bottom, top)
 
 

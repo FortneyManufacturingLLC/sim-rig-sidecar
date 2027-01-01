@@ -1,17 +1,15 @@
 {
   "cut_list_mm": {
     "1229.36": 4,
-    "533.4": 4,
-    "584.2": 2,
     "609.6": 4,
-    "660.4": 6
+    "660.4": 4
   },
   "dimensions_mm": {
     "clearance_to_arm": [
-      372.3
+      554.2
     ],
     "clearance_to_monitor_hardware": [
-      264.2
+      411.8
     ],
     "front_opening": [
       584.2,
@@ -20,9 +18,6 @@
     "front_side_clearance": [
       27.1
     ],
-    "gap_to_rig": [
-      25.0
-    ],
     "pc_top_below_frame_top": [
       38.1
     ],
@@ -30,7 +25,13 @@
       647.7
     ],
     "rack_to_pc_gap": [
-      75.76
+      0.0
+    ],
+    "rig_motion_clearance": [
+      10.0
+    ],
+    "rig_swept_left_x": [
+      -325.5
     ],
     "sidecar_frame": [
       660.4,
@@ -47,27 +48,33 @@
       1384.76,
       685.8
     ],
+    "static_clearance_to_chassis": [
+      295.5
+    ],
+    "static_clearance_to_platform": [
+      75.5
+    ],
     "torrent_world": [
       [
-        -666.2,
-        909.8,
-        405.7
+        -933.7,
+        986.0,
+        185.7
       ],
       [
-        -136.2,
-        1453.8,
-        647.7
+        -403.7,
+        1530.0,
+        427.7
       ]
     ],
     "world_max": [
-      -68.0,
+      -335.5,
       1533.0,
-      685.8
+      465.8
     ],
     "world_min": [
-      -734.4,
+      -1001.9,
       148.24,
-      0.0
+      -220.0
     ]
   },
   "frame": {
@@ -86,16 +93,17 @@
       1381.76,
       685.8
     ],
-    "solid_count": 20,
-    "volume_mm3": 27764029.0784
+    "solid_count": 12,
+    "volume_mm3": 18985270.7527
   },
   "mass_estimate_kg": {
-    "extrusions_kg": 74.96,
+    "extrusions_kg": 51.26,
     "plexi_kg": 6.97,
-    "sidecar_kg": 82.98,
-    "slide_rails_kg": 1.05,
+    "rack_rails_kg": 3.74,
+    "sidecar_kg": 62.88,
+    "slide_rails_kg": 0.92,
     "torrent_kg": 11.1,
-    "total_kg": 94.08
+    "total_kg": 73.98
   },
   "parts": {
     "badge": {
@@ -211,44 +219,6 @@
       ],
       "solid_count": 1,
       "volume_mm3": 2334570.8954
-    },
-    "extrusion-1530-533.4": {
-      "max_mm": [
-        19.05,
-        38.1,
-        533.4
-      ],
-      "min_mm": [
-        -19.05,
-        -38.1,
-        0.0
-      ],
-      "size_mm": [
-        38.1,
-        76.2,
-        533.4
-      ],
-      "solid_count": 1,
-      "volume_mm3": 1012933.653
-    },
-    "extrusion-1530-584.2": {
-      "max_mm": [
-        19.05,
-        38.1,
-        584.2
-      ],
-      "min_mm": [
-        -19.05,
-        -38.1,
-        0.0
-      ],
-      "size_mm": [
-        38.1,
-        76.2,
-        584.2
-      ],
-      "solid_count": 1,
-      "volume_mm3": 1109403.5247
     },
     "extrusion-1530-609.6": {
       "max_mm": [
@@ -535,6 +505,25 @@
       "solid_count": 1,
       "volume_mm3": 2967000.0
     },
+    "rack-rail-19in-12u-vertical": {
+      "max_mm": [
+        22.225,
+        50.8,
+        533.4
+      ],
+      "min_mm": [
+        -24.725,
+        0.0,
+        0.0
+      ],
+      "size_mm": [
+        46.95,
+        50.8,
+        533.4
+      ],
+      "solid_count": 1,
+      "volume_mm3": 119004.6246
+    },
     "rear-fan-mount": {
       "max_mm": [
         191.0,
@@ -573,24 +562,24 @@
       "solid_count": 1,
       "volume_mm3": 207538.6369
     },
-    "slide-rail-angle-2x2x1-8-620": {
+    "slide-rail-angle-2x2x1-8-544": {
       "max_mm": [
         88.9,
-        1360.0,
+        1381.76,
         405.7
       ],
       "min_mm": [
         38.1,
-        740.0,
+        837.76,
         354.9
       ],
       "size_mm": [
         50.8,
-        620.0,
+        544.0,
         50.8
       ],
       "solid_count": 1,
-      "volume_mm3": 193749.6125
+      "volume_mm3": 169999.66
     },
     "top-lid": {
       "max_mm": [
@@ -617,54 +606,53 @@
       584.2,
       609.6
     ],
-    "clear_between_posts_mm": 427.025,
-    "depth_mm": 609.6,
-    "flat_rail_height_mm": 38.1,
+    "depth_mm": 761.56,
+    "depth_mm_z": [
+      76.2,
+      609.6
+    ],
     "hole_columns_mm": 465.1248,
+    "hole_columns_x_mm": [
+      97.6376,
+      562.7624
+    ],
     "one_u_mm": 44.45,
     "panel_width_mm": 482.6,
-    "post_section_mm": [
-      38.1,
-      76.2
-    ],
-    "post_x_centres_mm": [
-      97.638,
-      562.762
-    ],
     "rack_y_mm": [
       76.2,
-      685.8
+      837.76
     ],
+    "rail_face_mm": 44.45,
+    "rail_flange_mm": 50.8,
+    "rail_hole_mm": 9.5,
+    "rail_holes": 36,
+    "rail_thickness_mm": 2.5,
     "u_space_mm": 533.4,
-    "units": 12,
-    "z_bottom_u_mm": [
-      38.1,
-      571.5
-    ]
+    "units": 12
   },
   "sidecar": {
     "max_mm": [
-      -68.0,
+      -335.5,
       1533.0,
-      685.8
+      465.8
     ],
     "min_mm": [
-      -734.4,
+      -1001.9,
       148.24,
-      -0.0
+      -220.0
     ],
     "size_mm": [
       666.4,
       1384.76,
       685.8
     ],
-    "solid_count": 147,
-    "volume_mm3": 41609883.3677
+    "solid_count": 143,
+    "volume_mm3": 33259643.6354
   },
   "torrent_origin_world_mm": [
-    -666.2,
-    909.8,
-    647.7000000000002
+    -933.7,
+    986.0,
+    427.70000000000005
   ],
-  "total_extrusion_length_mm": 14620.24
+  "total_extrusion_length_mm": 9997.44
 }

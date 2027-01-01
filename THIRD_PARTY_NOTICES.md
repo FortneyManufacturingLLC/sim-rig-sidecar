@@ -11,8 +11,9 @@ not bundled here:
 | [build123d](https://github.com/gumyr/build123d) | CAD modelling (via `fortney-cad`) | Apache-2.0 |
 | OpenCascade (OCP / OCCT) | Geometry kernel (via `build123d`) | LGPL-2.1 with OCCT exception |
 | [fortney-cad](https://github.com/FortneyManufacturingLLC/fortney-cad) | STEP export and shape metrics toolkit | see upstream repository |
-| [sim-rig](https://github.com/FortneyManufacturingLLC/sim-rig) @ a689f7a | Reference overlay and clearance checks (first-party) | CERN-OHL-S-2.0 / GPL-3.0-only / CC-BY-SA-4.0 per that repository |
-| [fractal-torrent](https://github.com/FortneyManufacturingLLC/fractal-torrent) @ 39f40fe | Torrent TG reference model seated on the deck (first-party) | CERN-OHL-S-2.0 / GPL-3.0-only / CC-BY-SA-4.0 per that repository |
+| [sim-rig](https://github.com/FortneyManufacturingLLC/sim-rig) @ b6874ac | Full reference overlay (rig + RS ULTIMATE Gen 2 platform nodes + 3 monitors, viewer-only) and static clearance checks (first-party) | CERN-OHL-S-2.0 / GPL-3.0-only / CC-BY-SA-4.0 per that repository |
+| [rs-ultimate](https://github.com/FortneyManufacturingLLC/rs-ultimate) @ b7fad8a | 6-DOF motion kinematics mirrored from `tools/motion.js` for the swept-envelope clearance check (first-party) | CERN-OHL-S-2.0 / GPL-3.0-only / CC-BY-SA-4.0 per that repository |
+| [fractal-torrent](https://github.com/FortneyManufacturingLLC/fractal-torrent) @ 39f40fe | Torrent TG reference model seated inside at the top (first-party) | CERN-OHL-S-2.0 / GPL-3.0-only / CC-BY-SA-4.0 per that repository |
 | [uv](https://docs.astral.sh/uv/) | Python environment and lockfile | Apache-2.0 / MIT |
 | pytest | Tests | MIT |
 | numpy, pygltflib | GLB generation for the hardware viewer (`tools/`) | BSD-3-Clause / MIT |
@@ -21,7 +22,8 @@ not bundled here:
 ## Product information
 
 The sidecar uses generic 15-series 1530 T-slot extrusion (1.5" x 3.0"), 3 mm
-clear plexiglass sheet, EIA-310 19-inch rack dimensions (1U = 44.45 mm,
+clear plexiglass sheet, 2" x 2" x 1/8" aluminium angle, 2.5 mm sheet-steel
+19-inch rack rails, EIA-310 19-inch rack dimensions (1U = 44.45 mm,
 18.312" hole columns) and standard 1/4"-20 / M6 fasteners. The section in
 `src/sim_rig_sidecar/profiles.py` is a first-party parametric simplification,
 not a vendor profile drawing. No vendor CAD, photos or manuals are

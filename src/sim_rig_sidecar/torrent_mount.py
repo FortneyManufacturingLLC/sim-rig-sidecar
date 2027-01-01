@@ -3,10 +3,12 @@
 
 The Torrent reference model comes from the pinned ``fractal-torrent`` package
 (``VARIANTS["tg"]``: 4 mm tempered glass on both sides, 544 x 242 x 530 mm).
-Concept v0.2 places it **inside the enclosure at the top** (not on top of
+Concept v0.3 places it **inside the enclosure at the top** (not on top of
 it): its top face is 1.5" (38.1 mm) below the top of the frame, so it passes
 under the 1.5" front top bezel and **slides out the front** (the pedal end of
-the rig, world +Y).
+the rig, world +Y).  It is pushed all the way forward: the case rear (I/O)
+face is flush with the sidecar's front face (local Y = length), and the
+server rack bay behind it runs flush up to the case's inner face.
 
 Orientation (a 180-degree turn relative to v0.1):
 
@@ -51,9 +53,10 @@ GLASS_GROUPS = ("left_panel", "right_panel")
 
 def torrent_origin_world(spec: SidecarSpec = SIDECAR) -> tuple[float, float, float]:
     """World position of the Torrent case-frame origin (case corner 0, 0, 0)."""
-    ox = spec.world_origin_mm[0] + spec.pc_x0_mm
-    oy = spec.world_origin_mm[1] + spec.pc_y0_mm
-    oz = spec.pc_z_top_mm
+    wx, wy, wz = spec.world_origin_mm
+    ox = wx + spec.pc_x0_mm
+    oy = wy + spec.pc_y0_mm
+    oz = wz + spec.pc_z_top_mm
     return (ox, oy, oz)
 
 

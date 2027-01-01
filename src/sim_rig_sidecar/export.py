@@ -7,10 +7,11 @@ Run from the repository root:
 
 Writes under ``exports/``:
 
-* ``sidecar-frame.step``        - the 20 cut 1530 extrusions (sidecar local frame)
-* ``sim-rig-sidecar.step``     - sidecar frame + plexi + slide rails + Torrent TG (world = sim-rig frame)
-* ``parts/<part-key>.step``    - one STEP per unique part (5 extrusions, 2 plexi, 1 angle rail, 19 Torrent)
-* ``fit/sidecar-fit.json``     - design-rule checks incl. clearance to the real sim-rig bodies
+* ``sidecar-frame.step``        - the 12 cut 1530 extrusions (sidecar local frame)
+* ``sim-rig-sidecar.step``     - frame + rack rails + plexi + slide rails + Torrent TG (world = sim-rig frame)
+* ``parts/<part-key>.step``    - one STEP per unique part (3 extrusions, 1 rack rail, 2 plexi, 1 angle rail, 19 Torrent)
+* ``fit/sidecar-fit.json``     - design-rule checks incl. static clearance to the real sim-rig bodies and
+  the swept-envelope clearance over the rig's full actuator-feasible 6-DOF motion range
 * ``bom.json``, ``metrics.json`` - bill of materials and geometry metrics
 
 The reusable CAD workflow reruns this module and fails when the committed
@@ -32,7 +33,7 @@ from .model import (
     sidecar_instances_world,
 )
 from .params import SIDECAR
-from .rig_reference import rig_bboxes
+from .rig_reference import rig_motion_bodies
 from .torrent_mount import torrent_origin_world
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -56,6 +57,10 @@ def main() -> int:
     # --- unique parts first (a body cannot be re-exported once assembled) --
     parts = build_unique_parts(spec)
     part_metrics: dict[str, dict] = {}
+    for stale in PARTS.glob("*.step"):
+        if stale.stem not in parts:
+            stale.unlink()
+            print(f"removed stale exports/parts/{stale.name}")
     for key in sorted(parts):
         export_step(parts[key], PARTS / f"{key}.step")
         part_metrics[key] = shape_metrics(parts[key])
@@ -73,7 +78,7 @@ def main() -> int:
     print(f"wrote exports/sim-rig-sidecar.step ({len(assembly.solids())} solids)")
 
     # --- design-rule / fit report against the real sim-rig bodies -----------
-    report = check_sidecar(spec, rig_boxes=rig_bboxes())
+    report = check_sidecar(spec, rig_bodies=rig_motion_bodies())
     _write_json(FIT / "sidecar-fit.json", report.to_dict())
     status = "ok" if report.ok else "ERRORS: " + "; ".join(f"{c.name}: {c.detail}" for c in report.errors)
     print(f"wrote exports/fit/sidecar-fit.json ({status})")

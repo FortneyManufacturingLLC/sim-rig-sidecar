@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""Assembly, unique-part and BOM views of the Sim-Rig-Sidecar (concept v0.2).
+"""Assembly, unique-part and BOM views of the Sim-Rig-Sidecar (concept v0.3).
 
 Everything is placed in the **world frame** of the sim rig (X across, +Y
-toward the pedals = front, +Z up, origin at the rig's rear-left floor corner),
-so the sidecar bodies, the Torrent and the ``sim-rig`` reference bodies can be
-dropped into the same scene.
+toward the pedals = front, +Z up, origin at the rig's rear-left base-frame
+corner, room floor at Z = -220), so the sidecar bodies, the Torrent and the
+full ``sim-rig`` reference (rig + RS ULTIMATE motion platform + monitors) can
+be dropped into the same scene.
 """
 from __future__ import annotations
 
@@ -23,12 +24,18 @@ from .plexi import (
     plexi_instances,
     side_panel_key,
 )
+from .rack_rails import (
+    RACK_RAIL_KEY,
+    build_rack_rail,
+    rack_rail_instances,
+)
 from .slide_rails import build_slide_rail, slide_rail_instances, slide_rail_key
 from .torrent_mount import TORRENT_VARIANT, torrent_instances_world
 
-#: Nodes that belong to the sidecar (frame + plexi + slide rails + Torrent).
+#: Nodes that belong to the sidecar (frame + rack rails + plexi + slide rails + Torrent).
 SIDECAR_NODES: tuple[str, ...] = (
     "sidecar_frame",
+    "rack_rails",
     "sidecar_plexi",
     "slide_rails",
     "torrent_body",
@@ -52,6 +59,8 @@ def part_display_name(part_key: str) -> str:
         return f"15-series 1530 T-slot extrusion, {length:g} mm ({length / 25.4:.2f} in), raw silver"
     if part_key.startswith(_RAIL_PREFIX):
         return "Aluminium angle slide rail, 2 in x 2 in x 1/8 in, raw silver"
+    if part_key == RACK_RAIL_KEY:
+        return "19-inch vertical rack rail, 12U, 1.75 in hole face x 2 in flange, 2.5 mm steel, 36 square holes"
     for prefix, name in _PLEXI_NAMES.items():
         if part_key.startswith(prefix):
             dims = part_key[len(prefix) + 1 :]
@@ -60,12 +69,17 @@ def part_display_name(part_key: str) -> str:
 
 
 def sidecar_instances_local(spec: SidecarSpec = SIDECAR) -> list[AssemblyInstance]:
-    """Frame, plexi and slide rail instances in the sidecar local frame."""
-    return frame_instances(spec) + plexi_instances(spec) + slide_rail_instances(spec)
+    """Frame, rack rails, plexi and slide rail instances in the sidecar local frame."""
+    return (
+        frame_instances(spec)
+        + rack_rail_instances(spec)
+        + plexi_instances(spec)
+        + slide_rail_instances(spec)
+    )
 
 
 def sidecar_instances_world(spec: SidecarSpec = SIDECAR) -> list[AssemblyInstance]:
-    """Frame + plexi + slide rails + seated Torrent, all in the world (sim-rig) frame."""
+    """Frame + rack rails + plexi + slide rails + seated Torrent, in the world (sim-rig) frame."""
     ox, oy, oz = spec.world_origin_mm
     out: list[AssemblyInstance] = []
     for inst in sidecar_instances_local(spec):
@@ -84,13 +98,14 @@ def build_sidecar_assembly(spec: SidecarSpec = SIDECAR) -> Compound:
 
 
 def build_sidecar_frame_assembly(spec: SidecarSpec = SIDECAR) -> Compound:
-    """The 20 cut 1530 extrusions as one compound (sidecar local frame)."""
+    """The 12 cut 1530 extrusions as one compound (sidecar local frame)."""
     return Compound(children=[inst.body for inst in frame_instances(spec)], label="sim-rig-sidecar-frame")
 
 
 def build_unique_parts(spec: SidecarSpec = SIDECAR) -> dict[str, object]:
     """One representative body per unique part key (local / case frames)."""
     parts: dict[str, object] = dict(frame_unique_parts(spec))
+    parts[RACK_RAIL_KEY] = build_rack_rail(spec)
     parts[side_panel_key(spec)] = build_side_panel(spec)
     parts[front_panel_key(spec)] = build_front_panel(spec)
     parts[slide_rail_key(spec)] = build_slide_rail(spec)

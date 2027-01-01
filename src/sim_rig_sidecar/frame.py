@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""1530 extrusion frame of the Sim-Rig-Sidecar, concept v0.2 (sidecar frame).
+"""1530 extrusion frame of the Sim-Rig-Sidecar, concept v0.3 (sidecar frame).
 
 Layout (sidecar local frame: X 0..width, Y 0 back .. length front/pedal end,
 Z up, Z 0 on the floor):
@@ -13,13 +13,12 @@ Z up, Z 0 on the floor):
 * **Four 48.4" left/right beams** (1.5" wide x 3.0" tall) butted **between
   the front and back end frames** at the very top and bottom corners
   (Y 76.2..1305.56). Overall length = 48.4" + 2 x 3.0" = 54.4" (1381.76 mm).
-* **Rear server rack**: four 21.0" (533.4 mm) posts at the 19" EIA hole
-  columns standing on two 23.0" (584.2 mm) flat bottom rails butted between
-  the bottom long rails, carrying two 26.0" (660.4 mm) full-width flat top
-  rails directly under the top long rails. Rack bay Y 76.2..685.8 (24.0").
-* **Slide rails are not frame extrusions** - see :mod:`sim_rig_sidecar.slide_rails`.
+* **No 1530 rack members**: the four long beams are the rack's top and bottom
+  rails; the 12U rack itself is carried by four off-the-shelf vertical rack
+  rails (:mod:`sim_rig_sidecar.rack_rails`).
+* Slide rails and rack rails are not frame extrusions.
 
-Cut list (20 pieces): 4 x 1229.36, 6 x 660.4, 4 x 609.6, 4 x 533.4, 2 x 584.2.
+Cut list (12 pieces): 4 x 1229.36, 4 x 660.4, 4 x 609.6.
 """
 from __future__ import annotations
 
@@ -38,15 +37,13 @@ def extrusion_key(length_mm: float) -> str:
 
 
 def cut_list(spec: SidecarSpec = SIDECAR) -> dict[float, int]:
-    """1530 cut list ``{length_mm: quantity}`` (20 pieces for the default)."""
+    """1530 cut list ``{length_mm: quantity}`` (12 pieces for the default)."""
     lengths = [
         round(spec.long_rail_mm, 3),  # 1229.36: 4 long rails, 48.4"
-        round(spec.width_mm, 3),  # 660.4: 4 end-frame horizontals + 2 rack top rails, 26.0"
+        round(spec.width_mm, 3),  # 660.4: 4 end-frame horizontals, 26.0"
         round(spec.end_vertical_len_mm, 3),  # 609.6: 4 corner verticals, 24.0"
-        round(spec.u_stack_mm, 3),  # 533.4: 4 rack posts, 21.0"
-        round(spec.inner_width_mm, 3),  # 584.2: 2 rack bottom rails, 23.0"
     ]
-    quantities = [4, 6, 4, 4, 2]
+    quantities = [4, 4, 4]
     return dict(zip(lengths, quantities))
 
 
@@ -56,7 +53,7 @@ def total_extrusion_length_mm(spec: SidecarSpec = SIDECAR) -> float:
 
 
 def frame_instances(spec: SidecarSpec = SIDECAR) -> list[AssemblyInstance]:
-    """All 20 cut 1530 extrusions, placed in the sidecar local frame."""
+    """All 12 cut 1530 extrusions, placed in the sidecar local frame."""
     spec.validate()
     out: list[AssemblyInstance] = []
     w, length, height = spec.width_mm, spec.length_mm, spec.height_mm
@@ -98,33 +95,6 @@ def frame_instances(spec: SidecarSpec = SIDECAR) -> list[AssemblyInstance]:
                 AssemblyInstance(f"end-{face}-vertical-{side}", key_vert, "sidecar_frame", body)
             )
 
-    # --- rear server rack ----------------------------------------------------
-    rack_yc_rear = spec.rack_y0_mm + l / 2.0
-    rack_yc_front = spec.rack_y1_mm - l / 2.0
-    rack_rows = (("rear", rack_yc_rear), ("front", rack_yc_front))
-
-    # rack top rails: full width, flat 1.5" tall, under the top long rails
-    zc_top_flat = spec.z_rack_top_bottom_mm + half
-    for row, yc in rack_rows:
-        body = place(horiz_profile, (0.0, yc, zc_top_flat), *FLAT_ALONG_X)
-        out.append(AssemblyInstance(f"rack-top-rail-{row}", key_horiz, "sidecar_frame", body))
-
-    # rack posts: 21.0" verticals at the 19" EIA hole columns, between the rails
-    key_post = extrusion_key(spec.u_stack_mm)
-    post_profile = profile_1530(spec.u_stack_mm)
-    post_x = spec.rack_post_centres_x_mm
-    for row, yc in rack_rows:
-        for side, xc in (("left", post_x[0]), ("right", post_x[1])):
-            body = place(post_profile, (xc, yc, spec.z_rack_bottom_top_mm), *_IDENTITY)
-            out.append(AssemblyInstance(f"rack-post-{row}-{side}", key_post, "sidecar_frame", body))
-
-    # rack bottom rails: flat 1.5" tall, butted between the bottom long rails
-    key_inner = extrusion_key(spec.inner_width_mm)
-    inner_profile = profile_1530(spec.inner_width_mm)
-    for row, yc in rack_rows:
-        body = place(inner_profile, (s, yc, half), *FLAT_ALONG_X)
-        out.append(AssemblyInstance(f"rack-bottom-rail-{row}", key_inner, "sidecar_frame", body))
-
     return out
 
 
@@ -134,7 +104,7 @@ def frame_unique_parts(spec: SidecarSpec = SIDECAR) -> dict[str, Part]:
 
 
 def frame_assembly(spec: SidecarSpec = SIDECAR) -> Compound:
-    """The 20-extrusion frame as one compound (sidecar local frame)."""
+    """The 12-extrusion frame as one compound (sidecar local frame)."""
     return Compound(
         children=[inst.body for inst in frame_instances(spec)], label="sidecar-1530-frame"
     )

@@ -6,7 +6,7 @@ import pytest
 
 from sim_rig_sidecar.model import sidecar_instances_world
 from sim_rig_sidecar.params import SIDECAR
-from sim_rig_sidecar.rig_reference import rig_bboxes
+from sim_rig_sidecar.rig_reference import rig_motion_bodies
 
 
 @pytest.fixture(scope="session")
@@ -15,5 +15,6 @@ def world_instances():
 
 
 @pytest.fixture(scope="session")
-def rig_boxes():
-    return rig_bboxes()
+def rig_bodies():
+    """All 143 sim-rig solids (rig + RS ULTIMATE platform + monitors) with motion groups."""
+    return rig_motion_bodies()

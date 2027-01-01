@@ -3,7 +3,7 @@
 
 With the PC now sitting **inside** the enclosure at the top (top face 1.5"
 below the top of the frame), it needs something to rest on: two pieces of
-**2" x 2" x 1/8" (50.8 x 50.8 x 3.175 mm) aluminium angle**, 620 mm long,
+**2" x 2" x 1/8" (50.8 x 50.8 x 3.175 mm) aluminium angle**, 544 mm long,
 running front-to-back under the PC's long edges.
 
 * Top flange face at Z = ``pc_z_bottom_mm`` (405.7): the PC rests on it and
@@ -12,9 +12,10 @@ running front-to-back under the PC's long edges.
   Vertical leg against the inner face of the front left corner vertical
   (X 38.1..41.275, Z 354.9..402.525), horizontal leg inboard (X 38.1..88.9,
   Z 402.525..405.7). Right rail mirrored about the centre.
-* Local Y 740.0..1360.0: the rear end sits 21.6 mm behind the seated PC's
-  inner end; the front 54.44 mm overlaps the inner faces of the front
-  end-frame verticals (Y 1305.56..1360.0) where it bolts on (2 bolts each).
+* Local Y 837.76..1381.76: starts flush with the PC's inner face and ends
+  flush with the sidecar front face. The front 76.2 mm overlaps the inner
+  faces of the front end-frame verticals (Y 1305.56..1381.76) where it bolts
+  on (2 bolts each).
 
 These are a first-pass placeholder for the planned angle-stock rails; they
 are their own viewer layer (``slide_rails``) and their own part key so they

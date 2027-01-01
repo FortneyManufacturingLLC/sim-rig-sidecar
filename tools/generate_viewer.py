@@ -6,8 +6,10 @@ Run from the repository root::
     uv run python tools/generate_viewer.py
     python ../hardware-viewer/tools/build_viewer.py viewer.json
 
-Writes ``models/sim-rig-sidecar.glb`` (5 nodes: ``sim_rig`` reference,
-``sidecar_frame``, ``sidecar_plexi``, ``torrent_body``, ``torrent_glass``) and
+Writes ``models/sim-rig-sidecar.glb`` (7 nodes: the full ``sim_rig`` reference
+- 85 rig CAD bodies + 42 RS ULTIMATE bottom-assembly solids + 4 RS vertical
+actuators + 12 monitor solids - then ``sidecar_frame``, ``rack_rails``,
+``sidecar_plexi``, ``slide_rails``, ``torrent_body``, ``torrent_glass``) and
 ``viewer.json``. The manifest's ``build.outputs`` point the shared
 hardware-viewer builder at ``docs/index.html`` and
 ``exports/sim-rig-sidecar-viewer.html``.
@@ -50,6 +52,7 @@ GLB_NAME = "models/sim-rig-sidecar.glb"
 MATERIALS: dict[str, tuple[str, tuple[float, float, float], float, float, float | None]] = {
     "sim_rig": ("sim_rig_reference_grey", (0.155, 0.165, 0.185), 0.40, 0.55, None),
     "sidecar_frame": ("aluminium_1530_raw_silver", (0.720, 0.740, 0.770), 0.88, 0.32, None),
+    "rack_rails": ("rack_rail_steel", (0.330, 0.345, 0.365), 0.85, 0.42, None),
     "sidecar_plexi": ("plexiglass_clear_3mm", (0.540, 0.780, 0.860), 0.0, 0.08, 0.32),
     "slide_rails": ("aluminium_angle_raw_silver", (0.640, 0.660, 0.690), 0.88, 0.36, None),
     "torrent_body": ("torrent_charcoal", (0.050, 0.055, 0.065), 0.45, 0.50, None),
@@ -59,6 +62,7 @@ MATERIALS: dict[str, tuple[str, tuple[float, float, float], float, float, float 
 EXPLODE: dict[str, float] = {
     "sim_rig": 0.0,
     "sidecar_frame": 0.0,
+    "rack_rails": 0.2,
     "sidecar_plexi": 0.35,
     "slide_rails": 0.15,
     "torrent_body": 0.45,
@@ -66,11 +70,15 @@ EXPLODE: dict[str, float] = {
 }
 
 NODE_CONTROLS: dict[str, tuple[str, str]] = {
-    "sim_rig": ("Reference", "Fortney sim rig (sim-rig @ a689f7a) - the sidecar parks to its left"),
-    "sidecar_frame": ("Sidecar", "1530 frame, raw silver - 4 long rails, 2 bezel end frames, 12U rack (20 cuts)"),
+    "sim_rig": (
+        "Reference",
+        "Fortney sim rig + RS ULTIMATE Gen 2 motion platform + 3 monitors (sim-rig @ b6874ac, 143 solids)",
+    ),
+    "sidecar_frame": ("Sidecar", "1530 frame, raw silver - 4 long rails + 2 bezel end frames (12 cuts)"),
+    "rack_rails": ("Sidecar", "4 off-the-shelf 19 in 12U vertical rack rails, 2.5 mm steel, 36 square holes each"),
     "sidecar_plexi": ("Sidecar", "3 mm clear plexiglass - left + right side panels and the lower front panel"),
-    "slide_rails": ("Sidecar", "Provisional 2 x 2 x 1/8 in aluminium angle slide rails under the PC"),
-    "torrent_body": ("Torrent (TG)", "Torrent TG inside at the top: case, fans and internals"),
+    "slide_rails": ("Sidecar", "2 x 2 x 1/8 in aluminium angle slide rails under the PC, 544 mm long"),
+    "torrent_body": ("Torrent (TG)", "Torrent TG inside at the top, flush with the front face: case, fans and internals"),
     "torrent_glass": ("Torrent (TG)", "Torrent TG tempered glass side panels (left panel up)"),
 }
 
@@ -137,8 +145,8 @@ def write_glb(path: Path, linear_mm: float, angular: float) -> None:
     tri_total = 0
     for node_name in VIEWER_NODES:
         mat_name, rgb, metallic, roughness, alpha = MATERIALS[node_name]
-        tol = 1.0 if node_name == "sim_rig" else linear_mm
-        ang = 0.7 if node_name == "sim_rig" else angular
+        tol = 1.4 if node_name == "sim_rig" else linear_mm
+        ang = 0.9 if node_name == "sim_rig" else angular
         pos, nrm = _tessellate(node_shapes[node_name], tol, ang)
         tri_total += len(pos) // 3
         pv = add_view(pos.tobytes(), 34962)
@@ -243,6 +251,7 @@ def _manifest() -> dict:
 
     everything = set(VIEWER_NODES)
     frame = {"sidecar_frame"}
+    rack = {"rack_rails"}
     plexi = {"sidecar_plexi"}
     rails = {"slide_rails"}
     rig = {"sim_rig"}
@@ -250,7 +259,8 @@ def _manifest() -> dict:
         preset(
             "sidecar-full",
             "Sidecar + rig + Torrent",
-            "The whole scene: sim rig, 1530 sidecar with plexi, the Torrent TG inside at the top.",
+            "The whole scene: the full sim rig with its RS ULTIMATE motion platform and monitors, the 1530 sidecar "
+            "with rack rails and plexi, and the Torrent TG inside at the top.",
             everything,
         ),
         preset(
@@ -261,27 +271,27 @@ def _manifest() -> dict:
         ),
         preset(
             "sidecar-frame",
-            "Frame only - 20 x 1530",
-            "Just the raw-silver 1530 frame (4 long rails, 6 verticals, 6 flat horizontals, 4 rack posts) beside the rig.",
+            "Frame only - 12 x 1530",
+            "Just the raw-silver 1530 frame (4 long rails + 2 bezel end frames) beside the rig.",
             frame | rig,
         ),
         preset(
             "sidecar-plexi-off",
             "Plexi panels off",
-            "Rig, frame, slide rails and Torrent with the three plexiglass panels hidden.",
+            "Rig, frame, rack rails, slide rails and Torrent with the three plexiglass panels hidden.",
             everything - plexi,
         ),
         preset(
             "sidecar-no-torrent",
             "No Torrent - see rack + rails",
-            "Rig, sidecar frame, plexi and the angle slide rails: empty top bay, rack and slide path visible.",
-            rig | frame | plexi | rails,
+            "Rig, sidecar frame, rack rails, plexi and the angle slide rails: empty top bay, 12U rack and slide path visible.",
+            rig | frame | rack | plexi | rails,
         ),
         preset(
             "sidecar-rear-rack",
-            "Rear rack view - frame only",
-            "Looking at the rear of the rig and the 12U rear rack bay of the sidecar (plexi and Torrent hidden).",
-            frame | rig,
+            "Rear rack view - frame + rack rails",
+            "Looking at the rear of the rig and the 12U rear rack bay of the sidecar (plexi, slide rails and Torrent hidden).",
+            frame | rack | rig,
             view="front",
         ),
         preset(
@@ -301,20 +311,25 @@ def _manifest() -> dict:
             "kicker": "FORTNEYMFG / SIM-RIG SIDECAR",
             "heading_html": "Sim-Rig <span>Sidecar</span>",
             "lead_html": (
-                "Working concept (v0.2) for a <strong>15-series 1530 sidecar</strong> that parks to the left of "
+                "Working concept (v0.3) for a <strong>15-series 1530 sidecar</strong> that parks to the left of "
                 "the Fortney sim rig: raw-silver aluminium extrusion, 3 mm clear plexiglass panels, a "
-                "<strong>12U 19-inch rear server rack</strong> and the <strong>Fractal Design Torrent TG inside "
-                "the enclosure at the very top</strong> &mdash; top face 1.5 in below the top of the frame, glass "
-                "side panel up, top-panel controls facing the rig, PC rear at the front (pedal end) so it slides "
-                "out the front on two angle-stock slide rails. Front and back end frames show a 1.5 in bezel all "
-                "around; the four 48.4 in beams butt between them. First-pass decisions &mdash; <strong>concept "
-                "only, not for fabrication</strong>."
+                "<strong>12U 19-inch rear server rack</strong> on four off-the-shelf vertical rack rails, and the "
+                "<strong>Fractal Design Torrent TG inside the enclosure at the very top</strong> &mdash; top face "
+                "1.5 in below the top of the frame, glass side panel up, top-panel controls facing the rig, PC "
+                "rear flush with the front (pedal end) face so it slides out the front on two angle-stock slide "
+                "rails. Front and back end frames show a 1.5 in bezel all around; the four 48.4 in beams butt "
+                "between them and double as the rack's top and bottom rails &mdash; the whole 1530 frame is just "
+                "<strong>12 cuts</strong>. The rack bay runs flush from the back end frame to the PC's inner face. "
+                "The sidecar stands on the same floor as the rig's <strong>RS ULTIMATE Gen 2 motion platform</strong> "
+                "(220 mm below the rig base frame) and clears the rig's swept envelope over its full "
+                "actuator-feasible 6-DOF motion range by 10 mm. <strong>Concept only, not for fabrication.</strong>"
             ),
             "specs": [
                 {"label": "Frame", "value": "26.0 &times; 54.4 &times; 27.0 in &middot; 660 &times; 1382 &times; 686 mm"},
-                {"label": "1530 cuts", "value": "20 pcs &middot; 14.62 m &middot; raw silver"},
-                {"label": "Rear rack", "value": "12U &middot; 19 in EIA &middot; 24 in deep"},
-                {"label": "Torrent", "value": "inside at top, 1.5 in down &middot; slides out front"},
+                {"label": "1530 cuts", "value": "12 pcs &middot; 10.00 m &middot; raw silver"},
+                {"label": "Rear rack", "value": "12U &middot; 19 in EIA &middot; 30 in deep bay &middot; 4 rack rails"},
+                {"label": "Torrent", "value": "inside at top, 1.5 in down &middot; flush with front &middot; slides out front"},
+                {"label": "Rig motion", "value": "RS ULTIMATE Gen 2 6-DOF &middot; 10 mm swept clearance"},
             ],
             "hints": [
                 "Drag to orbit",
@@ -325,14 +340,17 @@ def _manifest() -> dict:
             "mark_html": "FortneyMFG <span class=\"sep\">/</span> Sim-Rig Sidecar",
             "note_html": (
                 "<strong>Working concept &mdash; not for fabrication.</strong> Sidecar parks to the left of the "
-                "Fortney sim rig (reference: <code>sim-rig</code> @ a689f7a; Torrent TG: <code>fractal-torrent</code> "
-                "@ 39f40fe). The 1530 profile is a simplified section; plexiglass panels are 3 mm clear acrylic; "
-                "the angle slide rails are a provisional placeholder; the rear rack holds 12U of 19-inch "
-                "equipment on 465.12 mm hole columns but no rack gear is modelled yet. "
-                "See <code>docs/SIDECAR_DESIGN.md</code> for dimensions, cut list and open questions."
+                "full Fortney sim rig (reference: <code>sim-rig</code> @ b6874ac: 85 rig bodies + RS ULTIMATE "
+                "Gen 2 bottom assembly and 4 vertical actuators + 3 LG 27GP83B-B monitors; motion kinematics "
+                "mirroring <code>rs-ultimate</code> @ b7fad8a; Torrent TG: <code>fractal-torrent</code> @ 39f40fe). "
+                "The 1530 profile is a simplified section; plexiglass panels are 3 mm clear acrylic; the angle "
+                "slide rails are a provisional placeholder; the rack rails are a simplified 12U L-section with 36 "
+                "square cage-nut holes; no rack gear is modelled yet. The rig reference is viewer-only, not part "
+                "of the sidecar BOM or STEP. See <code>docs/SIDECAR_DESIGN.md</code> for dimensions, cut list, "
+                "motion clearance and open questions."
             ),
             "count_noun": "bodies visible",
-            "stage_badge": "Sim-Rig-Sidecar / 1530 + plexi + Torrent TG / concept",
+            "stage_badge": "Sim-Rig-Sidecar / 1530 + rack + plexi + Torrent TG / concept v0.3",
         },
         "controls": controls,
         "layers": layers,

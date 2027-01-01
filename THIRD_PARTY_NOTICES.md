@@ -11,7 +11,7 @@ not bundled here:
 | [build123d](https://github.com/gumyr/build123d) | CAD modelling (via `fortney-cad`) | Apache-2.0 |
 | OpenCascade (OCP / OCCT) | Geometry kernel (via `build123d`) | LGPL-2.1 with OCCT exception |
 | [fortney-cad](https://github.com/FortneyManufacturingLLC/fortney-cad) | STEP export and shape metrics toolkit | see upstream repository |
-| [sim-rig](https://github.com/FortneyManufacturingLLC/sim-rig) @ a6bb4ee | Full reference overlay (rig + RS ULTIMATE Gen 2 platform nodes + monitors, viewer-only; RS kit vendored from rs-ultimate @ 2b93f1d / 7986ca1) and static clearance checks (first-party) | CERN-OHL-S-2.0 / GPL-3.0-only / CC-BY-SA-4.0 per that repository |
+| [sim-rig](https://github.com/FortneyManufacturingLLC/sim-rig) @ e2d9fb7 | Full reference overlay (rig + RS ULTIMATE Gen 2 platform nodes + monitors, viewer-only; RS kit vendored from rs-ultimate @ 2b93f1d / 7986ca1) and static clearance checks (first-party) | CERN-OHL-S-2.0 / GPL-3.0-only / CC-BY-SA-4.0 per that repository |
 | [rs-ultimate](https://github.com/FortneyManufacturingLLC/rs-ultimate) @ 7986ca1 | 6-DOF motion kinematics (including actuator spacing) mirrored from `tools/motion.js` for the swept-envelope clearance check (first-party) | CERN-OHL-S-2.0 / GPL-3.0-only / CC-BY-SA-4.0 per that repository |
 | [fractal-torrent](https://github.com/FortneyManufacturingLLC/fractal-torrent) @ 39f40fe | Torrent TG reference model seated upright at the front-right, feet on (first-party) | CERN-OHL-S-2.0 / GPL-3.0-only / CC-BY-SA-4.0 per that repository |
 | [uv](https://docs.astral.sh/uv/) | Python environment and lockfile | Apache-2.0 / MIT |

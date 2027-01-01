@@ -1346,7 +1346,7 @@ wheels = [
 [[package]]
 name = "sim-rig"
 version = "0.1.0"
-source = { git = "https://github.com/FortneyManufacturingLLC/sim-rig?rev=a6bb4eec93711cf86b8cb7c5cdb7de86e6be4c95#a6bb4eec93711cf86b8cb7c5cdb7de86e6be4c95" }
+source = { git = "https://github.com/FortneyManufacturingLLC/sim-rig?rev=e2d9fb777ad0b7d48613b3f35f4b7aa890b719f2#e2d9fb777ad0b7d48613b3f35f4b7aa890b719f2" }
 dependencies = [
     { name = "fortney-cad" },
 ]
@@ -1373,7 +1373,7 @@ dev = [
 requires-dist = [
     { name = "fortney-cad", git = "https://github.com/FortneyManufacturingLLC/fortney-cad?rev=v0.1.4" },
     { name = "fractal-torrent", git = "https://github.com/FortneyManufacturingLLC/fractal-torrent?rev=39f40fe034fac6e35e7dcc70deb48e69009e42a0" },
-    { name = "sim-rig", git = "https://github.com/FortneyManufacturingLLC/sim-rig?rev=a6bb4eec93711cf86b8cb7c5cdb7de86e6be4c95" },
+    { name = "sim-rig", git = "https://github.com/FortneyManufacturingLLC/sim-rig?rev=e2d9fb777ad0b7d48613b3f35f4b7aa890b719f2" },
 ]
 
 [package.metadata.requires-dev]

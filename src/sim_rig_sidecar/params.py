@@ -6,7 +6,7 @@ The sidecar is built from **15-series 1530** T-slot extrusion (1.5" x 3.0" =
 set into the top T-slot, **2" x 2" x 1/8" aluminium angle** for the provisional
 server shelf rails, **two 1/4" 6061-T6 tapped rack plate strips**, a 1/2"
 plywood PC base shelf and the Fractal Design Torrent TG **upright** (feet on).
-It parks to the left of the Fortney sim rig (``sim-rig`` @ a6bb4ee) with its
+It parks to the left of the Fortney sim rig (``sim-rig`` @ e2d9fb7) with its
 full eRacing-Lab RS ULTIMATE Gen 2 motion setup (vendored from ``rs-ultimate``
 @ 2b93f1d, source identical to 7986ca1; 53 mechanical solids, all 7 actuators
 the same two-piece unit) at a 25 mm swept clearance at the default 752 x 1020
@@ -114,7 +114,7 @@ PLYWOOD_DENSITY_G_CM3 = 0.68
 PMMA_DENSITY_G_CM3 = 1.19
 
 # ---------------------------------------------------------------------------
-# Reference geometry measured from sim-rig @ a6bb4eec93711cf86b8cb7c5cdb7de86e6be4c95
+# Reference geometry measured from sim-rig @ e2d9fb777ad0b7d48613b3f35f4b7aa890b719f2
 # (the live "Fortney Sim Rig" model with the RS ULTIMATE Gen 2 motion setup,
 # vendored from rs-ultimate @ 2b93f1d / source identical to 7986ca1).
 # ---------------------------------------------------------------------------
@@ -134,7 +134,7 @@ RIG_CHASSIS_LEFT_X_MM = -40.0
 #: (-48.8 mm) reaches X = -327.97 mm.  Rounded conservatively to -328.0 mm.
 #: Checked against the real rig geometry by ``motion.swept_envelope``.
 RIG_SWEPT_LEFT_X_MM = -328.0
-#: Left monitor arm beam bounding box (sim-rig @ a6bb4ee, 45 deg monitor array).
+#: Left monitor arm beam bounding box (sim-rig @ e2d9fb7, 45 deg monitor array).
 RIG_MONITOR_ARM_LEFT_X_MM = (-580.73, -142.32)
 RIG_MONITOR_ARM_Y_MM = (392.91, 831.32)
 RIG_MONITOR_ARM_Z_MM = (881.53, 961.53)

@@ -9,7 +9,7 @@ strips** (#10 / 10-32 UNF, no cage nuts), cheap **2" x 2" x 1/8" aluminium
 angle shelf rails** carry each server, and a **1/4" clear plexiglass top
 panel** is set into the top T-slot with its mid-plane 0.75" below the frame
 top.  No side or lower front panels are modelled in this revision.  It parks
-to the left of the Fortney sim rig (`sim-rig` @ a6bb4ee, with the eRacing-Lab
+to the left of the Fortney sim rig (`sim-rig` @ e2d9fb7, with the eRacing-Lab
 RS ULTIMATE Gen 2 motion platform and 3-monitor array).
 
 Units: millimetres (inch source values in brackets). World frame = the
@@ -224,7 +224,7 @@ four sides (0.625" above its top face).
 
 ## Rig motion and swept clearance
 
-Reference: `sim-rig` @ a6bb4ee (44 rig bodies + 53 RS ULTIMATE Gen 2 solids +
+Reference: `sim-rig` @ e2d9fb7 (44 rig bodies + 53 RS ULTIMATE Gen 2 solids +
 46 LG 27GP83B-B monitor-array solids = 143 solids; the RS kit is vendored from
 `rs-ultimate` @ 2b93f1d, source identical to 7986ca1: 53 mechanical solids,
 all 7 actuators the same two-piece RS unit, RS origin at sim-rig
@@ -306,7 +306,7 @@ swept-envelope check covers the monitors in motion too.
    shelf-rail bolts are not modelled yet (deferred).
 7. **Cables / power / networking / rig accessories** - deferred; not modelled.
 8. **Motion envelope assumptions** - the swept check uses the RS ULTIMATE
-   rigid-body 6-DOF model from sim-rig @ a6bb4ee (vendored rs-ultimate @
+   rigid-body 6-DOF model from sim-rig @ e2d9fb7 (vendored rs-ultimate @
    2b93f1d / 7986ca1): 7 identical two-piece actuators (cylinder assembly +
    piston rod), with the vertical cylinder assemblies and piston rods
    conservatively treated as riding with the rig, Slick Pod / pivot bridge as

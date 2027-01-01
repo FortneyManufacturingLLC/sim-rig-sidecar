@@ -2,7 +2,7 @@
 """6-DOF rig motion on the eRacing-Lab RS ULTIMATE Gen 2 platform.
 
 Mirrors the actuator kinematics of ``rs-ultimate/tools/motion.js`` (rs-ultimate
-@ 7986ca1, vendor copy in sim-rig @ a6bb4ee) in the sim-rig world frame (+X
+@ 7986ca1, vendor copy in sim-rig @ e2d9fb7) in the sim-rig world frame (+X
 across the rig, +Y toward the pedals, +Z up, room floor at Z = -300 mm: the
 RS origin sits at (290, 725, -300) = ``TK_RACING_PRO_OFFSET_MM`` with the
 cockpit base frame mounted at RS Z 300).  Evaluated at the default 752 x 1020

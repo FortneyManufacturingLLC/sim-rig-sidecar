@@ -10,7 +10,7 @@ requires-python = ">=3.11"
 dependencies = [
   "fortney-cad @ git+https://github.com/FortneyManufacturingLLC/fortney-cad@v0.1.4",
   "fractal-torrent @ git+https://github.com/FortneyManufacturingLLC/fractal-torrent@39f40fe034fac6e35e7dcc70deb48e69009e42a0",
-  "sim-rig @ git+https://github.com/FortneyManufacturingLLC/sim-rig@a6bb4eec93711cf86b8cb7c5cdb7de86e6be4c95",
+  "sim-rig @ git+https://github.com/FortneyManufacturingLLC/sim-rig@e2d9fb777ad0b7d48613b3f35f4b7aa890b719f2",
 ]
 
 [dependency-groups]

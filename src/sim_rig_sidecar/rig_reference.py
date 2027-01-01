@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
 """Reference overlay of the Fortney sim rig (the neighbour to the right).
 
-Geometry comes from the pinned ``sim-rig`` package (commit a6bb4ee: the
+Geometry comes from the pinned ``sim-rig`` package (commit e2d9fb7: the
 current Fortney Sim Rig with the shared wheel/monitor uprights, the 45-degree
 LG 27GP83B-B triple-monitor array and the eRacing-Lab RS ULTIMATE Gen 2
 viewer-only motion setup, vendored from rs-ultimate @ 7986ca1).  The sidecar
@@ -35,7 +35,7 @@ from OCP.gp import gp_Trsf
 from OCP.TopLoc import TopLoc_Location
 
 #: sim-rig commit whose geometry this repository references.
-SIM_RIG_COMMIT = "a6bb4eec93711cf86b8cb7c5cdb7de86e6be4c95"
+SIM_RIG_COMMIT = "e2d9fb777ad0b7d48613b3f35f4b7aa890b719f2"
 #: sim-rig's vendored rs_ultimate commit (viewer-only RS ULTIMATE Gen 2 nodes; source identical to
 #: the standalone rs-ultimate repository at commit 7986ca1).
 RS_ULTIMATE_VENDORED_COMMIT = "2b93f1d"

@@ -650,7 +650,7 @@ def check_sidecar(
             monitor_clr >= MIN_MONITOR_ARM_CLEARANCE_MM and arm_clr >= MIN_MONITOR_ARM_CLEARANCE_MM,
             f"sidecar top at world Z = {sidecar_top_world:g} mm on the room floor ({RIG_FLOOR_Z_MM:g}); left monitor "
             f"hardware starts at Z = {monitor_lowest_static:g} mm (VESA plate / monitor shell) and the arm "
-            f"underside at {RIG_MONITOR_ARM_Z_MM[0]:g} mm (sim-rig @ a6bb4ee): {monitor_clr:.1f} / "
+            f"underside at {RIG_MONITOR_ARM_Z_MM[0]:g} mm (sim-rig @ e2d9fb7): {monitor_clr:.1f} / "
             f"{arm_clr:.1f} mm above the sidecar top at rest; motion envelopes are covered by rig_motion_swept",
         ),
         FitCheck(

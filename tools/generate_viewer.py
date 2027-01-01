@@ -8,7 +8,7 @@ Run from the repository root::
 
 Writes ``models/sim-rig-sidecar.glb`` (8 nodes: the full ``sim_rig`` reference
 - 44 rig CAD bodies + 53 RS ULTIMATE Gen 2 solids (all 7 actuators the same
-two-piece RS unit) + 46 monitor solids = 143 solids, from sim-rig @ a6bb4ee -
+two-piece RS unit) + 46 monitor solids = 143 solids, from sim-rig @ e2d9fb7 -
 then ``sidecar_frame``, ``rack_plate``,
 ``shelf_rails``, ``top_panel``, ``base_shelf``, ``torrent_body``,
 ``torrent_glass``) and ``viewer.json``. The manifest's ``build.outputs`` point
@@ -75,7 +75,7 @@ EXPLODE: dict[str, float] = {
 NODE_CONTROLS: dict[str, tuple[str, str]] = {
     "sim_rig": (
         "Reference",
-        "Fortney sim rig + RS ULTIMATE Gen 2 motion platform (53 solids, 7 identical two-piece actuators) + monitors (sim-rig @ a6bb4ee, 143 solids)",
+        "Fortney sim rig + RS ULTIMATE Gen 2 motion platform (53 solids, 7 identical two-piece actuators) + monitors (sim-rig @ e2d9fb7, 143 solids)",
     ),
     "sidecar_frame": (
         "Sidecar",
@@ -380,7 +380,7 @@ def _manifest() -> dict:
             "mark_html": "FortneyMFG <span class=\"sep\">/</span> Sim-Rig Sidecar",
             "note_html": (
                 "<strong>Working concept &mdash; not for fabrication.</strong> Sidecar parks to the left of the "
-                "full Fortney sim rig (reference: <code>sim-rig</code> @ a6bb4ee: 44 rig bodies + 53 RS ULTIMATE "
+                "full Fortney sim rig (reference: <code>sim-rig</code> @ e2d9fb7: 44 rig bodies + 53 RS ULTIMATE "
                 "Gen 2 solids (vendored from <code>rs-ultimate</code> @ 2b93f1d, source identical to 7986ca1: all 7 "
                 "actuators the same two-piece RS unit, RS origin at (290, 725, -300)) + 46 monitor solids; motion "
                 "kinematics mirroring <code>rs-ultimate</code> @ 7986ca1 at the default 752 x 1020 mm actuator spacing; "

@@ -31,7 +31,7 @@
       "ok": true
     },
     {
-      "detail": "sidecar top at world Z = 385.8 mm on the room floor (-300); left monitor hardware starts at Z = 739.13 mm (VESA plate / monitor shell) and the arm underside at 881.53 mm (sim-rig @ a6bb4ee): 353.3 / 495.7 mm above the sidecar top at rest; motion envelopes are covered by rig_motion_swept",
+      "detail": "sidecar top at world Z = 385.8 mm on the room floor (-300); left monitor hardware starts at Z = 739.13 mm (VESA plate / monitor shell) and the arm underside at 881.53 mm (sim-rig @ e2d9fb7): 353.3 / 495.7 mm above the sidecar top at rest; motion envelopes are covered by rig_motion_swept",
       "name": "monitor_clearance",
       "ok": true
     },

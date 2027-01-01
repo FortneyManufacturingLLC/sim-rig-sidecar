@@ -80,7 +80,7 @@ monitors) and holds the electronics that should not vibrate on the rig.
   rest; the clearance is sized at the default 752 x 1020 mm actuator spacing).
 
 Everything is parametric Python on [`fortney-cad`](https://github.com/FortneyManufacturingLLC/fortney-cad).
-The full sim rig is pulled in at a pinned commit (`sim-rig` @ a6bb4ee: 44 rig
+The full sim rig is pulled in at a pinned commit (`sim-rig` @ e2d9fb7: 44 rig
 bodies + 53 RS ULTIMATE Gen 2 solids (all 7 actuators the same two-piece RS
 unit, vendored from `rs-ultimate` @ 2b93f1d / source identical to 7986ca1) + 46
 monitor solids = 143 solids) as a viewer reference and for real clearance

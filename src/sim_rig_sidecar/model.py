@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""Assembly, unique-part and BOM views of the Sim-Rig-Sidecar (concept v0.3).
+"""Assembly, unique-part and BOM views of the Sim-Rig-Sidecar (concept v0.4).
 
 Everything is placed in the **world frame** of the sim rig (X across, +Y
 toward the pedals = front, +Z up, origin at the rig's rear-left base-frame
 corner, room floor at Z = -220), so the sidecar bodies, the Torrent and the
 full ``sim-rig`` reference (rig + RS ULTIMATE motion platform + monitors) can
-be dropped into the same scene.
+be dropped into the same scene.  The Torrent is modelled with its feet
+removed unless ``spec.pc_feet_installed`` is True.
 """
 from __future__ import annotations
 
@@ -30,7 +31,7 @@ from .rack_rails import (
     rack_rail_instances,
 )
 from .slide_rails import build_slide_rail, slide_rail_instances, slide_rail_key
-from .torrent_mount import TORRENT_VARIANT, torrent_instances_world
+from .torrent_mount import FOOT_PART_KEY, TORRENT_VARIANT, torrent_instances_world
 
 #: Nodes that belong to the sidecar (frame + rack rails + plexi + slide rails + Torrent).
 SIDECAR_NODES: tuple[str, ...] = (
@@ -60,7 +61,7 @@ def part_display_name(part_key: str) -> str:
     if part_key.startswith(_RAIL_PREFIX):
         return "Aluminium angle slide rail, 2 in x 2 in x 1/8 in, raw silver"
     if part_key == RACK_RAIL_KEY:
-        return "19-inch vertical rack rail, 12U, 1.75 in hole face x 2 in flange, 2.5 mm steel, 36 square holes"
+        return "Aluminium angle rack rail, 2 in x 2 in x 1/8 in, 12U (533.4 mm), raw silver, 36 square cage-nut holes"
     for prefix, name in _PLEXI_NAMES.items():
         if part_key.startswith(prefix):
             dims = part_key[len(prefix) + 1 :]
@@ -110,6 +111,8 @@ def build_unique_parts(spec: SidecarSpec = SIDECAR) -> dict[str, object]:
     parts[front_panel_key(spec)] = build_front_panel(spec)
     parts[slide_rail_key(spec)] = build_slide_rail(spec)
     for inst in build_case_instances(VARIANTS[TORRENT_VARIANT]):
+        if inst.part_key == FOOT_PART_KEY and not spec.pc_feet_installed:
+            continue
         parts.setdefault(inst.part_key, inst.body)
     return parts
 

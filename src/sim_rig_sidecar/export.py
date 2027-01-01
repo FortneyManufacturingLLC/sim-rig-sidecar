@@ -8,8 +8,8 @@ Run from the repository root:
 Writes under ``exports/``:
 
 * ``sidecar-frame.step``        - the 12 cut 1530 extrusions (sidecar local frame)
-* ``sim-rig-sidecar.step``     - frame + rack rails + plexi + slide rails + Torrent TG (world = sim-rig frame)
-* ``parts/<part-key>.step``    - one STEP per unique part (3 extrusions, 1 rack rail, 2 plexi, 1 angle rail, 19 Torrent)
+* ``sim-rig-sidecar.step``     - frame + angle rack rails + plexi + slide rails + footless Torrent TG (world = sim-rig frame)
+* ``parts/<part-key>.step``    - one STEP per unique part (3 extrusions, 1 angle rack rail, 2 plexi, 1 angle slide rail, 18 Torrent)
 * ``fit/sidecar-fit.json``     - design-rule checks incl. static clearance to the real sim-rig bodies and
   the swept-envelope clearance over the rig's full actuator-feasible 6-DOF motion range
 * ``bom.json``, ``metrics.json`` - bill of materials and geometry metrics

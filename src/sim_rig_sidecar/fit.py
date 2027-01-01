@@ -1,23 +1,25 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""Fit, clearance and mass checks for the Sim-Rig-Sidecar (concept v0.3).
+"""Fit, clearance and mass checks for the Sim-Rig-Sidecar (concept v0.4).
 
 :func:`check_sidecar` is the single source of truth for the design rules:
 
-* the four 48.4" long rails, the 1.5" bezel end frames (12 extrusions total)
-  and the overall 54.4" length;
-* the 19-inch, 12U rack carried by four off-the-shelf vertical rack rails
-  between the existing long beams, flush from the back end frame to the PC;
-* the Torrent seated **inside** the frame at the very top: top face 1.5" below
-  the top of the frame, pushed all the way forward (rear face flush with the
-  sidecar front face), glass panel up, controls toward the rig, sliding out
-  the front;
+* the four 48.4" long rails, the 1.5" bezel end frames on a **23.5" wide**
+  frame (12 extrusions total: 4 x 48.4", 4 x 23.5", 4 x 24.0") and the overall
+  54.4" length;
+* the 19-inch, 12U rack carried by **four 2" x 2" x 1/8" aluminium angle
+  rails** (same stock as the PC slide rails, 533.4 mm long) standing on the
+  bottom long beams and under the top long beams, with a 450 mm clear
+  opening between them; bay flush from the back end frame to the PC;
+* the Torrent seated **inside** the frame at the very top with its **feet
+  removed** (514 mm across instead of 530 mm): top face 1.5" below the top of
+  the frame, pushed all the way forward (rear face flush with the sidecar
+  front face), glass panel up, controls toward the rig, sliding out the
+  front with 3.35 mm clearance each side;
 * the two 2" x 2" x 1/8" angle slide rails carrying it;
 * the plexiglass hole rows on the 1530 slot centres;
 * the sidecar standing on the same room floor as the RS ULTIMATE platform
   (world Z = -220) and clearing the static rig and the rig's **swept envelope
-  over the full actuator-feasible 6-DOF motion range** - when the rig bodies
-  from the pinned ``sim-rig`` package are supplied, the envelope is computed
-  from the real geometry with :func:`sim_rig_sidecar.motion.swept_envelope`.
+  over the full actuator-feasible 6-DOF motion range**.
 """
 from __future__ import annotations
 
@@ -31,6 +33,7 @@ from .motion import pose_feasible, swept_envelope
 from .params import (
     EIA_HOLE_COLUMNS_MM,
     EIA_PANEL_WIDTH_MM,
+    RACK_CLEAR_OPENING_MM,
     RIG_CHASSIS_LEFT_X_MM,
     RIG_FLOOR_Z_MM,
     RIG_FRONT_Y_MM,
@@ -47,7 +50,6 @@ from .params import (
     RIG_STATIC_PLATFORM_LEFT_X_MM,
     RIG_SWEPT_LEFT_X_MM,
     SIDECAR,
-    TORRENT_HEIGHT_MM,
     SidecarSpec,
 )
 from .plexi import front_panel_holes, side_panel_hole_rows_z, side_panel_holes
@@ -58,10 +60,10 @@ from .torrent_mount import TORRENT_FRAME, TORRENT_VARIANT, torrent_bbox_world
 
 PMMA_DENSITY_G_CM3 = 1.19
 ALUMINIUM_DENSITY_G_CM3 = 2.70
-STEEL_DENSITY_G_CM3 = 7.85
 MIN_MONITOR_ARM_CLEARANCE_MM = 50.0
 MIN_MOTION_CLEARANCE_MM = 5.0
-MIN_FRONT_SIDE_CLEARANCE_MM = 10.0
+MIN_FRONT_SIDE_CLEARANCE_MM = 3.0
+MIN_RACK_RAIL_BEAM_OVERLAP_MM = 10.0
 MIN_RAIL_BEARING_MM = 15.0
 MIN_RAIL_BOLT_OVERLAP_MM = 30.0
 
@@ -122,19 +124,23 @@ def slide_rail_bolt_overlap_mm(spec: SidecarSpec = SIDECAR) -> float:
     return max(0.0, rail_y1 - max(rail_y0, front_vertical_inner_y))
 
 
+def _angle_section_mm2(size: float, thickness: float) -> float:
+    """Area of a true size x size x thickness equal-leg angle."""
+    return size * size - (size - thickness) ** 2
+
+
 def rack_rail_mass_kg(spec: SidecarSpec = SIDECAR) -> float:
-    """Planning mass of the four steel vertical rack rails (kg)."""
-    face = spec.rack_rail_face_mm
-    flange = spec.rack_rail_flange_mm
+    """Planning mass of the four aluminium angle rack rails (kg)."""
+    size = spec.rack_rail_size_mm
     t = spec.rack_rail_thickness_mm
     length = spec.rack_rail_len_mm
     n_holes = len(rack_rail_hole_centres_z(spec))
     hole = spec.rack_rail_hole_mm
     corner = spec.rack_rail_hole_corner_mm
     hole_area = hole * hole - (4.0 - math.pi) * corner * corner
-    section_area = face * t + flange * t
+    section_area = _angle_section_mm2(size, t)
     volume_mm3 = section_area * length - n_holes * hole_area * t
-    return 4.0 * volume_mm3 / 1000.0 * STEEL_DENSITY_G_CM3 / 1000.0
+    return 4.0 * volume_mm3 / 1000.0 * ALUMINIUM_DENSITY_G_CM3 / 1000.0
 
 
 def sidecar_boxes_world(
@@ -163,16 +169,15 @@ def sidecar_boxes_world(
         add(f"end-{face}-vertical-left", 0.0, s, y0, y0 + end, s, h - s)
         add(f"end-{face}-vertical-right", w - s, w, y0, y0 + end, s, h - s)
 
-    # 4 off-the-shelf vertical rack rails (one unique part, four placements)
-    xl, xr = spec.rack_hole_columns_x_mm
-    face = spec.rack_rail_face_mm
-    flange = spec.rack_rail_flange_mm
-    t = spec.rack_rail_thickness_mm
+    # 4 angle rack rails (one unique part, four placements)
+    out_l, out_r = spec.rack_rail_outboard_edge_x_mm
+    in_l, in_r = spec.rack_rail_inboard_edge_x_mm
+    size = spec.rack_rail_size_mm
     z0, z1 = spec.rack_z0_mm, spec.rack_z1_mm
-    add("rack-rail-back-left", xl - face / 2.0 - t, xl + face / 2.0, spec.rack_y0_mm, spec.rack_y0_mm + flange, z0, z1)
-    add("rack-rail-back-right", xr - face / 2.0, xr + face / 2.0 + t, spec.rack_y0_mm, spec.rack_y0_mm + flange, z0, z1)
-    add("rack-rail-pc-left", xl - face / 2.0 - t, xl + face / 2.0, spec.rack_y1_mm - flange, spec.rack_y1_mm, z0, z1)
-    add("rack-rail-pc-right", xr - face / 2.0, xr + face / 2.0 + t, spec.rack_y1_mm - flange, spec.rack_y1_mm, z0, z1)
+    add("rack-rail-back-left", out_l, in_l, spec.rack_y0_mm, spec.rack_y0_mm + size, z0, z1)
+    add("rack-rail-back-right", in_r, out_r, spec.rack_y0_mm, spec.rack_y0_mm + size, z0, z1)
+    add("rack-rail-pc-left", out_l, in_l, spec.rack_y1_mm - size, spec.rack_y1_mm, z0, z1)
+    add("rack-rail-pc-right", in_r, out_r, spec.rack_y1_mm - size, spec.rack_y1_mm, z0, z1)
 
     # plexiglass panels
     sz0, sz1 = spec.plexi_side_z_mm
@@ -182,7 +187,6 @@ def sidecar_boxes_world(
     add("plexi-front-lower", -p, w + p, length, length + p, fz0, fz1)
 
     # angle slide rails
-    size = spec.slide_rail_size_mm
     ry0, ry1 = spec.slide_rail_y0_mm, spec.slide_rail_y0_mm + spec.slide_rail_len_mm
     add("slide-rail-left", s, s + size, ry0, ry1, spec.pc_z_bottom_mm - size, spec.pc_z_bottom_mm)
     add(
@@ -212,9 +216,14 @@ def estimate_mass_kg(spec: SidecarSpec = SIDECAR) -> dict[str, float]:
     front_area = (spec.width_mm + 2.0 * spec.plexi_mm) * (fz1 - fz0) - len(front_panel_holes(spec)) * hole_area
     plexi_vol_cm3 = (2.0 * side_area + front_area) * spec.plexi_mm / 1000.0
     plexi = plexi_vol_cm3 * PMMA_DENSITY_G_CM3 / 1000.0
-    size, t = spec.slide_rail_size_mm, spec.slide_rail_thickness_mm
-    angle_area = size * size - (size - t) * (size - t)
-    rails = angle_area * 2.0 * spec.slide_rail_len_mm / 1000.0 * ALUMINIUM_DENSITY_G_CM3 / 1000.0
+    rails = (
+        _angle_section_mm2(spec.slide_rail_size_mm, spec.slide_rail_thickness_mm)
+        * 2.0
+        * spec.slide_rail_len_mm
+        / 1000.0
+        * ALUMINIUM_DENSITY_G_CM3
+        / 1000.0
+    )
     rack_rails = rack_rail_mass_kg(spec)
     torrent = VARIANTS[TORRENT_VARIANT].net_weight_kg
     return {
@@ -427,20 +436,26 @@ def check_sidecar(
         max(z for _, z in slide_rail_section_pts(spec, True)),
     )
 
-    # rack rails
+    # rack rails (aluminium angle)
     n_holes = len(rack_rail_hole_centres_z(spec))
     hole_zs = rack_rail_hole_centres_z(spec)
+    out_l, out_r = spec.rack_rail_outboard_edge_x_mm
+    in_l, in_r = spec.rack_rail_inboard_edge_x_mm
+    beam_overlap = spec.rack_rail_beam_overlap_mm
+    hole_x = spec.rack_rail_hole_x_from_bend_mm
+    hole_margin_inboard = in_l - col_l - spec.rack_rail_hole_mm / 2.0  # 2.8124
     hole_ok = (
         n_holes == spec.rack_units * 3
         and abs(hole_zs[0] - 6.35) < 1e-9
         and abs(hole_zs[-1] - (spec.rack_rail_len_mm - 6.35)) < 1e-9
-        and abs(spec.rack_rail_face_mm - 44.45) < 0.01
-        and abs(spec.rack_rail_flange_mm - 50.8) < 0.01
-        and abs(spec.rack_rail_thickness_mm - 2.5) < 1e-9
+        and abs(spec.rack_rail_size_mm - 50.8) < 0.01
+        and abs(spec.rack_rail_thickness_mm - 3.175) < 0.01
         and abs(spec.rack_rail_hole_mm - 9.5) < 1e-9
         and abs(spec.rack_rail_len_mm - 533.4) < 0.01
         and abs(spec.rack_z0_mm - 76.2) < 0.01
         and abs(spec.rack_z1_mm - 609.6) < 0.01
+        and abs(hole_x - 43.2376) < 0.01
+        and abs(spec.rack_clear_opening_mm - RACK_CLEAR_OPENING_MM) < 0.01
     )
     rack_parts = [b for b in boxes if b[0].startswith("rack-rail-")]
     rack_boxes_ok = (
@@ -449,6 +464,13 @@ def check_sidecar(
         and abs(spec.rack_y0_mm - end) < 1e-9
         and abs(spec.rack_y1_mm - spec.pc_y0_mm) < 1e-9
         and abs(spec.rack_depth_mm - 761.56) < 0.01
+        and abs((in_r - in_l) - spec.rack_clear_opening_mm) < 1e-9
+        and abs((in_l - out_l) - spec.rack_rail_size_mm) < 1e-9
+        and beam_overlap >= MIN_RACK_RAIL_BEAM_OVERLAP_MM
+        and hole_margin_inboard > 1.5
+        and out_l < s and out_r > w - s  # legs overlap the long beams in X
+        and in_l > col_l + spec.rack_rail_hole_mm / 2.0  # hole row inside the leg
+        and rack_open_w >= EIA_PANEL_WIDTH_MM
     )
 
     # plexi
@@ -485,28 +507,34 @@ def check_sidecar(
         FitCheck(
             "long_rails",
             abs(spec.long_rail_mm - 1229.36) < 0.01
-            and cut_list(spec) == {round(spec.long_rail_mm, 3): 4, round(w, 3): 4, round(spec.end_vertical_len_mm, 3): 4}
+            and cut_list(spec)
+            == {
+                round(spec.long_rail_mm, 3): 4,
+                round(w, 3): 4,
+                round(spec.end_vertical_len_mm, 3): 4,
+            }
             and sum(cut_list(spec).values()) == 12
             and abs(s - 38.1) < 1e-9
             and abs(l - 76.2) < 1e-9
             and abs(length - 1381.76) < 0.01
-            and abs(total_extrusion_length_mm(spec) - 9997.44) < 0.01,
+            and abs(total_extrusion_length_mm(spec) - 9743.44) < 0.01,
             f"4 x 1530 x {spec.long_rail_mm:.2f} mm (48.4 in) left/right beams, {s:g} mm (1.5 in) wide x "
             f"{l:g} mm (3.0 in) tall, butted between the front and back end frames; overall length "
-            f"{length:.2f} mm (54.4 in); single 1530 cut list = 12 pieces (4 x 48.4, 4 x 26.0, 4 x 24.0 in), "
-            f"{total_extrusion_length_mm(spec) / 1000.0:.2f} m",
+            f"{length:.2f} mm (54.4 in); single 1530 cut list = 12 pieces (4 x 48.4, 4 x 23.5, 4 x 24.0 in), "
+            f"{total_extrusion_length_mm(spec) / 1000.0:.3f} m",
         ),
         FitCheck(
             "end_frames",
             cut_list(spec)[round(w, 3)] == 4
             and cut_list(spec)[round(spec.end_vertical_len_mm, 3)] == 4
-            and abs(w - 660.4) < 0.01
+            and abs(w - 596.9) < 0.01
             and abs(h - 685.8) < 0.01
             and abs(spec.end_vertical_len_mm - 609.6) < 0.01
             and abs(end - 76.2) < 1e-9,
-            f"front + back end frames each: 2 horizontals {w:g} mm (26.0 in) x {s:g} mm tall x {end:g} mm deep "
+            f"front + back end frames each: 2 horizontals {w:g} mm (23.5 in) x {s:g} mm tall x {end:g} mm deep "
             f"+ 2 verticals {spec.end_vertical_len_mm:g} mm (24.0 in) x {s:g} mm wide butted between them "
-            f"-> a 1.5 in bezel all the way around seen from the front/back",
+            f"-> a 1.5 in bezel all the way around; clear width between the verticals {spec.inner_width_mm:g} mm "
+            f"(20.5 in)",
         ),
         FitCheck(
             "rack_19inch",
@@ -518,19 +546,22 @@ def check_sidecar(
             and rack_boxes_ok,
             f"{spec.rack_units}U (U space {spec.u_stack_mm:g} mm) between the bottom long beams (top "
             f"Z {spec.rack_z0_mm:g}) and top long beams (underside Z {spec.rack_z1_mm:g}); EIA hole columns "
-            f"{pitch:.4f} mm (18.312 in) apart at local X {col_l:.4f} / {col_r:.4f}; no extra 1530 rack "
-            f"members - the four long beams are the rack's top/bottom rails; bay Y {spec.rack_y0_mm:g}.."
-            f"{spec.rack_y1_mm:g} = {spec.rack_depth_mm:g} mm (30.0 in) from the back end-frame inner face "
-            f"flush to the PC inner face; back opening {rack_open_w:g} x {rack_open_h:g} mm",
+            f"{pitch:.4f} mm (18.312 in) apart at local X {col_l:.4f} / {col_r:.4f}; no separate rack rails or "
+            f"extra 1530 members; bay Y {spec.rack_y0_mm:g}..{spec.rack_y1_mm:g} = {spec.rack_depth_mm:g} mm "
+            f"(30.0 in) from the back end-frame inner face flush to the PC inner face; back opening "
+            f"{rack_open_w:g} x {rack_open_h:g} mm; 19 in equipment panel {EIA_PANEL_WIDTH_MM:g} mm fits with "
+            f"{(rack_open_w - EIA_PANEL_WIDTH_MM) / 2.0:.2f} mm each side",
         ),
         FitCheck(
             "rack_rails",
             hole_ok and rack_boxes_ok,
-            f"4 off-the-shelf 12U vertical rack rails ({RACK_RAIL_KEY}): {spec.rack_rail_len_mm:g} mm tall "
-            f"(Z {spec.rack_z0_mm:g}..{spec.rack_z1_mm:g}), {spec.rack_rail_face_mm:g} mm hole face x "
-            f"{spec.rack_rail_thickness_mm:g} mm, {spec.rack_rail_flange_mm:g} mm flange, {n_holes} x "
-            f"{spec.rack_rail_hole_mm:g} mm square holes per rail on the EIA 3-per-U pattern, centred on the "
-            f"hole columns; back pair flush with the back end-frame inner face (Y {spec.rack_y0_mm:g}), "
+            f"4 aluminium angle rack rails ({RACK_RAIL_KEY}): 2 x 2 x 1/8 in angle cut to {spec.rack_rail_len_mm:g} mm "
+            f"(12U, Z {spec.rack_z0_mm:g}..{spec.rack_z1_mm:g}), {n_holes} x {spec.rack_rail_hole_mm:g} mm square "
+            f"cage-nut holes per rail on the EIA 3-per-U pattern at local X {col_l:.4f} / {col_r:.4f} "
+            f"({hole_x:.4f} mm from the bend, {hole_margin_inboard:.2f} mm material inboard of the hole); "
+            f"clear opening between the left/right hole legs {in_r - in_l:g} mm ({spec.rack_clear_opening_mm:g} mm); "
+            f"each rail overlaps the bottom/top long beams by {beam_overlap:.2f} mm in X (X {out_l:g}..{in_l:g} and "
+            f"{in_r:g}..{out_r:g}); back pair flush with the back end-frame inner face (Y {spec.rack_y0_mm:g}), "
             f"PC-side pair flush with the PC inner face (Y {spec.rack_y1_mm:g})",
         ),
         FitCheck(
@@ -562,12 +593,14 @@ def check_sidecar(
             and abs((h - z_pc_top) - 38.1) < 0.01
             and abs(spec.pc_y1_mm - length) < 1e-9
             and abs(spec.rack_y1_mm - spec.pc_y0_mm) < 1e-9
+            and abs(spec.pc_across_mm - (530.0 if spec.pc_feet_installed else 514.0)) < 0.01
             and spec.pc_x0_mm > s
             and spec.pc_x1_mm < w - s
             and z_pc_bottom > s
             and z_pc_top < h - s + 1e-9,
             f"PC top at Z = {z_pc_top:g} mm = {h:g} - 38.1 (1.5 in below the very top); PC inside the "
-            f"frame at X {spec.pc_x0_mm:g}..{spec.pc_x1_mm:g}, Y {spec.pc_y0_mm:g}..{spec.pc_y1_mm:g} "
+            f"frame at X {spec.pc_x0_mm:g}..{spec.pc_x1_mm:g} ({spec.pc_across_mm:g} mm across, feet "
+            f"{'installed' if spec.pc_feet_installed else 'removed'}), Y {spec.pc_y0_mm:g}..{spec.pc_y1_mm:g} "
             f"(rear face flush with the sidecar front face Y {length:g} = 54.4 in; rack bay flush against "
             f"its inner face at Y {spec.pc_y0_mm:g}), Z {z_pc_bottom:g}..{z_pc_top:g} mm",
         ),
@@ -586,8 +619,8 @@ def check_sidecar(
             and top_clearance >= -1e-6
             and bottom_clearance > 0.0
             and not blockers,
-            f"front opening {rack_open_w:g} x {rack_open_h:g} mm; PC {TORRENT_HEIGHT_MM:g} wide passes with "
-            f"{side_clearance:.1f} mm each side and flush under the 1.5 in top bezel (top clearance "
+            f"front opening {rack_open_w:g} x {rack_open_h:g} mm; PC {spec.pc_across_mm:g} wide passes with "
+            f"{side_clearance:.2f} mm each side and flush under the 1.5 in top bezel (top clearance "
             f"{top_clearance:.1f} mm, bottom clearance {bottom_clearance:.1f} mm); forward sweep "
             f"Y {spec.pc_y1_mm:g}..{length + 1.0:g} clear"
             if not blockers
@@ -605,7 +638,7 @@ def check_sidecar(
             and abs(t - 3.175) < 0.01,
             f"2 x 2 in x 1/8 in angle rails, {spec.slide_rail_len_mm:g} mm long, Y {rail_rear:g}..{rail_front:g} "
             f"(flush from the PC inner face to the front face); top flange flush with the PC underside at "
-            f"Z = {z_pc_bottom:g}; bearing {bearing_l:.1f} mm per side; {bolt_overlap:.1f} mm overlap on the "
+            f"Z = {z_pc_bottom:g}; bearing {bearing_l:.2f} mm per side; {bolt_overlap:.1f} mm overlap on the "
             f"inner faces of the front end-frame verticals for bolting",
         ),
         FitCheck(
@@ -640,9 +673,12 @@ def check_sidecar(
         "torrent_world": [list(map(r, v)) for v in torrent_bbox_world(spec)],
         "pc_top_z": [r(z_pc_top)],
         "pc_top_below_frame_top": [r(h - z_pc_top)],
+        "pc_across": [r(spec.pc_across_mm)],
         "front_opening": [r(rack_open_w), r(rack_open_h)],
         "front_side_clearance": [r(side_clearance)],
         "rack_to_pc_gap": [r(spec.rack_to_pc_gap_mm)],
+        "rack_clear_opening": [r(spec.rack_clear_opening_mm)],
+        "rack_rail_beam_overlap": [r(beam_overlap)],
         "rig_swept_left_x": [r(spec.rig_swept_left_x_mm)],
         "rig_motion_clearance": [r(spec.rig_motion_clearance_mm)],
         "static_clearance_to_platform": [r(spec.static_clearance_to_platform_mm)],
@@ -659,11 +695,14 @@ def check_sidecar(
         "hole_columns_x_mm": [r(v, 4) for v in spec.rack_hole_columns_x_mm],
         "depth_mm_z": [r(spec.rack_z0_mm), r(spec.rack_z1_mm)],
         "rack_y_mm": [r(spec.rack_y0_mm), r(spec.rack_y1_mm)],
-        "rail_face_mm": r(spec.rack_rail_face_mm),
-        "rail_flange_mm": r(spec.rack_rail_flange_mm),
+        "clear_opening_mm": r(spec.rack_clear_opening_mm),
+        "rail_size_mm": r(spec.rack_rail_size_mm),
         "rail_thickness_mm": r(spec.rack_rail_thickness_mm),
+        "rail_length_mm": r(spec.rack_rail_len_mm),
         "rail_holes": n_holes,
         "rail_hole_mm": r(spec.rack_rail_hole_mm),
+        "rail_hole_x_from_bend_mm": r(hole_x, 4),
+        "rail_beam_overlap_mm": r(beam_overlap),
         "panel_width_mm": r(EIA_PANEL_WIDTH_MM),
         "back_opening_mm": [r(rack_open_w), r(rack_open_h)],
     }

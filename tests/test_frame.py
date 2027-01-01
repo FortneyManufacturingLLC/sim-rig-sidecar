@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Geometry and layout checks for the Sim-Rig-Sidecar v0.3 frame, rack rails, plexi, slide rails and Torrent."""
+"""Geometry and layout checks for the Sim-Rig-Sidecar v0.4 narrow frame, angle rack rails, plexi, slide rails and footless Torrent."""
 from __future__ import annotations
 
 import math
@@ -21,8 +21,10 @@ from sim_rig_sidecar.params import (
     RIG_FLOOR_Z_MM,
     SIDECAR,
     TORRENT_DEPTH_MM,
+    TORRENT_FOOTLESS_ACROSS_MM,
     TORRENT_HEIGHT_MM,
     TORRENT_WIDTH_MM,
+    SidecarSpec,
 )
 from sim_rig_sidecar.plexi import (
     build_front_panel,
@@ -61,8 +63,8 @@ def test_core_dimensions_in_inches():
     assert s.long_rail_mm == pytest.approx(48.4 * 25.4)  # 1229.36 mm (97 in / 2 - 0.1 in kerf)
     assert s.end_frame_depth_mm == pytest.approx(3.0 * 25.4)
     assert s.length_mm == pytest.approx(54.4 * 25.4)  # 1381.76: 48.4 + 2 x 3.0
-    assert s.width_mm == pytest.approx(26.0 * 25.4)  # 660.4
-    assert s.inner_width_mm == pytest.approx(584.2)  # 23.0"
+    assert s.width_mm == pytest.approx(23.5 * 25.4)  # 596.9 (narrowed from 26.0")
+    assert s.inner_width_mm == pytest.approx(520.7)  # 20.5" clear between the verticals
     assert s.rail_short_mm == pytest.approx(38.1) and s.rail_long_mm == pytest.approx(76.2)
     # 12U between the bottom and top long beams: 76.2 + 533.4 + 76.2 = 685.8 (27.0")
     assert s.u_stack_mm == pytest.approx(12 * 44.45)  # 533.4
@@ -73,17 +75,23 @@ def test_core_dimensions_in_inches():
     assert s.end_vertical_len_mm == pytest.approx(24.0 * 25.4)  # 609.6
 
 
-def test_pc_inside_at_top_geometry_and_flush_front():
+def test_pc_footless_inside_at_top_geometry_and_flush_front():
     s = SIDECAR
+    # feet removed: the 35 mm feet stick out 16 mm past the front grille -> PC is 514 mm across
+    assert s.pc_feet_installed is False
+    assert TORRENT_HEIGHT_MM == pytest.approx(530.0)
+    assert TORRENT_FOOTLESS_ACROSS_MM == pytest.approx(514.0)  # 530 - 16 (front grille lowest z)
+    assert s.pc_case_origin_offset_mm == pytest.approx(16.0)
+    assert s.pc_across_mm == pytest.approx(514.0)
     assert s.pc_top_below_top_mm == pytest.approx(38.1)  # 1.5" from the very top
     assert s.pc_z_top_mm == pytest.approx(685.8 - 38.1) == pytest.approx(647.7)
     assert s.pc_z_bottom_mm == pytest.approx(647.7 - 242.0) == pytest.approx(405.7)
-    # centred across the opening, 27.1 mm clear of the verticals on each side
-    assert s.pc_x0_mm == pytest.approx(65.2) and s.pc_x1_mm == pytest.approx(595.2)
-    assert s.pc_x1_mm - s.pc_x0_mm == pytest.approx(TORRENT_HEIGHT_MM)  # 530 across X
-    assert s.front_opening_clearance_x_mm == pytest.approx(27.1)
-    assert s.pc_x0_mm - s.rail_short_mm == pytest.approx(27.1)
-    assert s.width_mm - s.rail_short_mm - s.pc_x1_mm == pytest.approx(27.1)
+    # centred across the 520.7 mm opening, 3.35 mm clear of the verticals on each side
+    assert s.pc_x0_mm == pytest.approx(41.45) and s.pc_x1_mm == pytest.approx(555.45)
+    assert s.pc_x1_mm - s.pc_x0_mm == pytest.approx(TORRENT_FOOTLESS_ACROSS_MM)  # 514 across X
+    assert s.front_opening_clearance_x_mm == pytest.approx(3.35)
+    assert s.pc_x0_mm - s.rail_short_mm == pytest.approx(3.35)
+    assert s.width_mm - s.rail_short_mm - s.pc_x1_mm == pytest.approx(3.35)
     # v0.3: pushed all the way forward - the rear face is flush with the front face
     assert s.pc_rear_flush is True
     assert s.pc_y1_mm == pytest.approx(s.length_mm) == pytest.approx(1381.76)
@@ -93,27 +101,46 @@ def test_pc_inside_at_top_geometry_and_flush_front():
     # rack bay flush against the PC inner face
     assert s.rack_y1_mm == pytest.approx(s.pc_y0_mm)
     assert s.rack_to_pc_gap_mm == pytest.approx(0.0)
+    # feet on: 530 mm across, does not fit the 23.5" frame opening
+    feet = SidecarSpec(pc_feet_installed=True)
+    assert feet.pc_across_mm == pytest.approx(530.0)
+    assert feet.pc_case_origin_offset_mm == pytest.approx(0.0)
+    assert feet.front_opening_clearance_x_mm == pytest.approx((520.7 - 530.0) / 2.0)  # -4.65 mm
 
 
 def test_rack_hole_columns_are_eia_310_and_bay_runs_to_the_pc():
     s = SIDECAR
     assert s.rack_hole_columns_mm == pytest.approx(465.1248)
     left, right = s.rack_hole_columns_x_mm
+    assert left == pytest.approx(65.8876) and right == pytest.approx(531.0124)
     assert right - left == pytest.approx(465.1248)
     assert (left + right) / 2.0 == pytest.approx(s.width_mm / 2.0)
-    # rack rails fit well inside the long rails in the 26" wide frame
-    assert left - 22.225 > s.rail_short_mm
-    assert right + 22.225 < s.width_mm - s.rail_short_mm
+    # angle rack rails: 450 mm standard clear opening, 2" legs all on the same 50.8 mm stock
+    assert s.rack_clear_opening_mm == pytest.approx(450.0)
+    out_l, out_r = s.rack_rail_outboard_edge_x_mm
+    in_l, in_r = s.rack_rail_inboard_edge_x_mm
+    assert (out_l, in_l) == pytest.approx((22.65, 73.45), abs=1e-6)
+    assert (in_r, out_r) == pytest.approx((523.45, 574.25), abs=1e-6)
+    assert in_r - in_l == pytest.approx(450.0)
+    assert in_l - out_l == pytest.approx(50.8) and out_r - in_r == pytest.approx(50.8)
+    assert s.rack_rail_hole_x_from_bend_mm == pytest.approx(43.2376, abs=1e-6)
+    assert out_l + s.rack_rail_hole_x_from_bend_mm == pytest.approx(left)
+    assert out_r - s.rack_rail_hole_x_from_bend_mm == pytest.approx(right)
+    assert s.rack_rail_beam_overlap_mm == pytest.approx(15.45, abs=1e-6)  # 38.1 - 22.65
+    assert out_l < s.rail_short_mm and out_r > s.width_mm - s.rail_short_mm
     # bay: back end-frame inner face (76.2) to the PC inner face (837.76) = 30.0"
     assert s.rack_depth_mm == pytest.approx(761.56)
     assert (s.rack_y0_mm, s.rack_y1_mm) == pytest.approx((76.2, 837.76))
-    assert s.rack_rail_flange_mm == pytest.approx(50.8)
+    assert s.rack_rail_size_mm == pytest.approx(50.8)
+    assert s.rack_rail_thickness_mm == pytest.approx(3.175)
+    # 19" equipment panel fits inside the 20.5" clear width between the long beams
+    assert s.inner_width_mm - 19.0 * 25.4 == pytest.approx(38.1)  # 1.5" total, 0.75" each side
 
 
 def test_world_placement_beside_the_moving_rig():
     s = SIDECAR
     ox, oy, oz = s.world_origin_mm
-    assert (ox, oy, oz) == pytest.approx((-998.9, 148.24, -220.0))  # on the room floor
+    assert (ox, oy, oz) == pytest.approx((-935.4, 148.24, -220.0))  # on the room floor
     # right plexi outer face clears the rig's swept left reach (-325.5) by 10 mm
     assert ox + s.width_mm + s.plexi_mm == pytest.approx(-335.5)
     assert s.rig_swept_left_x_mm - (ox + s.width_mm + s.plexi_mm) == pytest.approx(10.0)
@@ -137,13 +164,13 @@ def test_1530_profile_is_one_solid_with_six_slots():
 
 def test_cut_list_has_twelve_1530_pieces():
     cut = cut_list(SIDECAR)
-    assert cut == pytest.approx({1229.36: 4, 660.4: 4, 609.6: 4})
+    assert cut == pytest.approx({1229.36: 4, 596.9: 4, 609.6: 4})
     assert sum(cut.values()) == 12
-    assert total_extrusion_length_mm(SIDECAR) == pytest.approx(9997.44, abs=0.05)
-    keys = [extrusion_key(k) for k in (1229.36, 660.4, 609.6)]
+    assert total_extrusion_length_mm(SIDECAR) == pytest.approx(9743.44, abs=0.05)
+    keys = [extrusion_key(k) for k in (1229.36, 596.9, 609.6)]
     assert keys == [
         "extrusion-1530-1229.36",
-        "extrusion-1530-660.4",
+        "extrusion-1530-596.9",
         "extrusion-1530-609.6",
     ]
     parts = frame_unique_parts(SIDECAR)
@@ -157,7 +184,7 @@ def test_frame_instances_counts_and_orientation():
     keys = Counter(i.part_key for i in inst)
     assert keys == {
         "extrusion-1530-1229.36": 4,
-        "extrusion-1530-660.4": 4,
+        "extrusion-1530-596.9": 4,
         "extrusion-1530-609.6": 4,
     }
 
@@ -165,25 +192,25 @@ def test_frame_instances_counts_and_orientation():
     for name, x0, z0 in (
         ("long-rail-bottom-left", 0.0, 0.0),
         ("long-rail-top-left", 0.0, 609.6),
-        ("long-rail-bottom-right", 622.3, 0.0),
-        ("long-rail-top-right", 622.3, 609.6),
+        ("long-rail-bottom-right", 558.8, 0.0),
+        ("long-rail-top-right", 558.8, 609.6),
     ):
         bb = _inst(inst, name).body.bounding_box()
         assert (bb.min.X, bb.max.X) == pytest.approx((x0, x0 + 38.1), abs=TOL)
         assert (bb.min.Y, bb.max.Y) == pytest.approx((76.2, 1305.56), abs=TOL)
         assert (bb.min.Z, bb.max.Z) == pytest.approx((z0, z0 + 76.2), abs=TOL)
 
-    # end-frame horizontals: 26.0" long, 1.5" tall, 3.0" deep
+    # end-frame horizontals: 23.5" long, 1.5" tall, 3.0" deep
     for face, (y0, y1) in (("back", (0.0, 76.2)), ("front", (1305.56, 1381.76))):
         for row, (z0, z1) in (("bottom", (0.0, 38.1)), ("top", (647.7, 685.8))):
             bb = _inst(inst, f"end-{face}-horizontal-{row}").body.bounding_box()
-            assert (bb.min.X, bb.max.X) == pytest.approx((0.0, 660.4), abs=TOL)
+            assert (bb.min.X, bb.max.X) == pytest.approx((0.0, 596.9), abs=TOL)
             assert (bb.min.Y, bb.max.Y) == pytest.approx((y0, y1), abs=TOL)
             assert (bb.min.Z, bb.max.Z) == pytest.approx((z0, z1), abs=TOL)
 
     # corner verticals: butted between the horizontals, 1.5" wide, 3.0" deep, 24.0" tall
     for face, (y0, y1) in (("back", (0.0, 76.2)), ("front", (1305.56, 1381.76))):
-        for side, (x0, x1) in (("left", (0.0, 38.1)), ("right", (622.3, 660.4))):
+        for side, (x0, x1) in (("left", (0.0, 38.1)), ("right", (558.8, 596.9))):
             bb = _inst(inst, f"end-{face}-vertical-{side}").body.bounding_box()
             assert (bb.min.X, bb.max.X) == pytest.approx((x0, x1), abs=TOL)
             assert (bb.min.Y, bb.max.Y) == pytest.approx((y0, y1), abs=TOL)
@@ -195,7 +222,7 @@ def test_frame_assembly_envelope():
     assert len(frame.solids()) == 12
     bb = frame.bounding_box()
     assert (bb.min.X, bb.min.Y, bb.min.Z) == pytest.approx((0.0, 0.0, 0.0), abs=TOL)
-    assert (bb.max.X, bb.max.Y, bb.max.Z) == pytest.approx((660.4, 1381.76, 685.8), abs=TOL)
+    assert (bb.max.X, bb.max.Y, bb.max.Z) == pytest.approx((596.9, 1381.76, 685.8), abs=TOL)
 
 
 def test_rack_rails_geometry():
@@ -203,7 +230,8 @@ def test_rack_rails_geometry():
     rail = build_rack_rail(s)
     assert len(rail.solids()) == 1
     bb = rail.bounding_box()
-    assert (bb.min.X, bb.max.X) == pytest.approx((-22.225 - 2.5, 22.225), abs=TOL)
+    # 2" x 2" x 1/8" angle in its local frame: bend at x = y = 0, legs along +X and +Y
+    assert (bb.min.X, bb.max.X) == pytest.approx((0.0, 50.8), abs=TOL)
     assert (bb.min.Y, bb.max.Y) == pytest.approx((0.0, 50.8), abs=TOL)
     assert (bb.min.Z, bb.max.Z) == pytest.approx((0.0, 533.4), abs=TOL)
 
@@ -213,12 +241,13 @@ def test_rack_rails_geometry():
     assert zs[:3] == pytest.approx([6.35, 22.225, 38.1])
     assert zs[-3:] == pytest.approx([533.4 - 38.1, 533.4 - 22.225, 533.4 - 6.35])
 
-    # volume: L-section minus 36 rounded-square holes
+    # volume: 2" x 2" x 1/8" angle (312.5 mm^2) x 533.4 mm minus 36 rounded-square holes
     hole = 9.5
     hole_area = hole * hole - (4.0 - math.pi) * 1.2**2
-    expected = (44.45 * 2.5 + 50.8 * 2.5) * 533.4 - 36 * hole_area * 2.5
+    expected = (50.8**2 - (50.8 - 3.175) ** 2) * 533.4 - 36 * hole_area * 3.175
     assert shape_metrics(rail)["volume_mm3"] == pytest.approx(expected, rel=1e-4)
-    assert rack_rail_key() == "rack-rail-19in-12u-vertical"
+    assert rack_rail_key() == "rack-rail-angle-2x2x1-8-533.4"
+    assert RACK_RAIL_KEY == rack_rail_key()
 
     inst = rack_rail_instances(s)
     assert [i.name for i in inst] == [
@@ -228,24 +257,17 @@ def test_rack_rails_geometry():
         "rack-rail-pc-right",
     ]
     assert all(i.group == "rack_rails" and i.part_key == RACK_RAIL_KEY for i in inst)
-    xl, xr = s.rack_hole_columns_x_mm
     boxes = {i.name: i.body.bounding_box() for i in inst}
-    # back pair: flush with the back end-frame inner face (Y 76.2), flange into the bay
-    for side, xc, sign in (("left", xl, -1), ("right", xr, 1)):
+    # back pair: hole face flush with the back end-frame inner face (Y 76.2), flange into the bay
+    for side, (x0, x1) in (("left", (22.65, 73.45)), ("right", (523.45, 574.25))):
         b = boxes[f"rack-rail-back-{side}"]
-        if sign < 0:
-            assert (b.min.X, b.max.X) == pytest.approx((xc - 24.725, xc + 22.225), abs=TOL)
-        else:
-            assert (b.min.X, b.max.X) == pytest.approx((xc - 22.225, xc + 24.725), abs=TOL)
+        assert (b.min.X, b.max.X) == pytest.approx((x0, x1), abs=TOL)
         assert (b.min.Y, b.max.Y) == pytest.approx((76.2, 127.0), abs=TOL)
         assert (b.min.Z, b.max.Z) == pytest.approx((76.2, 609.6), abs=TOL)
-    # PC-side pair: flush with the PC inner face (Y 837.76), flange toward the bay
-    for side, xc, sign in (("left", xl, -1), ("right", xr, 1)):
+    # PC-side pair: outer rail face flush with the PC inner face (Y 837.76), flange toward the bay
+    for side, (x0, x1) in (("left", (22.65, 73.45)), ("right", (523.45, 574.25))):
         b = boxes[f"rack-rail-pc-{side}"]
-        if sign < 0:
-            assert (b.min.X, b.max.X) == pytest.approx((xc - 24.725, xc + 22.225), abs=TOL)
-        else:
-            assert (b.min.X, b.max.X) == pytest.approx((xc - 22.225, xc + 24.725), abs(TOL))
+        assert (b.min.X, b.max.X) == pytest.approx((x0, x1), abs=TOL)
         assert (b.min.Y, b.max.Y) == pytest.approx((786.96, 837.76), abs=TOL)
         assert (b.min.Z, b.max.Z) == pytest.approx((76.2, 609.6), abs=TOL)
 
@@ -261,9 +283,9 @@ def test_plexi_panels_geometry_and_holes():
     assert (lb.min.X, lb.max.X, lb.min.Y, lb.max.Y, lb.min.Z, lb.max.Z) == pytest.approx(
         (-3.0, 0.0, 20.0, 1381.76, 30.0, 660.0), abs=TOL
     )
-    assert (rb.min.X, rb.max.X) == pytest.approx((660.4, 663.4), abs=TOL)
+    assert (rb.min.X, rb.max.X) == pytest.approx((596.9, 599.9), abs=TOL)
     assert (fb.min.X, fb.max.X, fb.min.Y, fb.max.Y, fb.min.Z, fb.max.Z) == pytest.approx(
-        (-3.0, 663.4, 1381.76, 1384.76, 40.0, 395.0), abs=TOL
+        (-3.0, 599.9, 1381.76, 1384.76, 40.0, 395.0), abs=TOL
     )
     # the lower front panel stays below the PC (bottom at 405.7)
     assert fb.max.Z < SIDECAR.pc_z_bottom_mm - 5.0
@@ -280,7 +302,7 @@ def test_plexi_panels_geometry_and_holes():
 
     front_holes = front_panel_holes(SIDECAR)
     assert len(front_holes) == 4
-    assert sorted({x for x, _ in front_holes}) == pytest.approx([19.05, 641.35])
+    assert sorted({x for x, _ in front_holes}) == pytest.approx([19.05, 577.85])
     assert sorted({z for _, z in front_holes}) == pytest.approx([110.0, 330.0])
     assert all(38.1 < z < 647.7 for _, z in front_holes)  # on the front verticals' faces
     assert all(z < 395.0 for _, z in front_holes)
@@ -289,7 +311,7 @@ def test_plexi_panels_geometry_and_holes():
     expected = ((1381.76 - 20.0) * 630.0 - 8 * math.pi * 3.3**2) * 3.0
     assert shape_metrics(left)["volume_mm3"] == pytest.approx(expected, rel=0.005)
     assert side_panel_key(SIDECAR) == "plexi-panel-side-1361.76x630x3"
-    assert front_panel_key(SIDECAR) == "plexi-panel-front-666.4x355x3"
+    assert front_panel_key(SIDECAR) == "plexi-panel-front-602.9x355x3"
 
     inst = plexi_instances(SIDECAR)
     assert [i.name for i in inst] == ["plexi-side-left", "plexi-side-right", "plexi-front"]
@@ -303,14 +325,14 @@ def test_slide_rail_angles():
     assert (lb.min.X, lb.max.X, lb.min.Y, lb.max.Y, lb.min.Z, lb.max.Z) == pytest.approx(
         (38.1, 88.9, 837.76, 1381.76, 354.9, 405.7), abs=TOL
     )
-    assert (rb.min.X, rb.max.X) == pytest.approx((571.5, 622.3), abs=TOL)
+    assert (rb.min.X, rb.max.X) == pytest.approx((508.0, 558.8), abs=TOL)  # 596.9 - 38.1 - 50.8
     assert (rb.min.Y, rb.max.Y) == pytest.approx((837.76, 1381.76), abs=TOL)
     # flange top flush with the PC underside; rail runs flush from the PC inner face to the front face
     assert lb.max.Z == pytest.approx(SIDECAR.pc_z_bottom_mm) == pytest.approx(405.7)
     assert lb.max.Y == pytest.approx(SIDECAR.length_mm) == pytest.approx(1381.76)
-    # bearing under the PC's long edges: 23.7 mm each side
-    assert 88.9 - SIDECAR.pc_x0_mm == pytest.approx(23.7)
-    assert SIDECAR.pc_x1_mm - 571.5 == pytest.approx(23.7)
+    # bearing under the footless PC's long edges: 47.45 mm each side
+    assert 88.9 - SIDECAR.pc_x0_mm == pytest.approx(47.45)
+    assert SIDECAR.pc_x1_mm - 508.0 == pytest.approx(47.45)
     # 2" x 2" x 1/8" angle section: 312.5 mm^2, 544 mm long
     pts = slide_rail_section_pts(SIDECAR)
     assert max(x for x, _ in pts) - min(x for x, _ in pts) == pytest.approx(50.8)
@@ -324,23 +346,24 @@ def test_slide_rail_angles():
     assert all(i.group == "slide_rails" for i in inst)
 
 
-def test_torrent_inside_at_top_geometry_flush_with_front():
+def test_torrent_inside_at_top_geometry_footless_flush_with_front():
     s = SIDECAR
     origin = torrent_origin_world(s)
-    assert origin == pytest.approx((-933.7, 986.0, 427.7), abs=TOL)
+    # case-frame origin sits 16 mm outboard of the PC's left face (front grille is the lowest material)
+    assert origin == pytest.approx((-909.95, 986.0, 427.7), abs=TOL)
     (lo, hi) = torrent_bbox_world(s)
-    assert lo == pytest.approx((-933.7, 986.0, 185.7), abs=TOL)
-    assert hi == pytest.approx((-403.7, 1530.0, 427.7), abs=TOL)
-    assert hi[0] - lo[0] == pytest.approx(TORRENT_HEIGHT_MM)  # 530 across the frame (X)
+    assert lo == pytest.approx((-893.95, 986.0, 185.7), abs=TOL)
+    assert hi == pytest.approx((-379.95, 1530.0, 427.7), abs=TOL)
+    assert hi[0] - lo[0] == pytest.approx(TORRENT_FOOTLESS_ACROSS_MM)  # 514 across the frame (X)
     assert hi[1] - lo[1] == pytest.approx(TORRENT_DEPTH_MM)  # 544 along the frame (Y)
     assert hi[2] - lo[2] == pytest.approx(TORRENT_WIDTH_MM)  # 242 tall (Z), inside the frame
-    # top face 1.5" below the top of the frame; bottom on the slide rails
-    assert s.height_mm - hi[2] >= 38.1 - TOL  # world: 685.8 (frame) - 427.7 (PC top) = 258.1 -> frame-local 38.1
+    # top face 1.5" below the top of the frame (local frame); bottom on the slide rails
+    assert s.pc_z_top_mm == pytest.approx(647.7)
     assert hi[2] == pytest.approx(s.pc_z_top_mm + RIG_FLOOR_Z_MM)
     assert lo[2] == pytest.approx(s.pc_z_bottom_mm + RIG_FLOOR_Z_MM)
-    # inside the frame: clear of the long rails / verticals on both sides
-    assert s.world_origin_mm[0] + s.rail_short_mm < lo[0]
-    assert hi[0] < s.world_origin_mm[0] + s.width_mm - s.rail_short_mm
+    # inside the frame: 3.35 mm clear of the verticals on both sides
+    assert lo[0] - (s.world_origin_mm[0] + s.rail_short_mm) == pytest.approx(3.35)
+    assert (s.world_origin_mm[0] + s.width_mm - s.rail_short_mm) - hi[0] == pytest.approx(3.35)
     # rear (I/O) face flush with the sidecar front face; rack bay flush with the PC inner face
     assert hi[1] == pytest.approx(s.world_origin_mm[1] + s.length_mm)
     assert s.rack_y1_mm == pytest.approx(s.pc_y0_mm)
@@ -353,9 +376,12 @@ def test_torrent_instances_orientation_and_glass_up(world_instances):
         "rack_rails": 4,
         "sidecar_plexi": 3,
         "slide_rails": 2,
-        "torrent_body": 25,
+        "torrent_body": 21,
         "torrent_glass": 2,
     }
+    # the four feet are removed
+    assert not any(i.part_key == "foot" for i in world_instances)
+    assert not any("foot" in i.name for i in world_instances)
     glass = [i for i in world_instances if i.group == "torrent_glass"]
     assert all(i.part_key == "glass-panel" for i in glass)
     zs = sorted((i.body.bounding_box().min.Z, i.body.bounding_box().max.Z) for i in glass)
@@ -365,7 +391,7 @@ def test_torrent_instances_orientation_and_glass_up(world_instances):
 
     # top panel I/O controls (+Z case -> +X world) face the rig
     io = _inst(world_instances, "torrent-io-module").body.bounding_box()
-    assert io.max.X == pytest.approx(-403.7, abs=TOL)
+    assert io.max.X == pytest.approx(-379.95, abs=TOL)
     # case rear (+Y case -> +Y world) flush with the front face (slides out the front)
     rear_panel = _inst(world_instances, "torrent-chassis-rear-panel").body.bounding_box()
     assert rear_panel.max.Y == pytest.approx(1530.0, abs=TOL)
@@ -373,9 +399,16 @@ def test_torrent_instances_orientation_and_glass_up(world_instances):
     badge = _inst(world_instances, "torrent-badge").body.bounding_box()
     assert badge.min.Y == pytest.approx(986.0, abs=TOL)
 
+    # the actual Torrent bodies fit the declared footless bbox exactly (X 514 mm)
+    tor = [i.body.bounding_box() for i in world_instances if i.group.startswith("torrent_")]
+    assert min(b.min.X for b in tor) == pytest.approx(-893.95, abs=TOL)
+    assert max(b.max.X for b in tor) == pytest.approx(-379.95, abs=TOL)
+    assert min(b.min.Y for b in tor) == pytest.approx(986.0, abs=TOL)
+    assert max(b.max.Y for b in tor) == pytest.approx(1530.0, abs=TOL)
+
 
 def test_world_assembly_envelope(world_instances):
     asm = Compound(children=[i.body for i in world_instances], label="sim-rig-sidecar")
     bb = asm.bounding_box()
-    assert (bb.min.X, bb.min.Y, bb.min.Z) == pytest.approx((-1001.9, 148.24, -220.0), abs=TOL)
+    assert (bb.min.X, bb.min.Y, bb.min.Z) == pytest.approx((-938.4, 148.24, -220.0), abs=TOL)
     assert (bb.max.X, bb.max.Y, bb.max.Z) == pytest.approx((-335.5, 1533.0, 465.8), abs=TOL)

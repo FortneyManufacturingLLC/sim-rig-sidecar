@@ -7,10 +7,10 @@ Quick start::
         SIDECAR, check_sidecar, cut_list, build_sidecar_assembly, estimate_mass_kg,
     )
 
-    spec = SIDECAR                                  # 26 x 54.4 in footprint, 27 in tall, 12U rack
-    print(cut_list(spec))                           # 12-piece 1530 cut list
+    spec = SIDECAR                                  # 23.5 x 54.4 in footprint, 27 in tall, 12U rack
+    print(cut_list(spec))                           # {1229.36: 4, 596.9: 4, 609.6: 4}: 12-piece 1530 cut list
     report = check_sidecar(spec)                    # 12 design-rule checks (15 with the full sim-rig bodies)
-    model = build_sidecar_assembly(spec)            # sidecar + Torrent TG inside at the top (world frame)
+    model = build_sidecar_assembly(spec)            # sidecar + footless Torrent TG inside at the top (world frame)
 """
 from .fit import (
     FitCheck,

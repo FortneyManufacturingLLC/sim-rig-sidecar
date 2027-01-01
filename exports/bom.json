@@ -37,14 +37,14 @@
   },
   {
     "group": "sidecar_frame",
-    "name": "15-series 1530 T-slot extrusion, 609.6 mm (24.00 in), raw silver",
-    "part_key": "extrusion-1530-609.6",
+    "name": "15-series 1530 T-slot extrusion, 596.9 mm (23.50 in), raw silver",
+    "part_key": "extrusion-1530-596.9",
     "qty": 4
   },
   {
     "group": "sidecar_frame",
-    "name": "15-series 1530 T-slot extrusion, 660.4 mm (26.00 in), raw silver",
-    "part_key": "extrusion-1530-660.4",
+    "name": "15-series 1530 T-slot extrusion, 609.6 mm (24.00 in), raw silver",
+    "part_key": "extrusion-1530-609.6",
     "qty": 4
   },
   {
@@ -58,12 +58,6 @@
     "name": "180 x 38 mm front fan blockout (Dynamic X2 GP-18)",
     "part_key": "fan-180x38",
     "qty": 2
-  },
-  {
-    "group": "torrent",
-    "name": "Torrent tapered foot",
-    "part_key": "foot",
-    "qty": 4
   },
   {
     "group": "torrent",
@@ -109,8 +103,8 @@
   },
   {
     "group": "sidecar_plexi",
-    "name": "Plexiglass lower front panel, 3 mm clear (666.4 x 355 x 3 mm)",
-    "part_key": "plexi-panel-front-666.4x355x3",
+    "name": "Plexiglass lower front panel, 3 mm clear (602.9 x 355 x 3 mm)",
+    "part_key": "plexi-panel-front-602.9x355x3",
     "qty": 1
   },
   {
@@ -127,8 +121,8 @@
   },
   {
     "group": "rack_rails",
-    "name": "19-inch vertical rack rail, 12U, 1.75 in hole face x 2 in flange, 2.5 mm steel, 36 square holes",
-    "part_key": "rack-rail-19in-12u-vertical",
+    "name": "Aluminium angle rack rail, 2 in x 2 in x 1/8 in, 12U (533.4 mm), raw silver, 36 square cage-nut holes",
+    "part_key": "rack-rail-angle-2x2x1-8-533.4",
     "qty": 4
   },
   {

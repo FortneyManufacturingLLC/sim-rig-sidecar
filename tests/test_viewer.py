@@ -26,7 +26,7 @@ NODES = (
 MATERIALS = (
     "sim_rig_reference_grey",
     "aluminium_1530_raw_silver",
-    "rack_rail_steel",
+    "rack_rail_angle_raw_silver",
     "plexiglass_clear_3mm",
     "aluminium_angle_raw_silver",
     "torrent_charcoal",
@@ -59,9 +59,10 @@ def test_glb_contains_all_nodes_and_materials():
     assert mats["aluminium_1530_raw_silver"]["pbrMetallicRoughness"]["baseColorFactor"][:3] == pytest.approx(
         [0.72, 0.74, 0.77]
     )
-    rail = mats["rack_rail_steel"]["pbrMetallicRoughness"]
+    rail = mats["rack_rail_angle_raw_silver"]["pbrMetallicRoughness"]
     assert rail["metallicFactor"] > 0.8
-    assert mats["rack_rail_steel"].get("alphaMode", "OPAQUE") == "OPAQUE"
+    assert mats["rack_rail_angle_raw_silver"].get("alphaMode", "OPAQUE") == "OPAQUE"
+    assert rail["baseColorFactor"][:3] == pytest.approx([0.64, 0.66, 0.69])  # same stock as the PC slides
     for glass in ("plexiglass_clear_3mm", "torrent_tempered_glass"):
         assert mats[glass]["alphaMode"] == "BLEND"
         assert len(mats[glass]["pbrMetallicRoughness"]["baseColorFactor"]) == 4
@@ -89,6 +90,7 @@ def test_manifest_covers_all_nodes():
     lead = manifest["page"]["lead_html"]
     assert "RS ULTIMATE Gen 2" in lead and "12 cuts" in lead
     assert "swept envelope" in lead
+    assert "23.5 in wide" in lead and "feet removed" in lead and "aluminium" in lead
 
 
 def test_presets_are_valid_and_distinct():
@@ -161,38 +163,43 @@ def test_exports_exist():
     assert len(names) == 15
 
     parts = sorted(p.stem for p in (exports / "parts").glob("*.step"))
-    assert len(parts) == 26
+    assert len(parts) == 25
     assert {
         "extrusion-1530-1229.36",
-        "extrusion-1530-660.4",
+        "extrusion-1530-596.9",
         "extrusion-1530-609.6",
-        "rack-rail-19in-12u-vertical",
+        "rack-rail-angle-2x2x1-8-533.4",
         "plexi-panel-side-1361.76x630x3",
-        "plexi-panel-front-666.4x355x3",
+        "plexi-panel-front-602.9x355x3",
         "slide-rail-angle-2x2x1-8-544",
         "glass-panel",
         "fan-180x38",
     } <= set(parts)
-    assert not any(p.startswith(("extrusion-1530-533.4", "extrusion-1530-584.2")) for p in parts)
+    assert not any(
+        p.startswith(("extrusion-1530-660.4", "extrusion-1530-533.4", "extrusion-1530-584.2"))
+        for p in parts
+    )
+    assert "rack-rail-19in-12u-vertical" not in parts and "foot" not in parts
 
     bom = {row["part_key"]: row for row in json.loads((exports / "bom.json").read_text(encoding="utf-8"))}
     assert bom["extrusion-1530-1229.36"]["qty"] == 4
-    assert bom["extrusion-1530-660.4"]["qty"] == 4
+    assert bom["extrusion-1530-596.9"]["qty"] == 4
     assert bom["extrusion-1530-609.6"]["qty"] == 4
-    assert "extrusion-1530-533.4" not in bom and "extrusion-1530-584.2" not in bom
-    assert bom["rack-rail-19in-12u-vertical"]["qty"] == 4
-    assert bom["rack-rail-19in-12u-vertical"]["group"] == "rack_rails"
+    assert not any(k.startswith(("extrusion-1530-660.4", "extrusion-1530-533.4", "extrusion-1530-584.2")) for k in bom)
+    assert "foot" not in bom
+    assert bom["rack-rail-angle-2x2x1-8-533.4"]["qty"] == 4
+    assert bom["rack-rail-angle-2x2x1-8-533.4"]["group"] == "rack_rails"
     assert bom["plexi-panel-side-1361.76x630x3"]["qty"] == 2
-    assert bom["plexi-panel-front-666.4x355x3"]["qty"] == 1
+    assert bom["plexi-panel-front-602.9x355x3"]["qty"] == 1
     assert bom["slide-rail-angle-2x2x1-8-544"]["qty"] == 2
     assert bom["glass-panel"]["qty"] == 2
     assert bom["extrusion-1530-1229.36"]["name"].startswith("15-series 1530 T-slot extrusion, 1229.36 mm")
     assert bom["slide-rail-angle-2x2x1-8-544"]["name"].startswith("Aluminium angle slide rail")
-    assert bom["rack-rail-19in-12u-vertical"]["name"].startswith("19-inch vertical rack rail, 12U")
+    assert bom["rack-rail-angle-2x2x1-8-533.4"]["name"].startswith("Aluminium angle rack rail, 2 in x 2 in x 1/8 in, 12U")
 
     metrics = json.loads((exports / "metrics.json").read_text(encoding="utf-8"))
-    assert metrics["cut_list_mm"] == {"1229.36": 4, "660.4": 4, "609.6": 4}
-    assert metrics["sidecar"]["solid_count"] == 143  # 12 + 4 + 3 + 2 + 122
+    assert metrics["cut_list_mm"] == {"1229.36": 4, "596.9": 4, "609.6": 4}
+    assert metrics["sidecar"]["solid_count"] == 139  # 12 + 4 + 3 + 2 + 118 (Torrent without 4 feet)
     assert metrics["frame"]["solid_count"] == 12
-    assert metrics["sidecar"]["size_mm"] == pytest.approx([666.4, 1384.76, 685.8])
+    assert metrics["sidecar"]["size_mm"] == pytest.approx([602.9, 1384.76, 685.8])
     assert metrics["mass_estimate_kg"]["torrent_kg"] == pytest.approx(11.1)

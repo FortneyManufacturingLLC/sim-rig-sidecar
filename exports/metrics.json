@@ -2,7 +2,7 @@
   "cut_list_mm": {
     "1229.36": 4,
     "533.4": 2,
-    "571.5": 4,
+    "558.8": 4,
     "609.6": 4
   },
   "dimensions_mm": {
@@ -13,14 +13,14 @@
       411.8
     ],
     "front_opening": [
-      495.3,
+      482.6,
       609.6
     ],
     "front_side_clearance": [
-      243.3
+      230.6
     ],
     "inner_width": [
-      495.3
+      482.6
     ],
     "mid_upright_centre_y": [
       690.88
@@ -31,12 +31,20 @@
     "pc_across": [
       242.0
     ],
+    "pc_base_size": [
+      558.8,
+      620.2,
+      12.7
+    ],
     "pc_base_z": [
       76.2,
       88.9
     ],
     "pc_top_clearance": [
       28.8
+    ],
+    "pc_top_panel_clearance": [
+      44.675
     ],
     "pc_top_z": [
       618.9
@@ -54,7 +62,7 @@
       685.8
     ],
     "rack_plate_strip_width": [
-      60.75
+      54.4
     ],
     "rack_plate_thickness": [
       6.35
@@ -69,13 +77,13 @@
       -325.5
     ],
     "sidecar_frame": [
-      571.5,
+      558.8,
       1381.76,
       685.8
     ],
-    "sidecar_with_plexi": [
-      577.5,
-      1384.76,
+    "sidecar_overall": [
+      558.8,
+      1388.11,
       685.8
     ],
     "static_clearance_to_chassis": [
@@ -84,36 +92,55 @@
     "static_clearance_to_platform": [
       90.5
     ],
-    "table_top_z": [
-      647.7,
+    "top_panel_centre_z": [
       666.75
+    ],
+    "top_panel_engagement": [
+      6.35
+    ],
+    "top_panel_size": [
+      495.3,
+      1242.06,
+      6.35
+    ],
+    "top_panel_x": [
+      31.75,
+      527.05
+    ],
+    "top_panel_y": [
+      69.85,
+      1311.91
+    ],
+    "top_panel_z": [
+      663.575,
+      669.925
     ],
     "torrent_world": [
       [
-        -643.6,
+        -640.6,
         909.8,
         -131.1
       ],
       [
-        -401.6,
+        -398.6,
         1453.8,
         398.9
       ]
     ],
     "world_max": [
       -350.5,
-      1533.0,
+      1530.0,
       465.8
     ],
     "world_min": [
-      -928.0,
+      -909.3,
       141.89,
       -220.0
     ]
   },
   "frame": {
     "max_mm": [
-      571.5,
+      558.8,
       1381.76,
       685.8
     ],
@@ -123,22 +150,22 @@
       -0.0
     ],
     "size_mm": [
-      571.5,
+      558.8,
       1381.76,
       685.8
     ],
     "solid_count": 14,
-    "volume_mm3": 20335848.9567
+    "volume_mm3": 20239379.085
   },
   "mass_estimate_kg": {
-    "extrusions_kg": 54.91,
-    "plexi_kg": 6.85,
-    "rack_plate_kg": 1.41,
+    "base_shelf_kg": 2.94,
+    "extrusions_kg": 54.65,
+    "rack_plate_kg": 1.26,
     "shelf_rails_kg": 1.23,
-    "sidecar_kg": 75.3,
+    "sidecar_kg": 64.73,
+    "top_panel_kg": 4.65,
     "torrent_kg": 11.1,
-    "total_kg": 86.4,
-    "wood_kg": 10.9
+    "total_kg": 75.83
   },
   "parts": {
     "badge": {
@@ -274,11 +301,11 @@
       "solid_count": 1,
       "volume_mm3": 1012933.653
     },
-    "extrusion-1530-571.5": {
+    "extrusion-1530-558.8": {
       "max_mm": [
         19.05,
         38.1,
-        571.5
+        558.8
       ],
       "min_mm": [
         -19.05,
@@ -288,10 +315,10 @@
       "size_mm": [
         38.1,
         76.2,
-        571.5
+        558.8
       ],
       "solid_count": 1,
-      "volume_mm3": 1085286.0567
+      "volume_mm3": 1061168.5888
     },
     "extrusion-1530-609.6": {
       "max_mm": [
@@ -502,9 +529,9 @@
       "solid_count": 1,
       "volume_mm3": 192031.7889
     },
-    "pc-base-shelf-plywood-571.5x620.2x12.7": {
+    "pc-base-shelf-plywood-558.8x620.2x12.7": {
       "max_mm": [
-        571.5,
+        558.8,
         1381.76,
         88.9
       ],
@@ -514,50 +541,31 @@
         76.2
       ],
       "size_mm": [
-        571.5,
+        558.8,
         620.2,
         12.7
       ],
       "solid_count": 1,
-      "volume_mm3": 4427700.822
+      "volume_mm3": 4327668.764
     },
-    "plexi-panel-front-577.5x355x3": {
+    "plexi-top-495.3x1242.06x6.35": {
       "max_mm": [
-        574.5,
-        1384.76,
-        395.0
+        527.05,
+        1311.91,
+        669.925
       ],
       "min_mm": [
-        -3.0,
-        1381.76,
-        40.0
+        31.75,
+        69.85,
+        663.575
       ],
       "size_mm": [
-        577.5,
-        3.0,
-        355.0
+        495.3,
+        1242.06,
+        6.35
       ],
       "solid_count": 1,
-      "volume_mm3": 614534.2487
-    },
-    "plexi-panel-side-1361.76x630x3": {
-      "max_mm": [
-        0.0,
-        1381.76,
-        660.0
-      ],
-      "min_mm": [
-        -3.0,
-        20.0,
-        30.0
-      ],
-      "size_mm": [
-        3.0,
-        1361.76,
-        630.0
-      ],
-      "solid_count": 1,
-      "volume_mm3": 2572812.6054
+      "volume_mm3": 3906471.2193
     },
     "psu-blockout": {
       "max_mm": [
@@ -578,9 +586,9 @@
       "solid_count": 1,
       "volume_mm3": 2967000.0
     },
-    "rack-plate-strip-60.75x685.8x6.35": {
+    "rack-plate-strip-54.4x685.8x6.35": {
       "max_mm": [
-        60.75,
+        54.4,
         0.0,
         685.8
       ],
@@ -590,12 +598,12 @@
         0.0
       ],
       "size_mm": [
-        60.75,
+        54.4,
         6.35,
         685.8
       ],
       "solid_count": 1,
-      "volume_mm3": 261103.9606
+      "volume_mm3": 233450.7901
     },
     "rear-fan-mount": {
       "max_mm": [
@@ -654,25 +662,6 @@
       "solid_count": 1,
       "volume_mm3": 227805.7944
     },
-    "table-top-plywood-495.3x1229.36x19.05": {
-      "max_mm": [
-        533.4,
-        1305.56,
-        666.75
-      ],
-      "min_mm": [
-        38.1,
-        76.2,
-        647.7
-      ],
-      "size_mm": [
-        495.3,
-        1229.36,
-        19.05
-      ],
-      "solid_count": 1,
-      "volume_mm3": 11599583.2524
-    },
     "top-lid": {
       "max_mm": [
         242.0,
@@ -695,7 +684,7 @@
   },
   "rack": {
     "back_opening_mm": [
-      495.3,
+      482.6,
       609.6
     ],
     "clear_opening_mm": 450.0,
@@ -707,8 +696,8 @@
     "frame_bay_depth_mm": 685.36,
     "hole_columns_mm": 465.1248,
     "hole_columns_x_mm": [
-      53.1876,
-      518.3124
+      46.8376,
+      511.9624
     ],
     "hole_mm": 4.039,
     "one_u_mm": 44.45,
@@ -722,7 +711,7 @@
     "plate_hole_thread": "10-32 UNF",
     "plate_holes": 48,
     "plate_strip_mm": [
-      60.75,
+      54.4,
       685.8
     ],
     "plate_strips": 2,
@@ -732,8 +721,8 @@
       761.56
     ],
     "shelf_bearing_mm": [
-      28.15,
-      28.15
+      34.5,
+      34.5
     ],
     "shelf_top_z_mm": 120.65,
     "u_space_mm": 355.6,
@@ -742,26 +731,26 @@
   "sidecar": {
     "max_mm": [
       -350.5,
-      1533.0,
+      1530.0,
       465.8
     ],
     "min_mm": [
-      -928.0,
+      -909.3,
       141.89,
       -220.0
     ],
     "size_mm": [
-      577.5,
-      1391.11,
+      558.8,
+      1388.11,
       685.8
     ],
-    "solid_count": 145,
-    "volume_mm3": 50704629.1053
+    "solid_count": 142,
+    "volume_mm3": 36999549.3421
   },
   "torrent_origin_world_mm": [
-    -401.6,
+    -398.6,
     1453.8,
     -131.10000000000002
   ],
-  "total_extrusion_length_mm": 10708.64
+  "total_extrusion_length_mm": 10657.84
 }

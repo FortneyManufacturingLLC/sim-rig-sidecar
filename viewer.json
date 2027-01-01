@@ -9,19 +9,19 @@
     ],
     "kicker": "FORTNEYMFG / SIM-RIG SIDECAR",
     "heading_html": "Sim-Rig <span>Sidecar</span>",
-    "lead_html": "Working concept (v0.6) for a <strong>22.5 in wide 15-series 1530 sidecar</strong> that parks to the left of the Fortney sim rig: raw-silver aluminium extrusion, 3 mm clear plexiglass side panels, a <strong>recessed 3/4 in plywood table top</strong> whose top face sits 0.75 in below the frame top inside the T-slot line, <strong>two 1/4 in 6061-T6 tapped rack plate strips</strong> (10-32 UNF, no cage nuts) either side of a 450 mm opening for an <strong>8U</strong> rack, cheap <strong>2 x 2 x 1/8 in aluminium angle server shelf rails</strong> bolted to the rear verticals and the mid uprights, and the <strong>Fractal Design Torrent TG standing upright at the front-right, feet on</strong>: front grille forward at the open front, rear exhaust and cables pointing straight back into the rack bay, its right glass side showing through the clear right panel. It stands on a 1/2 in plywood base shelf and slides out the front through the 19.5 x 24 in opening once the bolted lower clear door is off. The 1530 frame is <strong>14 cuts: 4 x 48.4 in, 4 x 22.5 in, 4 x 24.0 in, 2 x 21.0 in mid uprights</strong>; height stays 27 in for the upright PC. Sidecar stands on the same floor as the rig's <strong>RS ULTIMATE Gen 2 motion platform</strong> (220 mm below the rig base frame) and clears the rig's swept envelope over its full actuator-feasible 6-DOF range by <strong>25 mm</strong>. <strong>Concept only, not for fabrication.</strong>",
+    "lead_html": "Working concept (v0.7) for a <strong>22.0 in wide 15-series 1530 sidecar</strong> that parks to the left of the Fortney sim rig: raw-silver aluminium extrusion, the rack floor is <strong>1.5 in upright + 19 in EIA rack + 1.5 in upright = 22 in</strong> (19.0 in / 482.6 mm between the uprights, 450 mm / 17.72 in clear opening), <strong>two 1/4 in 6061-T6 tapped rack plate strips</strong> (2.14 in wide, 10-32 UNF, no cage nuts) either side of the opening for an <strong>8U</strong> rack, cheap <strong>2 x 2 x 1/8 in aluminium angle server shelf rails</strong> bolted to the rear verticals and the mid uprights, a <strong>1/4 in clear plexiglass top panel set into the top T-slot</strong> (mid-plane 0.75 in below the top of the frame, top face 0.625 in below; edges engage 6.35 mm into the slot), and the <strong>Fractal Design Torrent TG standing upright at the front-right, feet on</strong> on a 1/2 in plywood base shelf: front grille forward at the open front, rear exhaust and cables straight back into the rack bay, right glass side on the open right side. No side or front panels yet. It slides straight out the open front (482.6 x 609.6 mm opening). The 1530 frame is <strong>14 cuts: 4 x 48.4 in, 4 x 22.0 in, 4 x 24.0 in, 2 x 21.0 in mid uprights</strong>; height stays 27 in. Sidecar stands on the same floor as the rig's <strong>RS ULTIMATE Gen 2 motion platform</strong> (220 mm below the rig base frame) and clears the rig's swept envelope over its full actuator-feasible 6-DOF range by <strong>25 mm</strong>. <strong>Concept only, not for fabrication.</strong>",
     "specs": [
       {
         "label": "Frame",
-        "value": "22.5 &times; 54.4 &times; 27.0 in &middot; 572 &times; 1382 &times; 686 mm"
+        "value": "22.0 &times; 54.4 &times; 27.0 in &middot; 559 &times; 1382 &times; 686 mm"
       },
       {
         "label": "1530 cuts",
-        "value": "14 pcs &middot; 4 x 48.4 + 4 x 22.5 + 4 x 24.0 + 2 x 21.0 in &middot; 10.71 m"
+        "value": "14 pcs &middot; 4 x 48.4 + 4 x 22.0 + 4 x 24.0 + 2 x 21.0 in &middot; 10.66 m"
       },
       {
         "label": "Clear opening",
-        "value": "19.5 in &middot; 495.3 mm between the uprights"
+        "value": "19.0 in &middot; 482.6 mm between the uprights"
       },
       {
         "label": "Rear rack",
@@ -29,11 +29,15 @@
       },
       {
         "label": "PC",
-        "value": "upright front-right, feet on &middot; 242 &times; 544 &times; 530 mm &middot; 28.8 mm slide-out clearance"
+        "value": "upright front-right, feet on &middot; 242 &times; 544 &times; 530 mm &middot; 28.8 mm top clearance"
       },
       {
-        "label": "Deck",
-        "value": "3/4 in top recessed 0.75 in + 1/2 in PC base shelf &middot; plywood"
+        "label": "Top panel",
+        "value": "1/4 in clear plexi in top T-slot &middot; 0.75 in on centre below frame top"
+      },
+      {
+        "label": "Base shelf",
+        "value": "1/2 in plywood &middot; 558.8 &times; 620.2 mm &middot; front tongue"
       },
       {
         "label": "Rig motion",
@@ -47,9 +51,9 @@
       "Try the view presets"
     ],
     "mark_html": "FortneyMFG <span class=\"sep\">/</span> Sim-Rig Sidecar",
-    "note_html": "<strong>Working concept &mdash; not for fabrication.</strong> Sidecar parks to the left of the full Fortney sim rig (reference: <code>sim-rig</code> @ b6874ac: 85 rig bodies + RS ULTIMATE Gen 2 bottom assembly and 4 vertical actuators + 3 LG 27GP83B-B monitors; motion kinematics mirroring <code>rs-ultimate</code> @ b7fad8a; Torrent TG: <code>fractal-torrent</code> @ 39f40fe, upright with its feet on). The 1530 profile is a simplified section; plexiglass panels are 3 mm clear acrylic; the 1/4 in tapped rack plate strips, the 2 x 2 x 1/8 in angle shelf rails and the plywood deck boards are simplified fabrications (one provisional shelf pair shown at U1; the table top is shown in place, its T-slot cleats are not modelled); no rack gear is modelled yet. The rig reference is viewer-only, not part of the sidecar BOM or STEP. See <code>docs/SIDECAR_DESIGN.md</code> for dimensions, cut list, motion clearance and open questions.",
+    "note_html": "<strong>Working concept &mdash; not for fabrication.</strong> Sidecar parks to the left of the full Fortney sim rig (reference: <code>sim-rig</code> @ b6874ac: 85 rig bodies + RS ULTIMATE Gen 2 bottom assembly and 4 vertical actuators + 3 LG 27GP83B-B monitors; motion kinematics mirroring <code>rs-ultimate</code> @ b7fad8a; Torrent TG: <code>fractal-torrent</code> @ 39f40fe, upright with its feet on). The 1530 profile is a simplified section; the 1/4 in clear plexiglass top panel is shown seated 6.35 mm into the upper T-slot (slot mouth ~7.6 mm); the 1/4 in tapped rack plate strips (10-32 UNF), the 2 x 2 x 1/8 in angle shelf rails and the 1/2 in plywood PC base shelf are simplified fabrications (one provisional shelf pair shown at U1); no side or front plexi panels in this revision; no rack gear is modelled yet. The rig reference is viewer-only, not part of the sidecar BOM or STEP. See <code>docs/SIDECAR_DESIGN.md</code> for dimensions, cut list, motion clearance and open questions.",
     "count_noun": "bodies visible",
-    "stage_badge": "Sim-Rig-Sidecar / 22.5 in 1530 + upright Torrent + 8U tapped strips / concept v0.6"
+    "stage_badge": "Sim-Rig-Sidecar / 22 in 1530 + upright Torrent + 8U tapped strips / concept v0.7"
   },
   "controls": [
     {
@@ -62,14 +66,14 @@
     {
       "id": "show_sidecar_frame",
       "type": "checkbox",
-      "label": "1530 frame, raw silver - 22.5 in wide, 27 in tall: 4 x 48.4 in beams + 4 x 22.5 in + 4 x 24.0 in + 2 x 21.0 in mid uprights (14 cuts)",
+      "label": "1530 frame, raw silver - 22 in wide, 27 in tall: 4 x 48.4 in beams + 4 x 22 in + 4 x 24 in + 2 x 21 in mid uprights (14 cuts)",
       "section": "Sidecar",
       "default": true
     },
     {
       "id": "show_rack_plate",
       "type": "checkbox",
-      "label": "2 tapped rear rack plate strips, 1/4 in 6061-T6, 10-32 UNF holes, 8U (24 tapped holes each)",
+      "label": "2 tapped rear rack plate strips, 1/4 in 6061-T6, 10-32 UNF holes, 8U, 450 mm opening (24 tapped holes each)",
       "section": "Sidecar",
       "default": true
     },
@@ -81,16 +85,16 @@
       "default": true
     },
     {
-      "id": "show_sidecar_plexi",
+      "id": "show_top_panel",
       "type": "checkbox",
-      "label": "3 mm clear plexiglass - side panels (right = PC window) + the removable lower front clear door",
+      "label": "1/4 in clear plexiglass top panel set into the top T-slot, mid-plane 0.75 in below the top (edges engage 6.35 mm)",
       "section": "Sidecar",
       "default": true
     },
     {
-      "id": "show_wood_panels",
+      "id": "show_base_shelf",
       "type": "checkbox",
-      "label": "Plywood deck: recessed 3/4 in table top (0.75 in below the top) + 1/2 in PC base shelf",
+      "label": "1/2 in plywood PC base shelf + front tongue (558.8 x 620.2 mm) on the bottom long beams",
       "section": "Sidecar",
       "default": true
     },
@@ -104,7 +108,7 @@
     {
       "id": "show_torrent_glass",
       "type": "checkbox",
-      "label": "Torrent TG tempered glass side panels (right glass side faces the clear right panel)",
+      "label": "Torrent TG tempered glass side panels (right glass side faces the open right side)",
       "section": "Torrent (TG)",
       "default": true
     }
@@ -147,22 +151,22 @@
       "explode": 0.2
     },
     {
-      "id": "sidecar_plexi_sidecar",
+      "id": "top_panel_sidecar",
       "glb": "models/sim-rig-sidecar.glb",
-      "node": "sidecar_plexi",
+      "node": "top_panel",
       "when": {
-        "show_sidecar_plexi": true
+        "show_top_panel": true
       },
       "explode": 0.35
     },
     {
-      "id": "wood_panels_sidecar",
+      "id": "base_shelf_sidecar",
       "glb": "models/sim-rig-sidecar.glb",
-      "node": "wood_panels",
+      "node": "base_shelf",
       "when": {
-        "show_wood_panels": true
+        "show_base_shelf": true
       },
-      "explode": 0.2
+      "explode": 0.15
     },
     {
       "id": "torrent_body_sidecar",
@@ -187,15 +191,15 @@
     {
       "id": "sidecar-full",
       "label": "Sidecar + rig + Torrent",
-      "description": "The whole scene: the full sim rig with its RS ULTIMATE motion platform and monitors, the 22.5 in 1530 sidecar with its tapped rack strips, angle shelf rails, plexi and recessed plywood deck, and the upright Torrent at the front-right.",
+      "description": "The whole scene: the full sim rig with its RS ULTIMATE motion platform and monitors, the 22.0 in 1530 sidecar with its tapped rack strips, angle shelf rails, 1/4 in plexi top panel in the top T-slot, 1/2 in plywood PC base shelf and the upright Torrent at the front-right.",
       "view": "iso",
       "controls": {
         "show_sim_rig": true,
         "show_sidecar_frame": true,
         "show_rack_plate": true,
         "show_shelf_rails": true,
-        "show_sidecar_plexi": true,
-        "show_wood_panels": true,
+        "show_top_panel": true,
+        "show_base_shelf": true,
         "show_torrent_body": true,
         "show_torrent_glass": true
       }
@@ -210,8 +214,8 @@
         "show_sidecar_frame": true,
         "show_rack_plate": true,
         "show_shelf_rails": true,
-        "show_sidecar_plexi": true,
-        "show_wood_panels": true,
+        "show_top_panel": true,
+        "show_base_shelf": true,
         "show_torrent_body": true,
         "show_torrent_glass": true
       }
@@ -226,40 +230,40 @@
         "show_sidecar_frame": true,
         "show_rack_plate": false,
         "show_shelf_rails": false,
-        "show_sidecar_plexi": false,
-        "show_wood_panels": false,
+        "show_top_panel": false,
+        "show_base_shelf": false,
         "show_torrent_body": false,
         "show_torrent_glass": false
       }
     },
     {
-      "id": "sidecar-plexi-off",
-      "label": "Plexi panels off",
-      "description": "Rig, frame, rack strips, shelf rails, wood deck and upright Torrent with the three plexiglass panels hidden - the right side is wide open to the PC's glass panel.",
+      "id": "sidecar-top-off",
+      "label": "Top panel off - upright PC visible",
+      "description": "Rig, frame, rack strips, shelf rails, base shelf and upright Torrent with the 1/4 in plexi top panel hidden - the top of the PC and the open right glass side are visible.",
       "view": "iso",
       "controls": {
         "show_sim_rig": true,
         "show_sidecar_frame": true,
         "show_rack_plate": true,
         "show_shelf_rails": true,
-        "show_sidecar_plexi": false,
-        "show_wood_panels": true,
+        "show_top_panel": false,
+        "show_base_shelf": true,
         "show_torrent_body": true,
         "show_torrent_glass": true
       }
     },
     {
       "id": "sidecar-no-torrent",
-      "label": "No Torrent - see rack + shelves",
-      "description": "Rig, sidecar frame, tapped rack strips, angle shelf rails, plexi and wood deck with the upright PC bay empty.",
+      "label": "No Torrent - rack + shelves",
+      "description": "Rig, sidecar frame, tapped rack strips, angle shelf rails, 1/4 in plexi top panel and plywood base shelf with the upright PC bay empty.",
       "view": "iso",
       "controls": {
         "show_sim_rig": true,
         "show_sidecar_frame": true,
         "show_rack_plate": true,
         "show_shelf_rails": true,
-        "show_sidecar_plexi": true,
-        "show_wood_panels": true,
+        "show_top_panel": true,
+        "show_base_shelf": true,
         "show_torrent_body": false,
         "show_torrent_glass": false
       }
@@ -267,31 +271,31 @@
     {
       "id": "sidecar-rear-rack",
       "label": "Rear rack view - strips + shelves",
-      "description": "Looking at the rear of the rig and the two 1/4 in tapped rack plate strips either side of the 450 mm opening, plus the angle shelf rails (plexi, wood deck and Torrent hidden).",
+      "description": "Looking at the rear of the rig and the two 1/4 in tapped rack plate strips either side of the 450 mm opening, plus the angle shelf rails (top panel, base shelf and Torrent hidden).",
       "view": "front",
       "controls": {
         "show_sim_rig": true,
         "show_sidecar_frame": true,
         "show_rack_plate": true,
         "show_shelf_rails": true,
-        "show_sidecar_plexi": false,
-        "show_wood_panels": false,
+        "show_top_panel": false,
+        "show_base_shelf": false,
         "show_torrent_body": false,
         "show_torrent_glass": false
       }
     },
     {
       "id": "sidecar-top-deck",
-      "label": "Top view - deck off, PC visible",
-      "description": "Plan view with the plywood deck and plexi hidden: the upright Torrent at the front-right, rack bay behind it, right glass side toward the clear right panel.",
+      "label": "Top view - top panel off, PC visible",
+      "description": "Plan view with the 1/4 in top panel hidden: the upright Torrent at the front-right, rack bay behind it, right glass side toward the open right side.",
       "view": "top",
       "controls": {
         "show_sim_rig": true,
         "show_sidecar_frame": true,
         "show_rack_plate": true,
         "show_shelf_rails": true,
-        "show_sidecar_plexi": false,
-        "show_wood_panels": false,
+        "show_top_panel": false,
+        "show_base_shelf": true,
         "show_torrent_body": true,
         "show_torrent_glass": true
       }

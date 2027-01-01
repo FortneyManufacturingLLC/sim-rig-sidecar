@@ -21,12 +21,13 @@ not bundled here:
 
 ## Product information
 
-The sidecar uses generic 15-series 1530 T-slot extrusion (1.5" x 3.0"), 3 mm
-clear plexiglass sheet, 1/2" and 3/4" plywood deck boards, 2" x 2" x 1/8"
-aluminium angle server shelf rails, two 1/4" 6061-T6 tapped rear rack plate
-strips (10-32 UNF), EIA-310 19-inch rack dimensions (1U = 44.45 mm, 18.312"
-hole columns) and standard 1/4"-20 / M6 fasteners. The Torrent TG reference is
-seated upright with its four screw-in feet installed. The section in
+The sidecar uses generic 15-series 1530 T-slot extrusion (1.5" x 3.0"), 1/4"
+clear plexiglass sheet for the top panel, 1/2" plywood for the PC base shelf,
+2" x 2" x 1/8" aluminium angle server shelf rails, two 1/4" 6061-T6 tapped rear
+rack plate strips (10-32 UNF / #10), EIA-310 19-inch rack dimensions
+(1U = 44.45 mm, 18.312" hole columns, 450 mm clear opening) and standard
+1/4"-20 / M6 fasteners. The Torrent TG reference is seated upright with its
+four screw-in feet installed. The section in
 `src/sim_rig_sidecar/profiles.py` is a first-party parametric simplification,
 not a vendor profile drawing. No vendor CAD, photos or manuals are
 redistributed here.

@@ -1,23 +1,21 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""Fit, clearance and mass checks for the Sim-Rig-Sidecar (concept v0.6).
+"""Fit, clearance and mass checks for the Sim-Rig-Sidecar (concept v0.7).
 
 :func:`check_sidecar` is the single source of truth for the design rules:
 
-* the four 48.4" long rails, the 22.5" wide end frames, the 24.0" corner
+* the four 48.4" long rails, the 22.0" wide end frames, the 24.0" corner
   verticals, the two 21.0" mid uprights and the 27.0" overall height
-  (14 extrusions total);
+  (14 extrusions total); inner opening 482.6 mm (19.0") = the 19" panel width;
 * the 8U rear rack carried by two 1/4" 6061-T6 rear rack plate strips with
   10-32 UNF tapped EIA holes (clear opening 450.0 mm);
 * the provisional 2" x 2" x 1/8" angle-stock server shelf rails bolted to the
-  rear, mid and front end-frame stations they reach (rear verticals + mid
-  uprights);
+  rear verticals and the mid uprights;
 * the Torrent upright at the front-right, feet on, front grille forward,
-  rear cables/exhaust toward the rack bay, right glass side behind the clear
-  right plexi, standing on a 1/2" plywood base shelf and sliding out the front
-  once the removable lower front clear door is off;
-* the 3/4" plywood table top recessed into the top frame well (top face 0.75"
-  below the top of the frame);
-* the plexiglass hole rows on the 1530 slot centres;
+  rear cables/exhaust toward the rack bay, right glass side on the open right
+  side, standing on a 1/2" plywood base shelf and sliding straight out the open
+  front;
+* the 1/4" clear plexiglass top panel set into the top T-slot, its mid-plane
+  0.75" below the top of the frame (no side/front plexi panels in this revision);
 * the sidecar standing on the same room floor as the RS ULTIMATE platform
   (world Z = -220) and clearing the static rig and the rig's **swept envelope
   over the full actuator-feasible 6-DOF motion range** by 25 mm.
@@ -35,6 +33,7 @@ from .params import (
     EIA_HOLE_COLUMNS_MM,
     EIA_PANEL_WIDTH_MM,
     PLYWOOD_DENSITY_G_CM3,
+    PMMA_DENSITY_G_CM3,
     RACK_CLEAR_OPENING_MM,
     RACK_TAPPED_HOLE_MM,
     RACK_THREAD,
@@ -59,21 +58,30 @@ from .params import (
     TORRENT_WIDTH_MM,
     SidecarSpec,
 )
-from .plexi import front_panel_holes, side_panel_hole_rows_z, side_panel_holes
 from .profiles import mass_kg_per_m
 from .rack_plate import rack_plate_key, rack_plate_tapped_holes_xz
 from .shelf_rails import shelf_rail_key
 from .torrent_mount import TORRENT_FRAME, TORRENT_VARIANT, torrent_bbox_world
 
-PMMA_DENSITY_G_CM3 = 1.19
 ALUMINIUM_DENSITY_G_CM3 = 2.70
 MIN_MONITOR_ARM_CLEARANCE_MM = 50.0
 MIN_MOTION_CLEARANCE_MM = 5.0
-MIN_FRONT_SIDE_CLEARANCE_MM = 3.0
 MIN_PC_TOP_CLEARANCE_MM = 10.0
 MIN_RAIL_BOLT_OVERLAP_MM = 30.0
 MIN_SHELF_BEARING_MM = 5.0
 MIN_PLATE_HOLE_MARGIN_MM = 2.0
+MIN_TOP_PANEL_ENGAGEMENT_MM = 3.0
+
+#: Top frame members whose upper T-slot captures the top panel edges; their
+#: AABBs intentionally overlap the panel by the 6.35 mm engagement.
+_TOP_SLOT_CAPTURE = frozenset(
+    (
+        "long-rail-top-left",
+        "long-rail-top-right",
+        "end-back-horizontal-top",
+        "end-front-horizontal-top",
+    )
+)
 
 
 @dataclass(frozen=True)
@@ -124,9 +132,9 @@ def shelf_rail_bearing_mm(spec: SidecarSpec = SIDECAR) -> tuple[float, float]:
     """Bearing of a chassis filling the strip opening on the shelf flanges (mm)."""
     size = spec.shelf_rail_size_mm
     ox0, ox1 = spec.rack_plate_opening_x_mm
-    left_inner = spec.rail_short_mm + size
-    right_inner = spec.width_mm - spec.rail_short_mm - size
-    return (max(0.0, left_inner - ox0), max(0.0, ox1 - right_inner))
+    left_inner = spec.rail_short_mm + size  # 88.9
+    right_inner = spec.width_mm - spec.rail_short_mm - size  # 469.9
+    return (max(0.0, left_inner - ox0), max(0.0, ox1 - right_inner))  # (34.5, 34.5)
 
 
 def _angle_section_mm2(size: float, thickness: float) -> float:
@@ -154,15 +162,18 @@ def shelf_rail_mass_kg(spec: SidecarSpec = SIDECAR) -> float:
     return 2.0 * area * spec.shelf_rail_len_mm / 1000.0 * ALUMINIUM_DENSITY_G_CM3 / 1000.0
 
 
-def wood_mass_kg(spec: SidecarSpec = SIDECAR) -> float:
-    """Planning mass of the table top + PC base shelf plywood boards (kg)."""
-    tx, ty = spec.table_top_outer_mm
-    table_vol = tx * ty * spec.table_top_mm
+def top_panel_mass_kg(spec: SidecarSpec = SIDECAR) -> float:
+    """Planning mass of the 1/4" clear plexiglass top panel (kg)."""
+    w, length = spec.top_panel_outer_mm
+    return w * length * spec.top_panel_mm / 1000.0 * PMMA_DENSITY_G_CM3 / 1000.0
+
+
+def base_shelf_mass_kg(spec: SidecarSpec = SIDECAR) -> float:
+    """Planning mass of the 1/2" plywood PC base shelf (full-width back + tongue) (kg)."""
     y0, y1 = spec.pc_base_y_mm
     back = spec.width_mm * (y1 - y0)
-    tongue = (spec.width_mm - 2.0 * spec.rail_short_mm) * (spec.length_mm - y1)
-    base_vol = (back + tongue) * spec.pc_base_mm
-    return (table_vol + base_vol) / 1000.0 * PLYWOOD_DENSITY_G_CM3 / 1000.0
+    tongue = spec.inner_width_mm * (spec.length_mm - y1)
+    return (back + tongue) * spec.pc_base_mm / 1000.0 * PLYWOOD_DENSITY_G_CM3 / 1000.0
 
 
 def sidecar_boxes_world(
@@ -172,7 +183,6 @@ def sidecar_boxes_world(
     ox, oy, oz = spec.world_origin_mm
     w, length, h = spec.width_mm, spec.length_mm, spec.height_mm
     s, l = spec.rail_short_mm, spec.rail_long_mm
-    p = spec.plexi_mm
     end = spec.end_frame_depth_mm
 
     def add(name: str, x0, x1, y0, y1, z0, z1) -> None:
@@ -210,18 +220,13 @@ def sidecar_boxes_world(
     add("shelf-rail-left", s, s + shelf, sy0, sy1, sz0, sz1)
     add("shelf-rail-right", w - s - shelf, w - s, sy0, sy1, sz0, sz1)
 
-    # plexiglass panels
-    sz_a, sz_b = spec.plexi_side_z_mm
-    add("plexi-side-left", -p, 0.0, spec.plexi_side_inset_y_mm, length, sz_a, sz_b)
-    add("plexi-side-right", w, w + p, spec.plexi_side_inset_y_mm, length, sz_a, sz_b)
-    fz0, fz1 = spec.plexi_front_z_mm
-    add("plexi-front-lower", -p, w + p, length, length + p, fz0, fz1)
+    # 1/4" plexiglass top panel set into the top T-slot (edges overlap the top members' slots)
+    tx0, tx1 = spec.top_panel_x_mm
+    ty0, ty1 = spec.top_panel_y_mm
+    tz0, tz1 = spec.top_panel_z_mm
+    add("top-panel", tx0, tx1, ty0, ty1, tz0, tz1)
 
-    # wood deck: recessed table top + PC base shelf (two boxes: back + tongue)
-    tx0, tx1 = spec.table_top_x_mm
-    ty0, ty1 = spec.table_top_y_mm
-    tz0, tz1 = spec.table_top_z_mm
-    add("table-top", tx0, tx1, ty0, ty1, tz0, tz1)
+    # 1/2" plywood PC base shelf: full-width back + front tongue
     bz0, bz1 = spec.pc_base_z0_mm, spec.pc_z_bottom_mm
     by0, by1 = spec.pc_base_y_mm
     add("pc-base-rear", 0.0, w, by0, by1, bz0, bz1)
@@ -235,25 +240,18 @@ def sidecar_boxes_world(
 def estimate_mass_kg(spec: SidecarSpec = SIDECAR) -> dict[str, float]:
     """Planning mass estimate (kg) of the sidecar and its Torrent."""
     extrusions = total_extrusion_length_mm(spec) / 1000.0 * mass_kg_per_m()
-    hole_area = 3.141592653589793 * (spec.plexi_hole_diameter_mm / 2.0) ** 2
-    y0 = spec.plexi_side_inset_y_mm
-    sz0, sz1 = spec.plexi_side_z_mm
-    side_area = (spec.length_mm - y0) * (sz1 - sz0) - len(side_panel_holes(spec)) * hole_area
-    fz0, fz1 = spec.plexi_front_z_mm
-    front_area = (spec.width_mm + 2.0 * spec.plexi_mm) * (fz1 - fz0) - len(front_panel_holes(spec)) * hole_area
-    plexi_vol_cm3 = (2.0 * side_area + front_area) * spec.plexi_mm / 1000.0
-    plexi = plexi_vol_cm3 * PMMA_DENSITY_G_CM3 / 1000.0
     plate = rack_plate_mass_kg(spec)
     shelves = shelf_rail_mass_kg(spec)
-    wood = wood_mass_kg(spec)
+    top_panel = top_panel_mass_kg(spec)
+    base_shelf = base_shelf_mass_kg(spec)
     torrent = VARIANTS[TORRENT_VARIANT].net_weight_kg
-    sidecar = extrusions + plate + shelves + plexi + wood
+    sidecar = extrusions + plate + shelves + top_panel + base_shelf
     return {
         "extrusions_kg": round(extrusions, 2),
         "rack_plate_kg": round(plate, 2),
         "shelf_rails_kg": round(shelves, 2),
-        "plexi_kg": round(plexi, 2),
-        "wood_kg": round(wood, 2),
+        "top_panel_kg": round(top_panel, 2),
+        "base_shelf_kg": round(base_shelf, 2),
         "torrent_kg": round(torrent, 2),
         "sidecar_kg": round(sidecar, 2),
         "total_kg": round(sidecar + torrent, 2),
@@ -372,7 +370,7 @@ def _rig_reference_checks(spec: SidecarSpec, rig_bodies, checks: list[FitCheck])
 
     # ---- swept envelope over the full actuator-feasible 6-DOF range -------
     _ox, oy, oz = spec.world_origin_mm
-    y_window = (oy - spec.rack_plate_mm, oy + spec.length_mm + spec.plexi_mm)
+    y_window = (oy - spec.rack_plate_mm, oy + spec.length_mm)
     z_window = (oz, oz + spec.height_mm)
     env = swept_envelope(rig_bodies, y_window_mm=y_window, z_window_mm=z_window)
     right_face = spec.world_right_face_x_mm
@@ -427,44 +425,67 @@ def check_sidecar(
     front_top_underside = h - s  # 647.7
     front_bottom_top = s  # 38.1
     top_clearance = spec.pc_top_clearance_mm
-    bottom_clearance = spec.pc_z_bottom_mm - front_bottom_top
-    side_clear_l = spec.pc_x0_mm - s
-    side_clear_r = (w - s) - spec.pc_x1_mm
-    table_top_z = spec.table_top_z_mm
-    table_top_x = spec.table_top_x_mm
-    table_top_y = spec.table_top_y_mm
+    bottom_clearance = spec.pc_z_bottom_mm - front_bottom_top  # 50.8
+    side_clear_l = spec.pc_x_left_clear_mm  # 230.6
+    side_clear_r = (w - s) - spec.pc_x1_mm  # 10.0
+
+    # 1/4" plexiglass top panel in the top T-slot
+    tp_t = spec.top_panel_mm
+    tp_e = spec.top_panel_engagement_mm
+    tp_x0, tp_x1 = spec.top_panel_x_mm
+    tp_y0, tp_y1 = spec.top_panel_y_mm
+    tp_z0, tp_z1 = spec.top_panel_z_mm
+    tp_center = spec.top_panel_z_center_mm
+    inner_x0, inner_x1 = spec.top_panel_inner_x_mm
+    inner_y0, inner_y1 = spec.top_panel_inner_y_mm
+    tp_top_below = spec.top_panel_top_below_frame_top_mm  # 15.875
+    tp_under_below = h - tp_z0  # 22.225
+    tp_pc_clearance = spec.top_panel_to_pc_mm  # 44.675
+    tp_w, tp_len = spec.top_panel_outer_mm  # 495.3, 1242.06
 
     boxes = sidecar_boxes_world(spec)
-    # forward sweep of the upright PC out the front (lower front clear panel is a removable door)
-    swept = ((spec.pc_x0_mm, spec.pc_y1_mm, spec.pc_z_bottom_mm), (spec.pc_x1_mm, length + 1.0, spec.pc_z_top_mm))
+
+    # forward sweep of the upright PC out the open front (no front door in v0.7)
+    swept = (
+        (spec.pc_x0_mm, spec.pc_y1_mm, spec.pc_z_bottom_mm),
+        (spec.pc_x1_mm, length + 1.0, spec.pc_z_top_mm),
+    )
     blockers = []
     for name, lo, hi in boxes:
-        if name in ("torrent", "plexi-front-lower", "pc-base-rear", "pc-base-tongue"):
+        if name in ("torrent", "pc-base-rear", "pc-base-tongue"):
             continue
         local_lo = (lo[0] - ox, lo[1] - oy, lo[2] - oz)
         local_hi = (hi[0] - ox, hi[1] - oy, hi[2] - oz)
         if _bbox_overlap((local_lo, local_hi), swept, tol=0.05):
             blockers.append(name)
 
-    # junction disjointness (touching allowed)
+    # junction disjointness (touching allowed; top-panel edges sit in the four top slots)
     overlaps = []
+    slot_pairs = 0
     for i in range(len(boxes)):
         for j in range(i + 1, len(boxes)):
+            a, b = boxes[i][0], boxes[j][0]
+            if (a == "top-panel" and b in _TOP_SLOT_CAPTURE) or (
+                b == "top-panel" and a in _TOP_SLOT_CAPTURE
+            ):
+                slot_pairs += 1
+                continue
             if _bbox_overlap((boxes[i][1], boxes[i][2]), (boxes[j][1], boxes[j][2]), tol=0.05):
-                overlaps.append(f"{boxes[i][0]}/{boxes[j][0]}")
+                overlaps.append(f"{a}/{b}")
 
     # rack plate strips
     strip_w, strip_h = spec.rack_plate_strip_mm
     pt = spec.rack_plate_mm
     tapped = rack_plate_tapped_holes_xz(spec)
     bolt_holes = spec.rack_plate_bolt_holes_xz_mm
-    hole_edge_margin = strip_w - (col_l + RACK_TAPPED_HOLE_MM / 2.0)  # 5.54
+    hole_edge_margin = strip_w - (col_l + RACK_TAPPED_HOLE_MM / 2.0)  # 5.5431
     plate_ok = (
         len(tapped) == 2 * spec.rack_units * 3  # 24 per strip for 8U
         and len(bolt_holes) == 12
         and abs(col_r - col_l - EIA_HOLE_COLUMNS_MM) < 0.01
         and abs(rack_opening - RACK_CLEAR_OPENING_MM) < 0.01
         and abs(pt - 6.35) < 0.01
+        and abs(strip_w - 54.4) < 0.01
         and abs(strip_h - h) < 1e-9
         and abs(spec.rack_hole_z_mm[0] - (spec.rack_z0_mm + 6.35)) < 1e-9
         and abs(spec.rack_hole_z_mm[-1] - (spec.rack_z1_mm - 6.35)) < 1e-9
@@ -491,27 +512,35 @@ def check_sidecar(
         and abs(spec.shelf_rail_thickness_mm - 3.175) < 0.01
         and sh_overlap >= MIN_RAIL_BOLT_OVERLAP_MM
         and min(sh_bearing_l, sh_bearing_r) >= MIN_SHELF_BEARING_MM
-        and abs(sh_y1 - my1) < 1e-9  # ends flush with the mid uprights' front face
     )
 
-    # plexi
-    rows = side_panel_hole_rows_z(spec)
-    bottom_slots = (l / 2.0 - s / 2.0, l / 2.0 + s / 2.0)
-    top_centre = h - l + l / 2.0
-    top_slots = (top_centre - s / 2.0, top_centre + s / 2.0)
-    side_cols = spec.plexi_side_hole_columns_y_mm
-    side_holes_ok = (
-        round(rows[0], 4) in [round(v, 4) for v in bottom_slots]
-        and round(rows[1], 4) in [round(v, 4) for v in top_slots]
-        and all(end < y < end + spec.long_rail_mm for y in side_cols)
+    # top panel in the top T-slot
+    top_ok = (
+        abs(tp_t - 6.35) < 0.01
+        and abs(tp_e - 6.35) < 0.01
+        and tp_e >= MIN_TOP_PANEL_ENGAGEMENT_MM
+        and tp_e <= 11.0  # 1530 slot total depth
+        and abs(spec.top_panel_centre_below_top_mm - 19.05) < 0.01
+        and abs(tp_center - (h - 19.05)) < 1e-9
+        and abs(tp_top_below - 15.875) < 1e-9  # top face 0.625" below frame top
+        and abs(tp_under_below - 22.225) < 1e-9  # underside 0.875" below frame top
+        and abs(tp_x0 - (inner_x0 - tp_e)) < 1e-9
+        and abs(tp_x1 - (inner_x1 + tp_e)) < 1e-9
+        and abs(tp_y0 - (inner_y0 - tp_e)) < 1e-9
+        and abs(tp_y1 - (inner_y1 + tp_e)) < 1e-9
+        and abs(tp_w - 495.3) < 0.01
+        and abs(tp_len - 1242.06) < 0.01
+        and tp_z0 > spec.pc_z_top_mm
     )
-    leg_centres = (s / 2.0, w - s / 2.0)
-    front_hole_xs = [round(x, 4) for x in sorted({x for x, _ in front_panel_holes(spec)})]
-    front_holes_ok = (
-        front_hole_xs == [round(v, 4) for v in leg_centres]
-        and all(s < z < h - s for _, z in front_panel_holes(spec))
-        and spec.plexi_front_z_mm[0] > 0.0
-        and spec.plexi_front_z_mm[1] < spec.pc_z_top_mm
+
+    # PC base shelf
+    base_ok = (
+        abs(spec.pc_base_mm - 12.7) < 0.01
+        and abs(spec.pc_z_bottom_mm - (spec.rack_z0_mm + spec.pc_base_mm)) < 1e-9
+        and abs(spec.pc_base_y_mm[0] - spec.pc_y0_mm) < 1e-9
+        and abs(spec.pc_base_y_mm[1] - spec.pc_y1_mm) < 1e-9
+        and abs((spec.pc_base_y_mm[1] - spec.pc_base_y_mm[0]) - TORRENT_DEPTH_MM) < 1e-9
+        and abs((spec.width_mm - 2.0 * s) - spec.inner_width_mm) < 1e-9
     )
 
     cut = {f"{k:g}": v for k, v in cut_list(spec).items()}
@@ -522,24 +551,6 @@ def check_sidecar(
     monitor_clr = monitor_lowest_static - sidecar_top_world
     arm_clr = RIG_MONITOR_ARM_Z_MM[0] - sidecar_top_world
     swept_gap = spec.rig_swept_left_x_mm - world_right
-
-    # table top / base shelf
-    table_ok = (
-        abs((h - table_top_z[1]) - spec.table_top_below_top_mm) < 1e-9
-        and abs(spec.table_top_below_top_mm - 19.05) < 0.01
-        and abs(spec.table_top_mm - 19.05) < 0.01
-        and abs(table_top_z[0] - (h - s)) < 1e-9  # underside flush with top horizontals' underside
-        and abs(table_top_x[0] - s) < 1e-9 and abs(table_top_x[1] - (w - s)) < 1e-9
-        and abs(table_top_y[0] - end) < 1e-9 and abs(table_top_y[1] - (length - end)) < 1e-9
-        and table_top_z[0] > spec.pc_z_top_mm
-    )
-    base_ok = (
-        abs(spec.pc_base_mm - 12.7) < 0.01
-        and abs(spec.pc_z_bottom_mm - (spec.rack_z0_mm + spec.pc_base_mm)) < 1e-9
-        and abs(spec.pc_base_y_mm[0] - spec.pc_y0_mm) < 1e-9
-        and abs(spec.pc_base_y_mm[1] - spec.pc_y1_mm) < 1e-9
-        and abs((spec.pc_base_y_mm[1] - spec.pc_base_y_mm[0]) - TORRENT_DEPTH_MM) < 1e-9
-    )
 
     checks: list[FitCheck] = [
         FitCheck(
@@ -557,23 +568,24 @@ def check_sidecar(
             and abs(l - 76.2) < 1e-9
             and abs(length - 1381.76) < 0.01
             and abs(h - 685.8) < 0.01
-            and abs(total_extrusion_length_mm(spec) - 10708.64) < 0.01,
+            and abs(total_extrusion_length_mm(spec) - 10657.84) < 0.01,
             f"4 x 1530 x {spec.long_rail_mm:.2f} mm (48.4 in) left/right beams, {s:g} mm (1.5 in) wide x "
             f"{l:g} mm (3.0 in) tall, butted between the front and back end frames; overall length "
             f"{length:.2f} mm (54.4 in), height {h:.2f} mm (27.0 in); complete 1530 cut list = 14 pieces: "
-            f"4 x 48.4 in, 4 x 22.5 in (end-frame horizontals), 4 x 24.0 in (corner verticals), 2 x 21.0 in "
+            f"4 x 48.4 in, 4 x 22.0 in (end-frame horizontals), 4 x 24.0 in (corner verticals), 2 x 21.0 in "
             f"(mid uprights), {total_extrusion_length_mm(spec) / 1000.0:.3f} m",
         ),
         FitCheck(
             "end_frames",
             cut_list(spec)[round(w, 3)] == 4
             and cut_list(spec)[round(spec.end_vertical_len_mm, 3)] == 4
-            and abs(w - 571.5) < 0.01
-            and abs(spec.inner_width_mm - 495.3) < 0.01
+            and abs(w - 558.8) < 0.01
+            and abs(spec.inner_width_mm - 482.6) < 0.01
             and abs(end - 76.2) < 1e-9,
-            f"front + back end frames each: 2 horizontals {w:g} mm (22.5 in) x {s:g} mm tall x {end:g} mm deep "
+            f"front + back end frames each: 2 horizontals {w:g} mm (22.0 in) x {s:g} mm tall x {end:g} mm deep "
             f"+ 2 verticals {spec.end_vertical_len_mm:g} mm (24.0 in) x {s:g} mm wide butted between them -> a "
-            f"1.5 in bezel all the way around; clear width between the uprights {spec.inner_width_mm:g} mm (19.5 in)",
+            f"1.5 in bezel all the way around; clear width between the uprights {spec.inner_width_mm:g} mm "
+            f"(19.0 in = the 19 in EIA panel width; 1.5 + 19 + 1.5 = 22.0 in)",
         ),
         FitCheck(
             "mid_uprights",
@@ -593,7 +605,7 @@ def check_sidecar(
             and spec.rack_units == 8
             and abs(spec.rack_z1_mm - spec.rack_z0_mm - 355.6) < 0.01
             and abs(rack_opening - RACK_CLEAR_OPENING_MM) < 0.01
-            and rack_open_w >= EIA_PANEL_WIDTH_MM + 2.0 * 6.3
+            and abs(rack_open_w - EIA_PANEL_WIDTH_MM) < 0.01
             and rack_open_h >= spec.rack_z1_mm - spec.rack_z0_mm
             and abs(spec.rack_depth_mm - 767.91) < 0.01
             and abs(spec.rack_frame_depth_mm - 685.36) < 0.01,
@@ -603,9 +615,9 @@ def check_sidecar(
             f"mounting face Y {spec.rack_mounting_face_y_mm:g} (strip rear face) to the PC rear face Y "
             f"{spec.rack_y1_mm:g} = {spec.rack_depth_mm:g} mm ({spec.rack_depth_mm / 25.4:.2f} in) usable depth "
             f"(frame bay behind the back end frame {spec.rack_frame_depth_mm:g} mm = {spec.rack_frame_depth_mm / 25.4:.2f} in); "
-            f"back opening {rack_open_w:g} x {rack_open_h:g} mm takes a 19 in panel ({EIA_PANEL_WIDTH_MM:g} mm) "
-            f"with {(rack_open_w - EIA_PANEL_WIDTH_MM) / 2.0:.2f} mm each side; clear opening between the plate "
-            f"strips {rack_opening:g} mm (17.72 in)",
+            f"back opening {rack_open_w:g} x {rack_open_h:g} mm = 19.0 in wide between the rear uprights: the "
+            f"19 in panel ({EIA_PANEL_WIDTH_MM:g} mm) spans exactly upright to upright and bolts onto the strip "
+            f"rear faces; clear opening between the plate strips {rack_opening:g} mm (17.72 in)",
         ),
         FitCheck(
             "rack_plate",
@@ -616,10 +628,10 @@ def check_sidecar(
             f"{len(bolt_holes)} x O{spec.rack_plate_bolt_hole_mm:g} mounting holes on the slot centres "
             f"({len(spec.rack_plate_bolt_z_per_strip_mm)} per strip: X {s / 2.0:g} / {w - s / 2.0:g} at Z "
             f"{' / '.join(f'{z:g}' for z in spec.rack_plate_bolt_z_per_strip_mm)}); clear opening between the "
-            f"strips {rack_opening:g} mm (17.72 in) full height, nothing across the top/bottom; "
-            f"{len(tapped) // 2} x {RACK_THREAD} tapped EIA holes per strip ({len(tapped)} total, 3 per U per column, "
-            f"8U, modelled at the {RACK_TAPPED_HOLE_MM:.2f} mm tap drill) at X {col_l:.4f} / {col_r:.4f}, "
-            f"{hole_edge_margin:.2f} mm of strip inboard of the hole - no cage nuts",
+            f"strips {rack_opening:g} mm (17.72 in, the 19 in rack's ~17.75 in opening) full height, nothing across "
+            f"the top/bottom; {len(tapped) // 2} x {RACK_THREAD} tapped EIA holes per strip ({len(tapped)} total, "
+            f"3 per U per column, 8U, modelled at the {RACK_TAPPED_HOLE_MM:.2f} mm tap drill) at X {col_l:.4f} / "
+            f"{col_r:.4f}, {hole_edge_margin:.2f} mm of strip inboard of the hole - no cage nuts",
         ),
         FitCheck(
             "shelf_rails",
@@ -644,6 +656,7 @@ def check_sidecar(
             "rig_motion_clearance",
             swept_gap >= MIN_MOTION_CLEARANCE_MM - 1e-9
             and abs(spec.rig_motion_clearance_mm - 25.0) < 1e-9
+            and abs(world_right - (spec.rig_swept_left_x_mm - spec.rig_motion_clearance_mm)) < 1e-9
             and abs(spec.world_origin_mm[2] - RIG_FLOOR_Z_MM) < 1e-9
             and abs(spec.static_clearance_to_platform_mm - 90.5) < 0.01
             and abs(spec.static_clearance_to_chassis_mm - 310.5) < 0.01,
@@ -664,12 +677,13 @@ def check_sidecar(
             and abs(spec.pc_z_bottom_mm - 88.9) < 1e-9
             and base_ok,
             f"Torrent TG upright at the front-right, feet on: X {spec.pc_x0_mm:g}..{spec.pc_x1_mm:g} ({pc_w:g} mm "
-            f"wide, {spec.pc_right_inset_mm:g} mm clear of the right uprights, {spec.pc_x0_mm - s:.1f} mm to the "
+            f"wide, {spec.pc_right_inset_mm:g} mm clear of the right uprights, {side_clear_l:.1f} mm to the "
             f"left ones), Y {spec.pc_y0_mm:g}..{spec.pc_y1_mm:g} ({pc_d:g} mm deep; front grille flush with the "
             f"inner face of the front end frame, rear panel/cables at Y {spec.pc_y0_mm:g} facing the rack bay, "
             f"which runs flush up to it), Z {spec.pc_z_bottom_mm:g}..{spec.pc_z_top_mm:g} ({pc_h:g} mm tall on its "
             f"feet on the 1/2 in plywood base shelf at Z {spec.pc_z_bottom_mm:g}); top clearance "
-            f"{top_clearance:.2f} mm below the front top bezel / deck underside at Z {front_top_underside:g}",
+            f"{top_clearance:.2f} mm below the front top bezel underside at Z {front_top_underside:g} and "
+            f"{tp_pc_clearance:.2f} mm below the top panel underside at Z {tp_z0:g}",
         ),
         FitCheck(
             "torrent_orientation",
@@ -679,22 +693,23 @@ def check_sidecar(
             "Torrent TG upright, turned 180 deg about Z: case front grille faces +Y (the front / pedal end, open "
             "intake); rear panel, exhaust and all cables face -Y straight into the rack bay toward the servers; "
             "case top lid with the I/O panel is up (I/O to be relocated onto the rig); right glass side faces +X, "
-            "the clear right side panel, so the glass side is visible from the right",
+            "the open right side, so the glass side is visible from the right; no side or lower front plexi "
+            "panels are modelled in v0.7",
         ),
         FitCheck(
             "pc_slides_out_front",
             top_clearance >= MIN_PC_TOP_CLEARANCE_MM
             and bottom_clearance > 0.0
-            and side_clear_l > 0.0 and side_clear_r > 0.0
+            and side_clear_l > 0.0
+            and side_clear_r > 0.0
             and not blockers,
             f"front opening {rack_open_w:g} x {rack_open_h:g} mm; the upright PC passes with {side_clear_l:.1f} mm "
             f"left / {side_clear_r:.1f} mm right, {top_clearance:.2f} mm above (top under the bezel underside at "
-            f"Z {front_top_underside:g}) and {bottom_clearance:.1f} mm under its base shelf; forward sweep "
-            f"Y {spec.pc_y1_mm:g}..{length + 1.0:g} clear of everything in the model"
+            f"Z {front_top_underside:g}); forward sweep Y {spec.pc_y1_mm:g}..{length + 1.0:g} clear of everything "
+            f"in the model"
             + ("" if not blockers else " EXCEPT: " + ", ".join(blockers))
-            + " - the bolted lower front clear panel (plexi-front-lower) is the removable door and must come off first"
-            if (top_clearance >= MIN_PC_TOP_CLEARANCE_MM and bottom_clearance > 0.0 and side_clear_l > 0 and side_clear_r > 0)
-            else "no room",
+            + " - the front is open (no front door panel in this revision); the PC and its base-shelf tongue "
+            "slide straight out",
         ),
         FitCheck(
             "pc_base_shelf",
@@ -702,37 +717,32 @@ def check_sidecar(
             f"1/2 in (12.7 mm) plywood PC base shelf at Z {spec.pc_base_z0_mm:g}..{spec.pc_z_bottom_mm:g}: back part "
             f"{w:g} x {spec.pc_base_y_mm[1] - spec.pc_base_y_mm[0]:g} mm (Y {spec.pc_base_y_mm[0]:g}.."
             f"{spec.pc_base_y_mm[1]:g}) resting on both bottom long beams under the whole PC, plus a "
-            f"{spec.table_top_outer_mm[0]:g} mm wide tongue through the front end-frame opening to the front face "
-            f"(Y {spec.pc_base_y_mm[1]:g}..{length:g}); the PC's feet rest on it and it carries the PC out the front",
+            f"{spec.inner_width_mm:g} mm wide tongue (X {s:g}..{w - s:g}) through the front opening to the front "
+            f"face (Y {spec.pc_base_y_mm[1]:g}..{length:g}); the PC's feet rest on it and it carries the PC out "
+            f"the front",
         ),
         FitCheck(
-            "table_top",
-            table_ok,
-            f"recessed 3/4 in (19.05 mm) plywood table top {spec.table_top_outer_mm[0]:g} x "
-            f"{spec.table_top_outer_mm[1]:g} mm ({spec.table_top_outer_mm[0] / 25.4:.1f} x "
-            f"{spec.table_top_outer_mm[1] / 25.4:.1f} in), X {table_top_x[0]:g}..{table_top_x[1]:g}, "
-            f"Y {table_top_y[0]:g}..{table_top_y[1]:g}, Z {table_top_z[0]:g}..{table_top_z[1]:g}: top face "
-            f"{spec.table_top_below_top_mm:g} mm (0.75 in) below the top of the frame ({h:g}) on the top-slot "
-            f"centre line Z {table_top_z[1]:g} shared by the inner faces of the top members; underside flush with "
-            f"the top end horizontals' underside ({h - s:g}); supported on T-slot cleats/splines (not modelled); "
-            f"{table_top_z[0] - spec.pc_z_top_mm:.2f} mm above the upright PC top",
-        ),
-        FitCheck(
-            "plexi_mounting",
-            side_holes_ok and front_holes_ok,
-            f"side panels: {len(side_panel_holes(spec))} x O{spec.plexi_hole_diameter_mm:g} holes per side on the "
-            f"bottom/top long-rail slots at Z = {rows[0]:g} / {rows[1]:g} mm (the right panel is the clear window "
-            f"to the PC's glass side); lower front panel: 4 holes on the front vertical slot centres X = "
-            f"{leg_centres[0]:g} / {leg_centres[1]:g} mm, top edge {spec.plexi_front_z_mm[1]:g} mm - it is the "
-            f"removable clear door over the PC slide-out opening",
+            "top_panel",
+            top_ok,
+            f"1/4 in (6.35 mm) clear plexiglass top panel {tp_w:g} x {tp_len:g} mm ({tp_w / 25.4:.1f} x "
+            f"{tp_len / 25.4:.1f} in), X {tp_x0:g}..{tp_x1:g}, Y {tp_y0:g}..{tp_y1:g}, Z {tp_z0:g}..{tp_z1:g}: "
+            f"edges set {tp_e:g} mm into the upper T-slot of the top long beams (inner faces X {inner_x0:g} / "
+            f"{inner_x1:g}) and the top end-frame horizontals (inner faces Y {inner_y0:g} / {inner_y1:g}); "
+            f"mid-plane Z {tp_center:g} = 0.75 in (19.05 mm) below the top of the frame on the T-slot centre line, "
+            f"top face Z {tp_z1:g} = 0.625 in ({tp_top_below:g} mm) below the frame top, underside Z {tp_z0:g} = "
+            f"0.875 in ({tp_under_below:g} mm) below the frame top = {tp_pc_clearance:.3f} mm above the upright PC "
+            f"top; the 7.6 mm slot mouth / 11 mm depth take the 6.35 mm sheet; no cleats or fasteners modelled; "
+            f"no side or lower front plexi panels",
         ),
         FitCheck(
             "junctions_disjoint",
-            not overlaps,
-            f"all {len(boxes)} sidecar parts/boxes (frame, rack strips, shelf rails, plexi, table top, PC base shelf, "
-            "Torrent) have disjoint bounding boxes, touching allowed"
-            if not overlaps
-            else "overlapping parts: " + ", ".join(overlaps),
+            not overlaps and slot_pairs == 4,
+            f"all {len(boxes)} sidecar parts/boxes (frame, rack strips, shelf rails, top panel, PC base shelf, "
+            f"Torrent) have disjoint bounding boxes, touching allowed; the top panel overlaps only the four top "
+            f"frame members' slot zones (intentional {tp_e:g} mm T-slot capture, {slot_pairs} pairs)"
+            if not overlaps and slot_pairs == 4
+            else "overlapping parts: " + ", ".join(overlaps)
+            + (f"; slot pairs {slot_pairs} != 4" if slot_pairs != 4 else ""),
         ),
     ]
     if rig_bodies is not None:
@@ -743,13 +753,14 @@ def check_sidecar(
 
     dimensions = {
         "sidecar_frame": [r(w), r(length), r(h)],
-        "sidecar_with_plexi": [r(w + 2 * spec.plexi_mm), r(length + spec.plexi_mm), r(h)],
-        "world_min": [r(ox - spec.plexi_mm), r(oy - pt), r(oz)],
-        "world_max": [r(world_right), r(oy + length + spec.plexi_mm), r(oz + h)],
+        "sidecar_overall": [r(w), r(length + pt), r(h)],  # frame + rear rack strips (no side/front panels)
+        "world_min": [r(ox), r(oy - pt), r(oz)],
+        "world_max": [r(world_right), r(oy + length), r(oz + h)],
         "inner_width": [r(spec.inner_width_mm)],
         "torrent_world": [list(map(r, v)) for v in torrent_bbox_world(spec)],
         "pc_top_z": [r(spec.pc_z_top_mm)],
         "pc_top_clearance": [r(top_clearance)],
+        "pc_top_panel_clearance": [r(tp_pc_clearance)],
         "pc_across": [r(pc_w)],
         "front_opening": [r(rack_open_w), r(rack_open_h)],
         "front_side_clearance": [r(side_clear_l)],
@@ -762,8 +773,14 @@ def check_sidecar(
         "rack_plate_strip_height": [r(strip_h)],
         "mid_upright_centre_y": [r(spec.mid_upright_centre_y_mm)],
         "mid_upright_len": [r(spec.mid_upright_len_mm)],
-        "table_top_z": [r(table_top_z[0]), r(table_top_z[1])],
+        "top_panel_x": [r(tp_x0), r(tp_x1)],
+        "top_panel_y": [r(tp_y0), r(tp_y1)],
+        "top_panel_z": [r(tp_z0), r(tp_z1)],
+        "top_panel_centre_z": [r(tp_center)],
+        "top_panel_size": [r(tp_w), r(tp_len), r(tp_t)],
+        "top_panel_engagement": [r(tp_e)],
         "pc_base_z": [r(spec.pc_base_z0_mm), r(spec.pc_z_bottom_mm)],
+        "pc_base_size": [r(w), r(spec.length_mm - spec.pc_y0_mm), r(spec.pc_base_mm)],
         "rig_swept_left_x": [r(spec.rig_swept_left_x_mm)],
         "rig_motion_clearance": [r(spec.rig_motion_clearance_mm)],
         "static_clearance_to_platform": [r(spec.static_clearance_to_platform_mm)],
@@ -808,6 +825,7 @@ def check_sidecar(
 __all__ = [
     "FitCheck",
     "FitReport",
+    "base_shelf_mass_kg",
     "check_sidecar",
     "estimate_mass_kg",
     "rack_plate_mass_kg",
@@ -815,5 +833,5 @@ __all__ = [
     "shelf_rail_bolt_overlap_mm",
     "shelf_rail_mass_kg",
     "sidecar_boxes_world",
-    "wood_mass_kg",
+    "top_panel_mass_kg",
 ]

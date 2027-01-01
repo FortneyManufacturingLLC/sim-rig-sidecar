@@ -3,21 +3,21 @@
 
 The Torrent reference model comes from the pinned ``fractal-torrent`` package
 (``VARIANTS["tg"]``: 4 mm tempered glass both sides, 242 x 544 x 530 mm with
-its 35 mm feet).  Concept v0.6 stands it **upright, feet on**, at the front
+its 35 mm feet).  Concept v0.7 stands it **upright, feet on**, at the front
 right of the sidecar:
 
 * **case front grille faces +Y** (the front / pedal end), so the intake has
   the open front through the end-frame opening;
 * **case rear panel, exhaust and cables face -Y**, straight into the rack bay
   toward the servers;
-* **case right glass side faces +X**, the clear right side panel of the
-  sidecar (a 10 mm gap to the right uprights + the frame's 38.1 mm beam lane
-  put it 48 mm behind the clear plexi) so the PC's glass side is visible from
-  the right;
+* **case right glass side faces +X**, the open right side of the sidecar
+  (10 mm gap to the right uprights; no side plexi panels are modelled in
+  v0.7) so the PC's glass side is visible from the right;
 * it stands on its own feet on the 1/2" plywood base shelf at Z 88.9, so its
-  top lid is at Z 618.9 - 28.8 mm below the top front bezel / deck underside,
-  and it slides out the front through the 495.3 x 609.6 mm end-frame opening
-  once the bolted lower front clear panel is removed.
+  top lid is at Z 618.9 - 28.8 mm below the underside of the top front
+  horizontal and 44.675 mm below the 1/4" plexiglass top panel (underside
+  Z 663.575); it slides out the open front through the 482.6 x 609.6 mm
+  end-frame opening (left 230.6 mm, right 10.0 mm, top 28.8 mm clearance).
 
 Placement maps a case-frame point ``(xc, yc, zc)`` (xc 0..242 width, yc 0..544
 front->rear, zc 0..530 feet->top) to::

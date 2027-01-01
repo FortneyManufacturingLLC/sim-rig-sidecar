@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""Provisional angle-stock server shelf rails (concept v0.6).
+"""Provisional angle-stock server shelf rails (concept v0.7).
 
 Two **2" x 2" x 1/8" (50.8 x 50.8 x 3.175 mm) aluminium angle** rails run
 front-to-back as dirt-cheap server shelves, from the rack plate strips' inner
@@ -8,14 +8,14 @@ face to the mid uprights' front face:
 * length **728.98 mm (28.7")**, Y **0..728.98**;
 * left rail X 38.1..88.9 (vertical leg X 38.1..41.275 against the rear
   verticals' and mid uprights' inner faces), right rail mirrored at
-  X 482.6..533.4;
+  X 469.9..520.7 (on the 22.0" frame);
 * bolted to the **rear end-frame verticals** (Y 0..76.2) and the **mid
   uprights** (Y 652.78..728.98) - 76.2 mm overlap each;
 * the modelled placeholder pair has its shelf top face at the bottom of U1,
   Z 120.65 (flange Z 117.475..120.65, vertical leg Z 69.85..117.475; clears
   the bottom end-frame horizontals at Z 0..38.1);
 * bearing: the 450.0 mm opening between the plate strips has edges at
-  X 60.75 / 510.75, so the angle flanges overlap it by **28.15 mm per side**
+  X 54.4 / 504.4, so the angle flanges overlap it by **34.5 mm per side**
   (and give 19+ mm under a typical 17" chassis).
 
 Add one pair per server at its U height.

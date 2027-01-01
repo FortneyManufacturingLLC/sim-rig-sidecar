@@ -1,68 +1,65 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""Every dimension the Sim-Rig-Sidecar depends on (concept v0.6).
+"""Every dimension the Sim-Rig-Sidecar depends on (concept v0.7).
 
 The sidecar is built from **15-series 1530** T-slot extrusion (1.5" x 3.0" =
-38.1 x 76.2 mm, raw silver), 3 mm clear plexiglass panels, **2" x 2" x 1/8"
-aluminium angle** for the provisional server shelf rails, **two 1/4" 6061-T6
-tapped rack plate strips**, 3/4" + 1/2" plywood deck boards and the Fractal
-Design Torrent TG **upright** (feet on).  It parks to the left of the Fortney
-sim rig (``sim-rig`` @ b6874ac) with its full eRacing-Lab RS ULTIMATE Gen 2
-motion setup at a 25 mm swept clearance.
+38.1 x 76.2 mm, raw silver), **1/4" (6.35 mm) clear plexiglass table top**
+set into the top T-slot, **2" x 2" x 1/8" aluminium angle** for the provisional
+server shelf rails, **two 1/4" 6061-T6 tapped rack plate strips**, a 1/2"
+plywood PC base shelf and the Fractal Design Torrent TG **upright** (feet on).
+It parks to the left of the Fortney sim rig (``sim-rig`` @ b6874ac) with its
+full eRacing-Lab RS ULTIMATE Gen 2 motion setup at a 25 mm swept clearance.
 
-**v0.6 (upright PC front-right + 8U tapped rack strips + recessed top):**
+**v0.7 (22 in frame, 1/4" plexi top in the top slot, no side/front panels):**
 
-* **Narrower frame: 22.5" wide (571.5 mm)**.  With the PC upright its width
-  no longer drives the box: the floor is the 19" rack panel passing the rear
-  opening (495.3 mm / 19.5" clear -> 6.35 mm each side).  The table top is
-  ripped smaller and sits inside the frame, so nothing needs 24" stock.
-* **14 extrusions**: 4 x 48.4" long beams + 4 x 22.5" end-frame horizontals
-  + 4 x 24.0" end-frame corner verticals + 2 x 21.0" mid uprights (half way
-  along, Y 652.78..728.98, Z 76.2..609.6, 12U tall for the shelf rails).
-  Overall height stays **27.0"** - now set by the upright PC, not the rack.
+* **Frame width 22.0" (558.8 mm)** - the standard rack stack: 1.5" left
+  upright + 19.0" EIA rack envelope + 1.5" right upright = 22.0".  The clear
+  opening between the uprights is **482.6 mm (19.0")**, exactly the 19"
+  (482.6 mm) equipment front-panel width; the **clear rack opening** between
+  the two rack plate strips stays **450.0 mm (17.72")**, with 465.1248 mm
+  (18.312") EIA hole columns.  **14 extrusions**: 4 x 48.4" long beams +
+  4 x 22.0" end-frame horizontals + 4 x 24.0" corner verticals + 2 x 21.0"
+  mid uprights (half way along, Y 652.78..728.98, Z 76.2..609.6).
 * **8U rear rack** (not 12U): rack space Z 76.2..431.8 (355.6 mm), leaving
   4U of open bay above it.  Carried by **two 1/4" (6.35 mm) 6061-T6 aluminium
-  rack plate strips**, each 60.75 mm (2.39") wide x 685.8 mm (27.0") tall,
+  rack plate strips**, each 54.4 mm (2.14") wide x 685.8 mm (27.0") tall,
   bolted onto the back face of the rear end frame at Y -6.35..0 (left strip
-  X 0..60.75, right strip X 510.75..571.5).  Clear opening between them is
-  **450.0 mm (17.72")** full height.  Each strip has its EIA column of
+  X 0..54.4, right strip X 504.4..558.8).  Each strip has its EIA column of
   **10-32 UNF tapped holes** (3 per U per column x 8U = 24 per strip, 48
-  total; modelled at the 4.04 mm tap drill) at local X 53.1876 / 518.3124,
+  total; modelled at the 4.04 mm tap drill) at local X 46.8376 / 511.9624,
   Z 76.2..431.8, plus 6 O6.6 mounting holes on the 1530 slot centres
-  (X 19.05 / 552.45, Z 19.05 / 150 / 300 / 450 / 600 / 666.75).  No cage
+  (X 19.05 / 539.75, Z 19.05 / 150 / 300 / 450 / 600 / 666.75).  No cage
   nuts needed.  Rack depth from the strip mounting face (Y -6.35) to the
   PC's rear face (Y 761.56) is **767.91 mm (30.23")**.
+* **1/4" clear plexiglass top panel set into the top T-slot**: a
+  1/4" (6.35 mm) sheet **495.3 x 1242.06 mm** (19.5" x 48.9") whose edges
+  engage **6.35 mm (1/4")** into the upper slot of the top long beams and the
+  top end-frame horizontals.  The sheet's **mid-plane is 0.75" (19.05 mm)
+  below the top of the frame** at Z 666.75 (the centre line of the top
+  T-slot), so its top face is **0.625" (15.875 mm) below the frame top**
+  (Z 669.925) and its underside is 0.875" (22.225 mm) below (Z 663.575) -
+  44.675 mm above the upright PC top.  No side or lower front plexiglass
+  panels are modelled in this revision.
 * **Torrent TG upright at the front-right, feet on**: case width 242 mm
   across X, 530 mm tall on its feet, 544 mm deep.  Front grille faces +Y
   (the front / pedal end) so the intake has the open front; rear panel,
   exhaust and all cables face -Y straight into the rack bay.  Position:
-  X 281.4..523.4 (10 mm clear of the right uprights), Y 761.56..1305.56
+  X 268.7..510.7 (10 mm clear of the right uprights), Y 761.56..1305.56
   (front face flush with the inner face of the front end frame, recessed
   76.2 mm from the front face), Z 88.9..618.9 (standing on a 1/2" plywood
-  base shelf on the bottom long beams).  Its right glass side faces the
-  clear right plexi panel (38.1 mm + 10 mm gap) so you can see the PC's
-  glass side from the right.  **22.45 mm clearance** below the top front
-  bezel / deck (sliding out the front through the 495.3 x 609.6 mm opening
-  once the bolted lower front clear panel is removed).
-* **PC base shelf**: 1/2" (12.7 mm) plywood, 571.5 mm wide under the whole
-  bottom front bay (Y 761.56..1305.56) with a 495.3 mm tongue through the
+  base shelf on the bottom long beams).  Its right glass side faces the open
+  right side.  **28.8 mm clearance** under the top front horizontal (and
+  44.7 mm under the plexi top); it slides out the open front through the
+  482.6 x 609.6 mm opening.
+* **PC base shelf**: 1/2" (12.7 mm) plywood, 558.8 mm wide under the whole
+  bottom front bay (Y 761.56..1305.56) with a 482.6 mm tongue through the
   front opening to the front face (Y 1305.56..1381.76), Z 76.2..88.9.
-* **Recessed table top**: 3/4" (19.05 mm) plywood panel 495.3 x 1229.36 mm
-  (19.5" x 48.4"), sitting inside the top frame at Z 647.7..666.75 - its top
-  face is **0.75" (19.05 mm) below the top of the frame**, captured between
-  the top long beams and the end-frame top horizontals (their inner-face
-  T-slots are on the same line, Z 666.75) on T-slot cleats (not modelled).
-  The 1.5"/3.0" top members form a 0.75" lip around it.
 * **Provisional angle-stock server shelf rails**: 2" x 2" x 1/8" aluminium
   angle, **728.98 mm (28.7") long**, Y 0..728.98 - from the strip inner face
   (0) to the mid uprights' front face (728.98) - bolted to the rear
   end-frame verticals and the mid uprights (76.2 mm overlap each), at
-  X 38.1..88.9 and 482.6..533.4.  One provisional pair with its top face at
-  Z 120.65 (bottom of U1); bearing is 28.15 mm per side under a 450 mm
-  chassis (the strips' 450 mm opening now sits well inboard of the angle
-  flanges).  Add one pair per server U.
-* **Plexi**: side panels as before; **lower front panel is the removable
-  clear door** (bolted, 4 x O6.6 at X 19.05 / 552.45; remove it to slide the
-  PC out the front).
+  X 38.1..88.9 and 469.9..520.7.  One provisional pair with its top face at
+  Z 120.65 (bottom of U1); bearing is 34.5 mm per side under a 450 mm
+  chassis.  Add one pair per server U.
 * **Rig motion**: sidecar right face at X -350.5 = the rig's swept left
   reach (-325.5) minus **25 mm**.
 
@@ -93,7 +90,7 @@ EIA_HOLE_COLUMNS_MM = 18.312 * IN  # 465.1248 hole-column spacing
 EIA_HOLE_OFFSETS_MM = (0.25 * IN, 0.875 * IN, 1.5 * IN)  # 6.35, 22.225, 38.1
 #: Standard clear opening between the left/right 19-inch mounting rails; the
 #: gap between the two rear rack plate strips is exactly this wide.
-RACK_CLEAR_OPENING_MM = 450.0  # 17.72"
+RACK_CLEAR_OPENING_MM = 450.0  # 17.72" (the standard ~17.75" rack opening)
 #: Rack rail thread (tapped strips, no cage nuts).
 RACK_THREAD = "10-32 UNF"
 #: 10-32 UNF tap drill: #21 = 0.159" = 4.0386 mm (nominal major dia 4.826 mm).
@@ -107,6 +104,8 @@ RACK_PLATE_BOLT_Z_MM = (150.0, 300.0, 450.0, 600.0)
 
 #: Plywood (baltic birch / cabinet ply) density for planning.
 PLYWOOD_DENSITY_G_CM3 = 0.68
+#: PMMA (clear cast acrylic) density for planning.
+PMMA_DENSITY_G_CM3 = 1.19
 
 # ---------------------------------------------------------------------------
 # Reference geometry measured from sim-rig @ b6874ac0ded6b571b43298ddff0aa73ee215d67a
@@ -121,10 +120,10 @@ RIG_STATIC_PLATFORM_LEFT_X_MM = -260.0
 #: Leftmost chassis body at rest: left uprights X -40..0 (Z 0..1210).
 RIG_CHASSIS_LEFT_X_MM = -40.0
 #: Worst-case left reach of the whole rig over its actuator-feasible 6-DOF
-#: range, within the sidecar's Y/Z window (floor..floor+685.8 mm): the left
-#: vertical actuator's cylinder at full roll (-11.43 deg) + yaw (-11.46 deg) +
-#: sway (-3.49 mm) + surge (-48.8 mm) reaches X = -325.47 mm.  Rounded up to
-#: -325.5 mm.  Checked against the real rig geometry by ``motion.swept_envelope``.
+#: range, within the sidecar's Y/Z window: the left vertical actuator's
+#: cylinder at full roll (-11.43 deg) + yaw (-11.46 deg) + sway (-3.49 mm) +
+#: surge (-48.8 mm) reaches X = -325.47 mm.  Rounded up to -325.5 mm.
+#: Checked against the real rig geometry by ``motion.swept_envelope``.
 RIG_SWEPT_LEFT_X_MM = -325.5
 #: Left monitor arm beam bounding box (sim-rig @ b6874ac, 45 deg monitor array).
 RIG_MONITOR_ARM_LEFT_X_MM = (-580.73, -142.32)
@@ -157,10 +156,10 @@ class SidecarSpec:
     long_rail_mm: float = 48.4 * IN  # 1229.36
     #: Depth of the front and back end frames (3.0" 1530 lying flat / on edge).
     end_frame_depth_mm: float = 3.0 * IN  # 76.2
-    #: Outer width of the sidecar across X (22.5"): 495.3 mm (19.5") clear
-    #: between the uprights -> a 19" panel passes with 6.35 mm each side.
-    width_mm: float = 22.5 * IN  # 571.5
-    #: Overall height (27.0"), set by the upright PC + deck + bezel clearance;
+    #: Outer width across X (22.0"): 1.5" upright + 19.0" EIA rack envelope
+    #: + 1.5" upright -> 558.8 mm; inner opening 482.6 mm (19.0").
+    width_mm: float = 22.0 * IN  # 558.8
+    #: Overall height (27.0"), set by the upright PC + opening clearance;
     #: independent of the 8U rack height.
     height_mm: float = 27.0 * IN  # 685.8
     rail_short_mm: float = PROFILE_SHORT_MM  # the 1.5" side of the 1530
@@ -191,19 +190,13 @@ class SidecarSpec:
     #: PC base shelf: 1/2" plywood deck on the bottom long beams.
     pc_base_mm: float = 0.5 * IN  # 12.7
 
-    # --- recessed plywood table top ------------------------------------------
-    #: 3/4" plywood panel; top face 0.75" (19.05 mm) below the top of the frame.
-    table_top_mm: float = 0.75 * IN  # 19.05
-    table_top_below_top_mm: float = 0.75 * IN  # 19.05
-
-    # --- plexiglass panels ----------------------------------------------------
-    plexi_mm: float = 3.0
-    plexi_side_inset_y_mm: float = 20.0
-    plexi_side_z_mm: tuple[float, float] = (30.0, 660.0)
-    plexi_side_hole_columns_y_mm: tuple[float, ...] = (150.0, 500.0, 850.0, 1200.0)
-    plexi_hole_diameter_mm: float = 6.6
-    plexi_front_z_mm: tuple[float, float] = (40.0, 395.0)
-    plexi_front_hole_rows_z_mm: tuple[float, ...] = (110.0, 330.0)
+    # --- 1/4" clear plexiglass top panel set into the top T-slot --------------
+    #: Sheet thickness: 1/4" (6.35 mm) clears the ~7.6 mm slot mouth.
+    top_panel_mm: float = 0.25 * IN  # 6.35
+    #: Sheet mid-plane below the top of the frame = 0.75" (the top T-slot centre).
+    top_panel_centre_below_top_mm: float = 0.75 * IN  # 19.05 -> Z 666.75
+    #: Edge engagement into the upper slot of the top beams / end horizontals.
+    top_panel_engagement_mm: float = 0.25 * IN  # 6.35 (slot floor is 11 mm deep)
 
     # --- placement beside the rig (world = sim-rig frame) -------------------
     #: Worst-case left reach of the rig over its full motion range (constants above).
@@ -225,12 +218,18 @@ class SidecarSpec:
             raise ValueError("rack needs at least 1U")
         if self.rack_z1_mm > self.height_mm - self.rail_long_mm + 1e-9:
             raise ValueError("rack does not fit between the long beams")
-        if self.plexi_mm <= 0.0 or self.rig_motion_clearance_mm < 0.0:
-            raise ValueError("plexi thickness must be positive and the motion clearance non-negative")
-        if self.pc_base_mm <= 0.0 or self.table_top_mm <= 0.0:
-            raise ValueError("deck board thicknesses must be positive")
-        if self.table_top_below_top_mm <= 0.0 or self.table_top_below_top_mm + self.table_top_mm > self.height_mm - self.rack_z1_mm:
-            raise ValueError("table top does not fit in the top frame well")
+        if self.rig_motion_clearance_mm < 0.0:
+            raise ValueError("motion clearance must be non-negative")
+        if self.pc_base_mm <= 0.0:
+            raise ValueError("PC base shelf thickness must be positive")
+        if self.top_panel_mm <= 0.0 or self.top_panel_engagement_mm <= 0.0:
+            raise ValueError("top panel thickness and slot engagement must be positive")
+        if self.top_panel_centre_below_top_mm - self.top_panel_mm / 2.0 <= 0.0:
+            raise ValueError("top panel would break out of the top of the frame")
+        if self.top_panel_centre_below_top_mm + self.top_panel_mm / 2.0 > self.rail_long_mm:
+            raise ValueError("top panel is below the top beam zone")
+        if self.top_panel_engagement_mm > 11.0:  # simplified 1530 slot total depth
+            raise ValueError("top panel engagement exceeds the 1530 slot depth (11 mm)")
         if self.pc_right_inset_mm < 0.0:
             raise ValueError("PC right inset must be non-negative")
         if self.rack_plate_mm <= 0.0:
@@ -238,7 +237,10 @@ class SidecarSpec:
         if self.rack_strip_width_mm <= 0.0:
             raise ValueError("rack plate strips do not fit inside the frame width")
         hole_col = self.rack_hole_columns_x_mm[0]
-        if hole_col - RACK_TAPPED_HOLE_MM / 2.0 - 1.5 < 0.0 or hole_col + RACK_TAPPED_HOLE_MM / 2.0 + 1.5 > self.rack_strip_width_mm:
+        if (
+            hole_col - RACK_TAPPED_HOLE_MM / 2.0 - 1.5 < 0.0
+            or hole_col + RACK_TAPPED_HOLE_MM / 2.0 + 1.5 > self.rack_strip_width_mm
+        ):
             raise ValueError("rack tapped holes do not fit inside the plate strip")
         if self.shelf_rail_thickness_mm <= 0.0 or self.shelf_rail_size_mm <= self.shelf_rail_thickness_mm:
             raise ValueError("shelf rail angle section is invalid")
@@ -254,7 +256,7 @@ class SidecarSpec:
     @property
     def inner_width_mm(self) -> float:
         """Clear width between the left and right corner / mid uprights."""
-        return self.width_mm - 2.0 * self.rail_short_mm  # 495.3 (19.5")
+        return self.width_mm - 2.0 * self.rail_short_mm  # 482.6 (19.0")
 
     @property
     def end_vertical_len_mm(self) -> float:
@@ -282,7 +284,7 @@ class SidecarSpec:
     def rack_hole_columns_x_mm(self) -> tuple[float, float]:
         """X centres of the 19-inch EIA hole columns (left, right) on the strips."""
         half = self.rack_hole_columns_mm / 2.0
-        return (self.width_mm / 2.0 - half, self.width_mm / 2.0 + half)  # 53.1876, 518.3124
+        return (self.width_mm / 2.0 - half, self.width_mm / 2.0 + half)  # 46.8376, 511.9624
 
     @property
     def rack_z0_mm(self) -> float:
@@ -307,17 +309,17 @@ class SidecarSpec:
     @property
     def rack_strip_width_mm(self) -> float:
         """Width of each strip so the gap between them is exactly 450.0 mm."""
-        return (self.width_mm - self.rack_clear_opening_mm) / 2.0  # 60.75
+        return (self.width_mm - self.rack_clear_opening_mm) / 2.0  # 54.4
 
     @property
     def rack_plate_strip_mm(self) -> tuple[float, float]:
         """Size of each strip (X width, Z height): full frame height."""
-        return (self.rack_strip_width_mm, self.height_mm)  # 60.75 x 685.8
+        return (self.rack_strip_width_mm, self.height_mm)  # 54.4 x 685.8
 
     @property
     def rack_plate_opening_x_mm(self) -> tuple[float, float]:
         """X extents of the clear opening between the two strips."""
-        return (self.rack_strip_width_mm, self.width_mm - self.rack_strip_width_mm)  # 60.75, 510.75
+        return (self.rack_strip_width_mm, self.width_mm - self.rack_strip_width_mm)  # 54.4, 504.4
 
     @property
     def rack_opening_width_mm(self) -> float:
@@ -352,12 +354,17 @@ class SidecarSpec:
     @property
     def pc_x1_mm(self) -> float:
         """Right face of the upright Torrent (10 mm clear of the right uprights)."""
-        return self.width_mm - self.rail_short_mm - self.pc_right_inset_mm  # 523.4
+        return self.width_mm - self.rail_short_mm - self.pc_right_inset_mm  # 510.7
 
     @property
     def pc_x0_mm(self) -> float:
         """Left face of the upright Torrent."""
-        return self.pc_x1_mm - TORRENT_WIDTH_MM  # 281.4
+        return self.pc_x1_mm - TORRENT_WIDTH_MM  # 268.7
+
+    @property
+    def pc_x_left_clear_mm(self) -> float:
+        """Clear gap between the PC's left face and the left uprights."""
+        return self.pc_x0_mm - self.rail_short_mm  # 230.6
 
     @property
     def pc_front_y_mm(self) -> float:
@@ -391,7 +398,7 @@ class SidecarSpec:
 
     @property
     def pc_top_clearance_mm(self) -> float:
-        """Clearance above the PC top to the underside of the front top bezel / deck."""
+        """Clearance above the PC top to the underside of the front top horizontal."""
         return (self.height_mm - self.rail_short_mm) - self.pc_z_top_mm  # 28.8
 
     @property
@@ -399,27 +406,59 @@ class SidecarSpec:
         """Y extent of the full-width part of the PC base shelf (under the PC)."""
         return (self.pc_y0_mm, self.pc_y1_mm)  # 761.56..1305.56
 
-    # ---- recessed table top ---------------------------------------------------
+    # ---- 1/4" plexiglass top panel set into the top T-slot -------------------
     @property
-    def table_top_outer_mm(self) -> tuple[float, float]:
-        """(X size, Y size) of the recessed top panel: inside the top frame members."""
-        return (self.width_mm - 2.0 * self.rail_short_mm, self.length_mm - 2.0 * self.end_frame_depth_mm)  # 495.3 x 1229.36
+    def top_panel_z_center_mm(self) -> float:
+        """Sheet mid-plane: 0.75" (19.05 mm) below the top of the frame = Z 666.75."""
+        return self.height_mm - self.top_panel_centre_below_top_mm  # 666.75
 
     @property
-    def table_top_x_mm(self) -> tuple[float, float]:
-        """X extents of the table top: between the top long beams."""
-        return (self.rail_short_mm, self.width_mm - self.rail_short_mm)  # 38.1..533.4
+    def top_panel_z_mm(self) -> tuple[float, float]:
+        """Z extents of the 1/4" sheet: 663.575..669.925 (top face 0.625" below top)."""
+        zc = self.top_panel_z_center_mm
+        half = self.top_panel_mm / 2.0
+        return (zc - half, zc + half)  # 663.575, 669.925
 
     @property
-    def table_top_y_mm(self) -> tuple[float, float]:
-        """Y extents of the table top: between the top end-frame horizontals."""
-        return (self.end_frame_depth_mm, self.length_mm - self.end_frame_depth_mm)  # 76.2..1305.56
+    def top_panel_top_below_frame_top_mm(self) -> float:
+        """Top face of the sheet below the top of the frame: 0.625" (15.875 mm)."""
+        return self.height_mm - self.top_panel_z_mm[1]  # 15.875
 
     @property
-    def table_top_z_mm(self) -> tuple[float, float]:
-        """Z extents of the table top: top face 0.75" below the frame top."""
-        z_top = self.height_mm - self.table_top_below_top_mm  # 666.75
-        return (z_top - self.table_top_mm, z_top)  # 647.7..666.75
+    def top_panel_inner_x_mm(self) -> tuple[float, float]:
+        """X faces of the top long beams' inner faces (where the slots open)."""
+        return (self.rail_short_mm, self.width_mm - self.rail_short_mm)  # 38.1, 520.7
+
+    @property
+    def top_panel_inner_y_mm(self) -> tuple[float, float]:
+        """Y faces of the end-frame top horizontals' inner faces (where the slots open)."""
+        return (self.end_frame_depth_mm, self.length_mm - self.end_frame_depth_mm)  # 76.2, 1305.56
+
+    @property
+    def top_panel_x_mm(self) -> tuple[float, float]:
+        """X extents of the sheet: inner faces + 6.35 mm engagement each side."""
+        x0, x1 = self.top_panel_inner_x_mm
+        e = self.top_panel_engagement_mm
+        return (x0 - e, x1 + e)  # 31.75, 527.05
+
+    @property
+    def top_panel_y_mm(self) -> tuple[float, float]:
+        """Y extents of the sheet: inner faces + 6.35 mm engagement each side."""
+        y0, y1 = self.top_panel_inner_y_mm
+        e = self.top_panel_engagement_mm
+        return (y0 - e, y1 + e)  # 69.85, 1311.91
+
+    @property
+    def top_panel_outer_mm(self) -> tuple[float, float]:
+        """Plan size of the sheet: (X size, Y size) = 495.3 x 1242.06 mm (19.5" x 48.9")."""
+        x0, x1 = self.top_panel_x_mm
+        y0, y1 = self.top_panel_y_mm
+        return (x1 - x0, y1 - y0)  # 495.3, 1242.06
+
+    @property
+    def top_panel_to_pc_mm(self) -> float:
+        """Clearance from the PC top lid to the underside of the top panel (44.675 mm)."""
+        return self.top_panel_z_mm[0] - self.pc_z_top_mm  # 44.675
 
     # ---- rack bay / depth ----------------------------------------------------
     @property
@@ -466,7 +505,7 @@ class SidecarSpec:
     # -------------------------------------------------------------- world frame
     @property
     def world_right_face_x_mm(self) -> float:
-        """World X of the right face of the right plexi panel (toward the rig)."""
+        """World X of the sidecar's right face (frame outer face, toward the rig)."""
         return self.rig_swept_left_x_mm - self.rig_motion_clearance_mm  # -350.5
 
     @property
@@ -478,7 +517,7 @@ class SidecarSpec:
         front face is flush with the rig front uprights (Y 1530); it stands on
         the room floor (the RS ULTIMATE bottom layer, Z = -220).
         """
-        x_left = self.world_right_face_x_mm - self.plexi_mm - self.width_mm  # -925.0
+        x_left = self.world_right_face_x_mm - self.width_mm  # -909.3
         y_back = self.rig_front_y_mm - self.length_mm  # 148.24
         return (x_left, y_back, self.rig_floor_z_mm)
 

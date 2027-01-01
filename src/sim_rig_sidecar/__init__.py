@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""Sim-Rig-Sidecar: upright-PC 1530 sidecar with tapped rack strips, angle shelves and a recessed top.
+"""Sim-Rig-Sidecar: upright-PC 22 in 1530 sidecar with tapped rack strips, angle shelves and a 1/4" plexi top panel in the top T-slot.
 
 Quick start::
 
@@ -7,14 +7,20 @@ Quick start::
         SIDECAR, check_sidecar, cut_list, build_sidecar_assembly, estimate_mass_kg,
     )
 
-    spec = SIDECAR                                  # 22.5 x 54.4 in footprint, 27 in tall, 8U rack
+    spec = SIDECAR                                  # 22.0 x 54.4 in footprint, 27 in tall, 8U rack
     print(cut_list(spec))                           # 14-piece 1530 cut list
-    report = check_sidecar(spec)                    # 15 design-rule checks (18 with the full sim-rig bodies)
+    report = check_sidecar(spec)                    # 14 design-rule checks (17 with the full sim-rig bodies)
     model = build_sidecar_assembly(spec)            # sidecar + upright Torrent TG (world frame)
 """
+from .base_shelf import (
+    base_shelf_instances,
+    build_pc_base_shelf,
+    pc_base_key,
+)
 from .fit import (
     FitCheck,
     FitReport,
+    base_shelf_mass_kg,
     check_sidecar,
     estimate_mass_kg,
     rack_plate_mass_kg,
@@ -22,7 +28,7 @@ from .fit import (
     shelf_rail_bolt_overlap_mm,
     shelf_rail_mass_kg,
     sidecar_boxes_world,
-    wood_mass_kg,
+    top_panel_mass_kg,
 )
 from .frame import (
     cut_list,
@@ -73,13 +79,6 @@ from .params import (
     SIDECAR,
     SidecarSpec,
 )
-from .plexi import (
-    build_front_panel,
-    build_side_panel,
-    front_panel_holes,
-    plexi_instances,
-    side_panel_holes,
-)
 from .profiles import mass_kg_per_m, profile_1530, section_1530
 from .rack_plate import (
     RACK_PLATE_PREFIX,
@@ -94,19 +93,18 @@ from .shelf_rails import (
     shelf_rail_key,
     shelf_rail_section_pts,
 )
+from .top_panel import (
+    TOP_PANEL_PREFIX,
+    build_top_panel,
+    top_panel_instances,
+    top_panel_key,
+)
 from .torrent_mount import (
     TORRENT_FRAME,
     TORRENT_VARIANT,
     torrent_bbox_world,
     torrent_instances_world,
     torrent_origin_world,
-)
-from .wood_panels import (
-    build_pc_base_shelf,
-    build_table_top,
-    pc_base_key,
-    table_top_key,
-    wood_panel_instances,
 )
 
 __all__ = [
@@ -126,6 +124,7 @@ __all__ = [
     "RIG_SWEPT_LEFT_X_MM",
     "SIDECAR",
     "SIDECAR_NODES",
+    "TOP_PANEL_PREFIX",
     "TORRENT_FRAME",
     "TORRENT_VARIANT",
     "VIEWER_NODES",
@@ -135,16 +134,16 @@ __all__ = [
     "SidecarSpec",
     "StrokeState",
     "SweptEnvelope",
+    "base_shelf_instances",
+    "base_shelf_mass_kg",
     "bom",
     "bom_from_instances",
-    "build_front_panel",
     "build_pc_base_shelf",
     "build_rack_plate",
     "build_shelf_rail",
-    "build_side_panel",
     "build_sidecar_assembly",
     "build_sidecar_frame_assembly",
-    "build_table_top",
+    "build_top_panel",
     "build_unique_parts",
     "check_sidecar",
     "cut_list",
@@ -153,12 +152,10 @@ __all__ = [
     "frame_assembly",
     "frame_instances",
     "frame_unique_parts",
-    "front_panel_holes",
     "horizontal_extensions",
     "mass_kg_per_m",
     "part_display_name",
     "pc_base_key",
-    "plexi_instances",
     "pose_feasible",
     "profile_1530",
     "rack_plate_instances",
@@ -173,19 +170,18 @@ __all__ = [
     "shelf_rail_key",
     "shelf_rail_mass_kg",
     "shelf_rail_section_pts",
-    "side_panel_holes",
     "sidecar_boxes_world",
     "sidecar_instances_local",
     "sidecar_instances_world",
     "strokes",
     "swept_envelope",
-    "table_top_key",
+    "top_panel_instances",
+    "top_panel_key",
+    "top_panel_mass_kg",
     "torrent_bbox_world",
     "torrent_instances_world",
     "torrent_origin_world",
     "total_extrusion_length_mm",
     "upper_points",
     "vertical_strokes",
-    "wood_mass_kg",
-    "wood_panel_instances",
 ]

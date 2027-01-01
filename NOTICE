@@ -1,19 +1,19 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-Sim-Rig-Sidecar — 1530 sidecar with tapped rack strips, recessed deck and upright Torrent
+Sim-Rig-Sidecar — 22 in 1530 sidecar with 8U tapped rack strips, 1/4 in plexi top panel and upright Torrent
 Copyright (c) 2026 Fortney Manufacturing LLC
 
 This repository holds Fortney Manufacturing's original sidecar design for the
-Fortney sim rig: a 15-series 1530 T-slot extrusion frame with an 8U 19-inch
-rear server rack on 1/4" tapped 6061-T6 plate strips, angle-stock shelf rails,
-3 mm clear plexiglass panels, a recessed plywood table top and PC base shelf
-carrying an upright Fractal Design Torrent TG. It references the Fortney sim
-rig (`sim-rig`) and the Fractal Design Torrent reference model
-(`fractal-torrent`) at pinned commits.
+Fortney sim rig: a 22.0" wide 15-series 1530 T-slot extrusion frame with an 8U
+19-inch rear server rack on 1/4" 6061-T6 tapped plate strips (10-32 UNF),
+angle-stock shelf rails, a 1/4" clear plexiglass top panel set into the top
+T-slot and a 1/2" plywood PC base shelf carrying an upright Fractal Design
+Torrent TG. It references the Fortney sim rig (`sim-rig`) and the Fractal
+Design Torrent reference model (`fractal-torrent`) at pinned commits.
 
 Original work in this repository (sidecar design, 1530 frame layout and cut
-list, tapped rack strips, shelf rails, plexiglass panels, plywood deck, upright
-Torrent placement, fit-check logic, STEP exports, viewer assets and
-documentation) is Copyright (c) 2026 Fortney
+list, tapped rack strips, shelf rails, 1/4" plexiglass top panel, plywood PC
+base shelf, upright Torrent placement, fit-check logic, STEP exports, viewer
+assets and documentation) is Copyright (c) 2026 Fortney
 Manufacturing LLC and is licensed as described in README.md and the files in
 LICENSES/. "Fractal Design", "Torrent" and related marks belong to Fractal
 Design (Fractal Gaming AB); the Torrent reference geometry is redistributed
@@ -25,7 +25,7 @@ First-party material (owned or controlled by Fortney Manufacturing LLC):
   - Sidecar design, outputs and geometry source - exports/ (STEP, metrics,
     BOM, fit report, viewer HTML), the viewer GLB asset (models/) and the
     geometry source (src/sim_rig_sidecar/params.py, geom.py, profiles.py,
-    frame.py, rack_plate.py, shelf_rails.py, plexi.py, wood_panels.py,
+    frame.py, rack_plate.py, shelf_rails.py, top_panel.py, base_shelf.py,
     torrent_mount.py, motion.py, rig_reference.py, fit.py, model.py) and the
     design notes (docs/SIDECAR_DESIGN.md):
         CERN-OHL-S-2.0  (LICENSE, LICENSES/CERN-OHL-S-2.0.txt)

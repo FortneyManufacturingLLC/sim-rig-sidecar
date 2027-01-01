@@ -1,22 +1,24 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""Two narrow 1/4" tapped rear rack plate strips (concept v0.6).
+"""Two narrow 1/4" tapped rear rack plate strips (concept v0.7).
 
 Two identical **1/4" (6.35 mm) 6061-T6 aluminium** strips, each
-``rack_strip_width_mm`` wide (60.75 mm / 2.39" on the 22.5" frame) x 27.0"
+``rack_strip_width_mm`` wide (54.4 mm / 2.14" on the 22.0" frame) x 27.0"
 (685.8 mm) tall, bolted onto the **back face of the rear end frame** (local
-Y -6.35..0): the left strip spans X 0..60.75, the right strip X 510.75..571.5.
+Y -6.35..0): the left strip spans X 0..54.4, the right strip X 504.4..558.8.
 Nothing spans the top or bottom between them - the clear opening between the
-strips is **450.0 mm (17.72")**, full height.
+strips is **450.0 mm (17.72")**, full height.  The 19" panel (482.6 mm) spans
+exactly between the inner faces of the rear uprights (X 38.1..520.7) and
+bolts onto the rear faces of these strips.
 
 Each strip carries:
 
 * its **EIA hole column tapped 10-32 UNF** (no cage nuts): 3 holes per U per
   column x 8U = **24 tapped holes per strip** (48 total), modelled at the
-  10-32 tap drill 4.04 mm, at local X 53.1876 (left) / 518.3124 (right),
+  10-32 tap drill 4.04 mm, at local X 46.8376 (left) / 511.9624 (right),
   Z = 76.2 + u * 44.45 + {6.35, 22.225, 38.1} mm for u = 0..7 (first hole
   82.55, last 425.45); 5.54 mm of strip inboard of the hole;
 * **6 mounting holes** O6.6 on the 1530 slot centres of the members behind
-  the strip: four into the rear corner upright (X 19.05 / 552.45, Z 150 / 300
+  the strip: four into the rear corner upright (X 19.05 / 539.75, Z 150 / 300
   / 450 / 600) and one each into the bottom and top horizontals (Z 19.05 /
   666.75).
 

@@ -1,26 +1,24 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""Provisional angle-stock server shelf rails (concept v0.5).
+"""Provisional angle-stock server shelf rails (concept v0.6).
 
-Two **2" x 2" x 1/8" (50.8 x 50.8 x 3.175 mm) aluminium angle** rails - the
-same stock as the PC slide rails - run front-to-back as dirt-cheap server
-shelves.  The modelled pair is a placeholder shelf with its top face at the
-bottom of U1 (Z 120.65 mm, the lowest full 2" angle shelf that clears the
-bottom end-frame horizontals at Z 0..38.1):
+Two **2" x 2" x 1/8" (50.8 x 50.8 x 3.175 mm) aluminium angle** rails run
+front-to-back as dirt-cheap server shelves, from the rack plate strips' inner
+face to the mid uprights' front face:
 
-* left rail: X 38.1..88.9 (vertical leg X 38.1..41.275 against the uprights'
-  inner faces, horizontal flange X 38.1..88.9 at Z 117.475..120.65);
-  right rail mirrored at X 520.7..571.5;
-* Y 0..1381.76 (54.4" long): from the rack plate's inner face (Y = 0) to the
-  frame front face, overlapping the inner faces of the **rear end-frame
-  verticals** (Y 0..76.2), the **mid uprights** (Y 652.78..728.98) and the
-  **front end-frame verticals** (Y 1305.56..1381.76) by 76.2 mm each for
-  bolting;
-* 9.1 mm bearing under each bottom edge of a 450 mm-wide chassis (the plate
-  opening edges at X 79.8 / 529.8 sit 9.1 mm inboard of the flange inner
-  edges 88.9 / 520.7).
+* length **728.98 mm (28.7")**, Y **0..728.98**;
+* left rail X 38.1..88.9 (vertical leg X 38.1..41.275 against the rear
+  verticals' and mid uprights' inner faces), right rail mirrored at
+  X 482.6..533.4;
+* bolted to the **rear end-frame verticals** (Y 0..76.2) and the **mid
+  uprights** (Y 652.78..728.98) - 76.2 mm overlap each;
+* the modelled placeholder pair has its shelf top face at the bottom of U1,
+  Z 120.65 (flange Z 117.475..120.65, vertical leg Z 69.85..117.475; clears
+  the bottom end-frame horizontals at Z 0..38.1);
+* bearing: the 450.0 mm opening between the plate strips has edges at
+  X 60.75 / 510.75, so the angle flanges overlap it by **28.15 mm per side**
+  (and give 19+ mm under a typical 17" chassis).
 
-Add one pair per server at its U height; each pair is two cuts of the same
-part key.
+Add one pair per server at its U height.
 """
 from __future__ import annotations
 

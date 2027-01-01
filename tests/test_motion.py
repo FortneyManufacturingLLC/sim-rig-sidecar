@@ -115,4 +115,4 @@ def test_swept_envelope_is_consistent_with_the_placement_constant():
 
     # the reference constant is rounded conservatively (more negative) from the accurate sweep (-325.47 mm)
     assert RIG_SWEPT_LEFT_X_MM == pytest.approx(-325.5)
-    assert SIDECAR.world_right_face_x_mm == pytest.approx(RIG_SWEPT_LEFT_X_MM - 10.0)
+    assert SIDECAR.world_right_face_x_mm == pytest.approx(RIG_SWEPT_LEFT_X_MM - 25.0)

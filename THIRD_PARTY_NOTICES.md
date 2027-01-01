@@ -13,7 +13,7 @@ not bundled here:
 | [fortney-cad](https://github.com/FortneyManufacturingLLC/fortney-cad) | STEP export and shape metrics toolkit | see upstream repository |
 | [sim-rig](https://github.com/FortneyManufacturingLLC/sim-rig) @ b6874ac | Full reference overlay (rig + RS ULTIMATE Gen 2 platform nodes + 3 monitors, viewer-only) and static clearance checks (first-party) | CERN-OHL-S-2.0 / GPL-3.0-only / CC-BY-SA-4.0 per that repository |
 | [rs-ultimate](https://github.com/FortneyManufacturingLLC/rs-ultimate) @ b7fad8a | 6-DOF motion kinematics mirrored from `tools/motion.js` for the swept-envelope clearance check (first-party) | CERN-OHL-S-2.0 / GPL-3.0-only / CC-BY-SA-4.0 per that repository |
-| [fractal-torrent](https://github.com/FortneyManufacturingLLC/fractal-torrent) @ 39f40fe | Torrent TG reference model seated inside at the top, feet omitted (first-party) | CERN-OHL-S-2.0 / GPL-3.0-only / CC-BY-SA-4.0 per that repository |
+| [fractal-torrent](https://github.com/FortneyManufacturingLLC/fractal-torrent) @ 39f40fe | Torrent TG reference model seated upright at the front-right, feet on (first-party) | CERN-OHL-S-2.0 / GPL-3.0-only / CC-BY-SA-4.0 per that repository |
 | [uv](https://docs.astral.sh/uv/) | Python environment and lockfile | Apache-2.0 / MIT |
 | pytest | Tests | MIT |
 | numpy, pygltflib | GLB generation for the hardware viewer (`tools/`) | BSD-3-Clause / MIT |
@@ -22,11 +22,11 @@ not bundled here:
 ## Product information
 
 The sidecar uses generic 15-series 1530 T-slot extrusion (1.5" x 3.0"), 3 mm
-clear plexiglass sheet, 2" x 2" x 1/8" aluminium angle (PC slide rails and
-server shelf rails), two narrow 1/8" laser-cut aluminium rear rack plate
-strips, EIA-310 19-inch rack dimensions (1U = 44.45 mm, 18.312" hole columns) and
-standard 1/4"-20 / M6 fasteners. The Torrent TG reference is seated with its
-four screw-in feet omitted. The section in
+clear plexiglass sheet, 1/2" and 3/4" plywood deck boards, 2" x 2" x 1/8"
+aluminium angle server shelf rails, two 1/4" 6061-T6 tapped rear rack plate
+strips (10-32 UNF), EIA-310 19-inch rack dimensions (1U = 44.45 mm, 18.312"
+hole columns) and standard 1/4"-20 / M6 fasteners. The Torrent TG reference is
+seated upright with its four screw-in feet installed. The section in
 `src/sim_rig_sidecar/profiles.py` is a first-party parametric simplification,
 not a vendor profile drawing. No vendor CAD, photos or manuals are
 redistributed here.

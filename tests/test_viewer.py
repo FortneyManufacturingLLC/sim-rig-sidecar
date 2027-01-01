@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Checks for the interactive hardware-viewer asset, manifest and exports (v0.5)."""
+"""Checks for the interactive hardware-viewer asset, manifest and exports (v0.6)."""
 from __future__ import annotations
 
 import json
@@ -20,7 +20,7 @@ NODES = (
     "rack_plate",
     "shelf_rails",
     "sidecar_plexi",
-    "slide_rails",
+    "wood_panels",
     "torrent_body",
     "torrent_glass",
 )
@@ -30,7 +30,7 @@ MATERIALS = (
     "aluminium_plate_raw_silver",
     "shelf_angle_raw_silver",
     "plexiglass_clear_3mm",
-    "aluminium_angle_raw_silver",
+    "plywood_birch",
     "torrent_charcoal",
     "torrent_tempered_glass",
 )
@@ -57,7 +57,6 @@ def test_glb_contains_all_nodes_and_materials():
     for silver_name in (
         "aluminium_1530_raw_silver",
         "aluminium_plate_raw_silver",
-        "aluminium_angle_raw_silver",
         "shelf_angle_raw_silver",
     ):
         silver = mats[silver_name]["pbrMetallicRoughness"]
@@ -66,9 +65,16 @@ def test_glb_contains_all_nodes_and_materials():
     assert mats["aluminium_1530_raw_silver"]["pbrMetallicRoughness"]["baseColorFactor"][:3] == pytest.approx(
         [0.72, 0.74, 0.77]
     )
-    assert mats["aluminium_angle_raw_silver"]["pbrMetallicRoughness"]["baseColorFactor"][:3] == pytest.approx(
+    assert mats["aluminium_plate_raw_silver"]["pbrMetallicRoughness"]["baseColorFactor"][:3] == pytest.approx(
+        [0.70, 0.72, 0.75]
+    )
+    assert mats["shelf_angle_raw_silver"]["pbrMetallicRoughness"]["baseColorFactor"][:3] == pytest.approx(
         [0.64, 0.66, 0.69]
     )
+    wood = mats["plywood_birch"]
+    assert wood.get("alphaMode", "OPAQUE") == "OPAQUE"
+    assert wood["pbrMetallicRoughness"]["baseColorFactor"][:3] == pytest.approx([0.56, 0.40, 0.23])
+    assert wood["pbrMetallicRoughness"]["metallicFactor"] < 0.1
     for glass in ("plexiglass_clear_3mm", "torrent_tempered_glass"):
         assert mats[glass]["alphaMode"] == "BLEND"
         assert len(mats[glass]["pbrMetallicRoughness"]["baseColorFactor"]) == 4
@@ -95,9 +101,11 @@ def test_manifest_covers_all_nodes():
     assert manifest["build"]["outputs"] == ["docs/index.html", "exports/sim-rig-sidecar-viewer.html"]
     lead = manifest["page"]["lead_html"]
     assert "RS ULTIMATE Gen 2" in lead and "14 cuts" in lead
-    assert "swept envelope" in lead
-    assert "24 in wide" in lead and "feet removed" in lead and "laser-cut rear rack plate" in lead
-    assert "aluminium angle server shelf rails" in lead
+    assert "swept envelope" in lead and "25 mm" in lead
+    assert "22.5 in wide" in lead and "upright" in lead and "feet on" in lead
+    assert "8U" in lead and "1/4 in 6061-T6 tapped" in lead and "10-32 UNF" in lead
+    assert "0.75 in below" in lead and "aluminium angle server shelf rails" in lead
+    assert "v0.6" in manifest["page"]["stage_badge"]
 
 
 def test_presets_are_valid_and_distinct():
@@ -120,27 +128,28 @@ def test_presets_are_valid_and_distinct():
     assert frame["show_sidecar_frame"] is True and frame["show_sim_rig"] is True
     assert not any(
         frame[f"show_{n}"]
-        for n in ("rack_plate", "shelf_rails", "sidecar_plexi", "slide_rails", "torrent_body", "torrent_glass")
+        for n in ("rack_plate", "shelf_rails", "sidecar_plexi", "wood_panels", "torrent_body", "torrent_glass")
     )
     assert "14 x 1530" in presets["sidecar-frame"]["label"]
     plexi_off = presets["sidecar-plexi-off"]["controls"]
     assert plexi_off["show_sidecar_plexi"] is False and plexi_off["show_torrent_body"] is True
-    assert plexi_off["show_slide_rails"] is True and plexi_off["show_rack_plate"] is True
+    assert plexi_off["show_wood_panels"] is True and plexi_off["show_rack_plate"] is True
     assert plexi_off["show_shelf_rails"] is True
     no_torrent = presets["sidecar-no-torrent"]["controls"]
     assert no_torrent["show_torrent_body"] is False and no_torrent["show_torrent_glass"] is False
-    assert no_torrent["show_sidecar_plexi"] is True and no_torrent["show_slide_rails"] is True
+    assert no_torrent["show_sidecar_plexi"] is True and no_torrent["show_wood_panels"] is True
     assert no_torrent["show_rack_plate"] is True and no_torrent["show_shelf_rails"] is True
     assert presets["sidecar-rear-rack"]["view"] == "front"
     assert presets["sidecar-rear-rack"]["controls"]["show_rack_plate"] is True
     assert presets["sidecar-rear-rack"]["controls"]["show_shelf_rails"] is True
     assert presets["sidecar-top-deck"]["view"] == "top"
+    assert presets["sidecar-top-deck"]["controls"]["show_wood_panels"] is False
     assert SIDECAR_NODES == (
         "sidecar_frame",
         "rack_plate",
         "shelf_rails",
         "sidecar_plexi",
-        "slide_rails",
+        "wood_panels",
         "torrent_body",
         "torrent_glass",
     )
@@ -152,7 +161,7 @@ def test_built_viewer_pages_exist():
         assert page.is_file() and page.stat().st_size > 5_000_000
         text = page.read_text(encoding="utf-8", errors="ignore")
         assert "Sidecar" in text
-        assert "slide_rails" in text and "rack_plate" in text and "shelf_rails" in text
+        assert "wood_panels" in text and "rack_plate" in text and "shelf_rails" in text
 
 
 def test_exports_exist():
@@ -170,59 +179,69 @@ def test_exports_exist():
     assert fit["ok"] is True
     names = [c["name"] for c in fit["checks"]]
     assert names[-3:] == ["rig_reference", "rig_no_overlap", "rig_motion_swept"]
-    assert len(names) == 17
+    assert len(names) == 18
 
     parts = sorted(p.stem for p in (exports / "parts").glob("*.step"))
-    assert len(parts) == 26
+    assert len(parts) == 29
     assert {
         "extrusion-1530-1229.36",
+        "extrusion-1530-571.5",
         "extrusion-1530-609.6",
         "extrusion-1530-533.4",
-        "rack-plate-strip-79.375x685.8x3.175",
-        "shelf-rail-angle-2x2x1-8-1381.76",
+        "rack-plate-strip-60.75x685.8x6.35",
+        "shelf-rail-angle-2x2x1-8-728.98",
+        "table-top-plywood-495.3x1229.36x19.05",
+        "pc-base-shelf-plywood-571.5x620.2x12.7",
         "plexi-panel-side-1361.76x630x3",
-        "plexi-panel-front-615.6x355x3",
-        "slide-rail-angle-2x2x1-8-728.98",
+        "plexi-panel-front-577.5x355x3",
+        "foot",
         "glass-panel",
         "fan-180x38",
     } <= set(parts)
     assert not any(
         p.startswith(
             (
-                "extrusion-1530-660.4",
-                "extrusion-1530-596.9",
-                "rack-rail-angle",
-                "slide-rail-angle-2x2x1-8-544",
-                "plexi-panel-front-602.9",
+                "rack-plate-strip-79.375",
+                "shelf-rail-angle-2x2x1-8-1381.76",
+                "slide-rail-angle",
+                "plexi-panel-front-615.6",
             )
         )
         for p in parts
     )
-    assert "foot" not in parts
 
     bom = {row["part_key"]: row for row in json.loads((exports / "bom.json").read_text(encoding="utf-8"))}
     assert bom["extrusion-1530-1229.36"]["qty"] == 4
-    assert bom["extrusion-1530-609.6"]["qty"] == 8
+    assert bom["extrusion-1530-571.5"]["qty"] == 4
+    assert bom["extrusion-1530-609.6"]["qty"] == 4
     assert bom["extrusion-1530-533.4"]["qty"] == 2
     assert not any(k.startswith(("extrusion-1530-660.4", "extrusion-1530-596.9")) for k in bom)
-    assert "foot" not in bom
-    assert bom["rack-plate-strip-79.375x685.8x3.175"]["qty"] == 2
-    assert bom["rack-plate-strip-79.375x685.8x3.175"]["group"] == "rack_plate"
-    assert bom["shelf-rail-angle-2x2x1-8-1381.76"]["qty"] == 2
-    assert bom["shelf-rail-angle-2x2x1-8-1381.76"]["group"] == "shelf_rails"
+    assert bom["foot"]["qty"] == 4  # upright PC stands on its feet
+    assert bom["rack-plate-strip-60.75x685.8x6.35"]["qty"] == 2
+    assert bom["rack-plate-strip-60.75x685.8x6.35"]["group"] == "rack_plate"
+    assert bom["shelf-rail-angle-2x2x1-8-728.98"]["qty"] == 2
+    assert bom["shelf-rail-angle-2x2x1-8-728.98"]["group"] == "shelf_rails"
+    assert bom["table-top-plywood-495.3x1229.36x19.05"]["qty"] == 1
+    assert bom["pc-base-shelf-plywood-571.5x620.2x12.7"]["qty"] == 1
+    assert bom["table-top-plywood-495.3x1229.36x19.05"]["group"] == "wood_panels"
     assert bom["plexi-panel-side-1361.76x630x3"]["qty"] == 2
-    assert bom["plexi-panel-front-615.6x355x3"]["qty"] == 1
-    assert bom["slide-rail-angle-2x2x1-8-728.98"]["qty"] == 2
+    assert bom["plexi-panel-front-577.5x355x3"]["qty"] == 1
     assert bom["glass-panel"]["qty"] == 2
     assert bom["extrusion-1530-1229.36"]["name"].startswith("15-series 1530 T-slot extrusion, 1229.36 mm")
-    assert bom["slide-rail-angle-2x2x1-8-728.98"]["name"].startswith("Aluminium angle slide rail")
-    assert bom["shelf-rail-angle-2x2x1-8-1381.76"]["name"].startswith("Aluminium angle server shelf rail")
-    assert bom["rack-plate-strip-79.375x685.8x3.175"]["name"].startswith("Laser-cut rear rack plate strip, 1/8 in aluminium")
+    assert bom["shelf-rail-angle-2x2x1-8-728.98"]["name"].startswith("Aluminium angle server shelf rail")
+    assert bom["rack-plate-strip-60.75x685.8x6.35"]["name"] == (
+        "Tapped rear rack plate strip, 1/4 in 6061-T6 aluminium, 60.75 x 685.8 x 6.35 mm, "
+        "24 x 10-32 UNF tapped holes"
+    )
+    assert bom["table-top-plywood-495.3x1229.36x19.05"]["name"].startswith("Recessed table top, 3/4 in plywood")
+    assert bom["pc-base-shelf-plywood-571.5x620.2x12.7"]["name"].startswith("PC base shelf, 1/2 in plywood")
 
     metrics = json.loads((exports / "metrics.json").read_text(encoding="utf-8"))
-    assert metrics["cut_list_mm"] == {"1229.36": 4, "609.6": 8, "533.4": 2}
-    assert metrics["sidecar"]["solid_count"] == 141  # 14 + 2 strips + 2 shelf + 3 plexi + 2 slide + 118
+    assert metrics["cut_list_mm"] == {"1229.36": 4, "533.4": 2, "571.5": 4, "609.6": 4}
+    assert metrics["total_extrusion_length_mm"] == pytest.approx(10708.64, abs=0.01)
+    assert metrics["sidecar"]["solid_count"] == 145  # 14 frame + 2 strips + 2 shelf + 3 plexi + 2 wood + 122 Torrent
     assert metrics["frame"]["solid_count"] == 14
-    # with the 3.175 mm rear rack plate and the 3 mm front plexi: 1387.935 mm long
-    assert metrics["sidecar"]["size_mm"] == pytest.approx([615.6, 1387.935, 685.8])
+    # with the 6.35 mm rear rack plate and the 3 mm front plexi: 1391.11 mm long
+    assert metrics["sidecar"]["size_mm"] == pytest.approx([577.5, 1391.11, 685.8])
     assert metrics["mass_estimate_kg"]["torrent_kg"] == pytest.approx(11.1)
+    assert metrics["mass_estimate_kg"]["total_kg"] == pytest.approx(86.4, abs=0.5)

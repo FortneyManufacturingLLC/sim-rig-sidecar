@@ -1,18 +1,18 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""3 mm clear plexiglass panels for the sidecar (concept v0.3).
+"""3 mm clear plexiglass panels for the sidecar (concept v0.6).
 
 Three panels enclose the sides and the lower front of the frame while leaving
-the top open (the Torrent sits inside at the top, its glass panel visible
-from above) and the rear rack face open for equipment:
+the top open and the rear rack face open for equipment:
 
 * ``plexi-panel-side-*`` (qty 2) - outer left and outer right side sheets on
   the outside faces of the bottom and top long rails, Y 20..length (1361.76
-  mm) x Z 30..660 mm;
+  mm) x Z 30..660 mm.  The right panel is the clear window onto the upright
+  Torrent's right glass side (48.1 mm gap);
 * ``plexi-panel-front-*`` (qty 1) - lower front sheet across the pedal end,
-  mounted on the front faces of the front end-frame verticals, below the PC
-  slide-out opening: X -3..width+3 (666.4 mm) x Z 40..395 mm. Its top edge
-  stays 10.7 mm below the underside of the PC so the PC slides out the front
-  above it.
+  mounted on the front faces of the front end-frame verticals: X -3..width+3
+  (577.5 mm) x Z 40..395 mm.  It is the **removable clear door**: unbolt it
+  to slide the upright PC (242 x 530 mm) out through the 495.3 x 609.6 mm
+  front opening on its base-shelf tongue.
 
 Holes (Ø 6.6 mm for 1/4"-20 / M6 button-head bolts into T-nuts) sit on the
 T-slot centre lines of the 1530 members they bolt to:

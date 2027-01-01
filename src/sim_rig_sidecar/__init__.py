@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""Sim-Rig-Sidecar: 1530 sidecar with rear rack plate, angle shelves, plexi and an internal Torrent bay.
+"""Sim-Rig-Sidecar: upright-PC 1530 sidecar with tapped rack strips, angle shelves and a recessed top.
 
 Quick start::
 
@@ -7,10 +7,10 @@ Quick start::
         SIDECAR, check_sidecar, cut_list, build_sidecar_assembly, estimate_mass_kg,
     )
 
-    spec = SIDECAR                                  # 24 x 54.4 in footprint, 27 in tall, 12U rack
-    print(cut_list(spec))                           # {1229.36: 4, 609.6: 8, 533.4: 2}: 14-piece 1530 cut list
-    report = check_sidecar(spec)                    # 14 design-rule checks (17 with the full sim-rig bodies)
-    model = build_sidecar_assembly(spec)            # sidecar + footless Torrent TG inside at the top (world frame)
+    spec = SIDECAR                                  # 22.5 x 54.4 in footprint, 27 in tall, 8U rack
+    print(cut_list(spec))                           # 14-piece 1530 cut list
+    report = check_sidecar(spec)                    # 15 design-rule checks (18 with the full sim-rig bodies)
+    model = build_sidecar_assembly(spec)            # sidecar + upright Torrent TG (world frame)
 """
 from .fit import (
     FitCheck,
@@ -22,9 +22,7 @@ from .fit import (
     shelf_rail_bolt_overlap_mm,
     shelf_rail_mass_kg,
     sidecar_boxes_world,
-    slide_rail_bearing_mm,
-    slide_rail_bolt_overlap_mm,
-    slide_rail_mid_overlap_mm,
+    wood_mass_kg,
 )
 from .frame import (
     cut_list,
@@ -66,6 +64,7 @@ from .params import (
     EIA_U_MM,
     PROFILE_LONG_MM,
     PROFILE_SHORT_MM,
+    RACK_THREAD,
     RIG_CHASSIS_LEFT_X_MM,
     RIG_FLOOR_Z_MM,
     RIG_FRONT_Y_MM,
@@ -87,7 +86,7 @@ from .rack_plate import (
     build_rack_plate,
     rack_plate_instances,
     rack_plate_key,
-    rack_plate_square_holes_xz,
+    rack_plate_tapped_holes_xz,
 )
 from .shelf_rails import (
     build_shelf_rail,
@@ -95,18 +94,19 @@ from .shelf_rails import (
     shelf_rail_key,
     shelf_rail_section_pts,
 )
-from .slide_rails import (
-    build_slide_rail,
-    slide_rail_instances,
-    slide_rail_key,
-    slide_rail_section_pts,
-)
 from .torrent_mount import (
     TORRENT_FRAME,
     TORRENT_VARIANT,
     torrent_bbox_world,
     torrent_instances_world,
     torrent_origin_world,
+)
+from .wood_panels import (
+    build_pc_base_shelf,
+    build_table_top,
+    pc_base_key,
+    table_top_key,
+    wood_panel_instances,
 )
 
 __all__ = [
@@ -118,6 +118,7 @@ __all__ = [
     "PROFILE_LONG_MM",
     "PROFILE_SHORT_MM",
     "RACK_PLATE_PREFIX",
+    "RACK_THREAD",
     "RIG_CHASSIS_LEFT_X_MM",
     "RIG_FLOOR_Z_MM",
     "RIG_FRONT_Y_MM",
@@ -137,12 +138,13 @@ __all__ = [
     "bom",
     "bom_from_instances",
     "build_front_panel",
+    "build_pc_base_shelf",
     "build_rack_plate",
     "build_shelf_rail",
     "build_side_panel",
     "build_sidecar_assembly",
     "build_sidecar_frame_assembly",
-    "build_slide_rail",
+    "build_table_top",
     "build_unique_parts",
     "check_sidecar",
     "cut_list",
@@ -155,13 +157,14 @@ __all__ = [
     "horizontal_extensions",
     "mass_kg_per_m",
     "part_display_name",
+    "pc_base_key",
     "plexi_instances",
     "pose_feasible",
     "profile_1530",
     "rack_plate_instances",
     "rack_plate_key",
     "rack_plate_mass_kg",
-    "rack_plate_square_holes_xz",
+    "rack_plate_tapped_holes_xz",
     "rig_points",
     "section_1530",
     "shelf_rail_bearing_mm",
@@ -174,18 +177,15 @@ __all__ = [
     "sidecar_boxes_world",
     "sidecar_instances_local",
     "sidecar_instances_world",
-    "slide_rail_bearing_mm",
-    "slide_rail_bolt_overlap_mm",
-    "slide_rail_instances",
-    "slide_rail_key",
-    "slide_rail_mid_overlap_mm",
-    "slide_rail_section_pts",
     "strokes",
     "swept_envelope",
+    "table_top_key",
     "torrent_bbox_world",
     "torrent_instances_world",
     "torrent_origin_world",
     "total_extrusion_length_mm",
     "upper_points",
     "vertical_strokes",
+    "wood_mass_kg",
+    "wood_panel_instances",
 ]

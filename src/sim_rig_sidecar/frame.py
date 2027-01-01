@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""1530 extrusion frame of the Sim-Rig-Sidecar, concept v0.5 (sidecar frame).
+"""1530 extrusion frame of the Sim-Rig-Sidecar, concept v0.6 (sidecar frame).
 
 Layout (sidecar local frame: X 0..width, Y 0 back .. length front/pedal end,
 Z up, Z 0 on the floor):
@@ -7,22 +7,22 @@ Z up, Z 0 on the floor):
 * **Front and back end frames** - each a picture-frame rectangle of 1530s seen
   from the front/back with a **1.5" bezel all the way around**:
   * top and bottom horizontals: 1530 lying flat, 1.5" tall (Z) x 3.0" deep
-    (Y), full width (24.0" = 609.6 mm), at Z 0..38.1 and Z H-38.1..H;
+    (Y), full width (22.5" = 571.5 mm), at Z 0..38.1 and Z H-38.1..H;
   * corner verticals butted between the horizontals: 1.5" wide (X) x 3.0"
     deep (Y), 24.0" (609.6 mm) long, at the left and right edges.
 * **Four 48.4" left/right beams** (1.5" wide x 3.0" tall) butted **between
   the front and back end frames** at the very top and bottom corners
   (Y 76.2..1305.56). Overall length = 48.4" + 2 x 3.0" = 54.4" (1381.76 mm);
-  they are also the rack's top and bottom rails.
+  overall height 27.0" (685.8 mm).
 * **Two 21.0" (533.4 mm) mid uprights** half way along the length (Y centred
   on 690.88, Y 652.78..728.98) in the same left/right X lanes as the corner
   verticals, butted between the bottom long beams (top face Z 76.2) and the
-  top long beams (underside Z 609.6) -> exactly 12U tall.  Their inner faces
-  are the mid bolt station for the server shelf rails and the PC slide rails.
-* The rear rack plate and the angle-stock rails are separate parts.
+  top long beams (underside Z 609.6) -> 12U tall.  Their inner faces are the
+  mid bolt station for the server shelf rails.
+* The rack plate strips, shelf rails, deck boards and plexi are separate parts.
 
-Cut list (14 pieces): 4 x 1229.36 (48.4"), 8 x 609.6 (24.0" - four end-frame
-horizontals + four corner verticals), 2 x 533.4 (21.0" - mid uprights).
+Cut list (14 pieces): 4 x 1229.36 (48.4"), 4 x 571.5 (22.5"), 4 x 609.6
+(24.0" corner verticals), 2 x 533.4 (21.0" mid uprights).
 """
 from __future__ import annotations
 
@@ -45,8 +45,8 @@ def cut_list(spec: SidecarSpec = SIDECAR) -> dict[float, int]:
     out: dict[float, int] = {}
     for length, qty in (
         (spec.long_rail_mm, 4),  # 1229.36: 4 long rails, 48.4"
-        (spec.width_mm, 4),  # 609.6: 4 end-frame horizontals, 24.0"
-        (spec.end_vertical_len_mm, 4),  # 609.6: 4 corner verticals, 24.0" (same stock length)
+        (spec.width_mm, 4),  # 571.5: 4 end-frame horizontals, 22.5"
+        (spec.end_vertical_len_mm, 4),  # 609.6: 4 corner verticals, 24.0"
         (spec.mid_upright_len_mm, 2),  # 533.4: 2 mid uprights, 21.0"
     ):
         key = round(length, 3)

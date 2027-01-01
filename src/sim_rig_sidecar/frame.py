@@ -1,36 +1,29 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""1530 extrusion frame of the Sim-Rig-Sidecar (sidecar local frame).
+"""1530 extrusion frame of the Sim-Rig-Sidecar, concept v0.2 (sidecar frame).
 
-Layout (sidecar local frame: X 0..width, Y 0 rear .. length front, Z up):
+Layout (sidecar local frame: X 0..width, Y 0 back .. length front/pedal end,
+Z up, Z 0 on the floor):
 
-* **4 long rails, 48.4" (1229.36 mm)** - the four front-to-back extrusions,
-  oriented 1.5" wide (X) x 3.0" tall (Z): bottom-left, bottom-right,
-  top-left, top-right. They run the full length through every corner, i.e.
-  the long rails go through the corners.
-* **6 verticals, 21.0" (533.4 mm)** - 1.5" wide (X) x 3.0" deep (Y):
-  * 2 front legs at the outer side planes (Y 1153.16..1229.36, Z 76.2..609.6);
-  * 4 rear-rack posts at the 19" hole-column spacing (X centres 59.54 and
-    524.66 mm), rear pair Y 0..76.2, front pair Y 533.4..609.6, Z 38.1..571.5.
-* **2 rack top crossbars, 23.0" (584.2 mm)** - 1530 lying flat, 1.5" tall
-  (Z 571.5..609.6) and 3.0" deep (Y), full width, directly under the top long
-  rails.
-* **2 rack bottom crossbars, 20.0" (508.0 mm)** - flat, 1.5" tall
-  (Z 0..38.1), butted between the bottom long rails at the rear and front of
-  the rack bay.
-* **3 front deck crossbars, 20.0" (508.0 mm)** - flat, 1.5" tall, butted
-  between the top long rails with their top faces flush with the deck
-  (Z 647.7..685.8): the front bottom crossbar at Z 0..38.1, the front top tie
-  at Y 1153.16..1229.36, and the Torrent support crossbar 30 mm behind the
-  Torrent's rear edge.
+* **Front and back end frames** - each a picture-frame rectangle of 1530s seen
+  from the front/back with a **1.5" bezel all the way around**:
+  * top and bottom horizontals: 1530 lying flat, 1.5" tall (Z) x 3.0" deep
+    (Y), full width (26.0" = 660.4 mm), at Z 0..38.1 and Z H-38.1..H;
+  * corner verticals butted between the horizontals: 1.5" wide (X) x 3.0"
+    deep (Y), 24.0" (609.6 mm) long, at the left and right edges.
+* **Four 48.4" left/right beams** (1.5" wide x 3.0" tall) butted **between
+  the front and back end frames** at the very top and bottom corners
+  (Y 76.2..1305.56). Overall length = 48.4" + 2 x 3.0" = 54.4" (1381.76 mm).
+* **Rear server rack**: four 21.0" (533.4 mm) posts at the 19" EIA hole
+  columns standing on two 23.0" (584.2 mm) flat bottom rails butted between
+  the bottom long rails, carrying two 26.0" (660.4 mm) full-width flat top
+  rails directly under the top long rails. Rack bay Y 76.2..685.8 (24.0").
+* **Slide rails are not frame extrusions** - see :mod:`sim_rig_sidecar.slide_rails`.
 
-Corner overlap (the open question in the brief) is resolved as: long rails
-through, rack top crossbars full-width underneath them, rack bottom crossbars
-and all front deck crossbars butted between the long rails, verticals butted
-between the bottom/top members they sit on.
+Cut list (20 pieces): 4 x 1229.36, 6 x 660.4, 4 x 609.6, 4 x 533.4, 2 x 584.2.
 """
 from __future__ import annotations
 
-from build123d import Part
+from build123d import Compound, Part
 
 from .geom import EDGE_ALONG_Y, FLAT_ALONG_X, AssemblyInstance, place
 from .params import SIDECAR, SidecarSpec
@@ -45,14 +38,15 @@ def extrusion_key(length_mm: float) -> str:
 
 
 def cut_list(spec: SidecarSpec = SIDECAR) -> dict[float, int]:
-    """1530 cut list: ``{length_mm: quantity}`` (17 pieces for the default)."""
+    """1530 cut list ``{length_mm: quantity}`` (20 pieces for the default)."""
     lengths = [
-        round(spec.length_mm, 3),  # 4 long rails, 48.4"
-        round(spec.width_mm, 3),  # 2 rack top crossbars, 23.0"
-        round(spec.vertical_len_mm, 3),  # 6 verticals, 21.0"
-        round(spec.inner_width_mm, 3),  # 5 inner-width flat crossbars, 20.0"
+        round(spec.long_rail_mm, 3),  # 1229.36: 4 long rails, 48.4"
+        round(spec.width_mm, 3),  # 660.4: 4 end-frame horizontals + 2 rack top rails, 26.0"
+        round(spec.end_vertical_len_mm, 3),  # 609.6: 4 corner verticals, 24.0"
+        round(spec.u_stack_mm, 3),  # 533.4: 4 rack posts, 21.0"
+        round(spec.inner_width_mm, 3),  # 584.2: 2 rack bottom rails, 23.0"
     ]
-    quantities = [4, 2, 6, 5]
+    quantities = [4, 6, 4, 4, 2]
     return dict(zip(lengths, quantities))
 
 
@@ -62,92 +56,74 @@ def total_extrusion_length_mm(spec: SidecarSpec = SIDECAR) -> float:
 
 
 def frame_instances(spec: SidecarSpec = SIDECAR) -> list[AssemblyInstance]:
-    """All 17 cut 1530 extrusions, placed in the sidecar local frame."""
+    """All 20 cut 1530 extrusions, placed in the sidecar local frame."""
     spec.validate()
     out: list[AssemblyInstance] = []
+    w, length, height = spec.width_mm, spec.length_mm, spec.height_mm
+    s, l = spec.rail_short_mm, spec.rail_long_mm
+    end = spec.end_frame_depth_mm
+    half = s / 2.0
+    x_left, x_right = half, w - half
+    y_back, y_front = end / 2.0, length - end / 2.0
 
-    # --- 4 long rails (48.4"), 1.5" wide x 3.0" tall -----------------------
-    key_long = extrusion_key(spec.length_mm)
-    rail_profile = profile_1530(spec.length_mm)
-    z_centres = (
-        ("bottom", spec.rail_long_mm / 2.0),
-        ("top", spec.z_deck_underside_mm + spec.rail_long_mm / 2.0),
-    )
-    x_centres = (
-        ("left", spec.rail_short_mm / 2.0),
-        ("right", spec.width_mm - spec.rail_short_mm / 2.0),
-    )
-    for row, zc in z_centres:
-        for side, xc in x_centres:
-            body = place(rail_profile, (xc, 0.0, zc), *EDGE_ALONG_Y)
+    # --- 4 long rails (48.4"), 1.5" wide x 3.0" tall, between the end frames -
+    key_long = extrusion_key(spec.long_rail_mm)
+    rail_profile = profile_1530(spec.long_rail_mm)
+    for row, zc in (
+        ("bottom", l / 2.0),
+        ("top", height - l / 2.0),
+    ):
+        for side, xc in (("left", x_left), ("right", x_right)):
+            body = place(rail_profile, (xc, end, zc), *EDGE_ALONG_Y)
             out.append(
                 AssemblyInstance(f"long-rail-{row}-{side}", key_long, "sidecar_frame", body)
             )
 
-    # --- 6 verticals (21.0"), 1.5" wide x 3.0" deep -------------------------
-    key_vert = extrusion_key(spec.vertical_len_mm)
-    vert_profile = profile_1530(spec.vertical_len_mm)
-    for side, xc in x_centres:
-        yc = spec.length_mm - spec.rail_long_mm / 2.0
-        body = place(vert_profile, (xc, yc, spec.rail_long_mm), *_IDENTITY)
-        out.append(AssemblyInstance(f"front-leg-{side}", key_vert, "sidecar_frame", body))
-
-    post_x = spec.rack_post_centres_x_mm
-    for row, yc in (
-        ("rear", spec.rail_long_mm / 2.0),
-        ("front", spec.rack_depth_mm - spec.rail_long_mm / 2.0),
-    ):
-        for side, xc in (("left", post_x[0]), ("right", post_x[1])):
-            body = place(
-                vert_profile, (xc, yc, spec.z_rack_bottom_top_mm), *_IDENTITY
-            )
+    # --- front / back end frames: 4 horizontals + 4 corner verticals --------
+    key_horiz = extrusion_key(w)
+    horiz_profile = profile_1530(w)
+    for face, yc in (("back", y_back), ("front", y_front)):
+        for row, zc in (("bottom", half), ("top", height - half)):
+            body = place(horiz_profile, (0.0, yc, zc), *FLAT_ALONG_X)
             out.append(
-                AssemblyInstance(f"rack-post-{row}-{side}", key_vert, "sidecar_frame", body)
+                AssemblyInstance(f"end-{face}-horizontal-{row}", key_horiz, "sidecar_frame", body)
             )
 
-    # --- flat crossbars: 1.5" tall (Z), 3.0" deep (Y), running along X ------
-    half_flat = spec.rail_short_mm / 2.0  # 19.05
-    key_full = extrusion_key(spec.width_mm)
+    key_vert = extrusion_key(spec.end_vertical_len_mm)
+    vert_profile = profile_1530(spec.end_vertical_len_mm)
+    for face, yc in (("back", y_back), ("front", y_front)):
+        for side, xc in (("left", x_left), ("right", x_right)):
+            body = place(vert_profile, (xc, yc, s), *_IDENTITY)
+            out.append(
+                AssemblyInstance(f"end-{face}-vertical-{side}", key_vert, "sidecar_frame", body)
+            )
+
+    # --- rear server rack ----------------------------------------------------
+    rack_yc_rear = spec.rack_y0_mm + l / 2.0
+    rack_yc_front = spec.rack_y1_mm - l / 2.0
+    rack_rows = (("rear", rack_yc_rear), ("front", rack_yc_front))
+
+    # rack top rails: full width, flat 1.5" tall, under the top long rails
+    zc_top_flat = spec.z_rack_top_bottom_mm + half
+    for row, yc in rack_rows:
+        body = place(horiz_profile, (0.0, yc, zc_top_flat), *FLAT_ALONG_X)
+        out.append(AssemblyInstance(f"rack-top-rail-{row}", key_horiz, "sidecar_frame", body))
+
+    # rack posts: 21.0" verticals at the 19" EIA hole columns, between the rails
+    key_post = extrusion_key(spec.u_stack_mm)
+    post_profile = profile_1530(spec.u_stack_mm)
+    post_x = spec.rack_post_centres_x_mm
+    for row, yc in rack_rows:
+        for side, xc in (("left", post_x[0]), ("right", post_x[1])):
+            body = place(post_profile, (xc, yc, spec.z_rack_bottom_top_mm), *_IDENTITY)
+            out.append(AssemblyInstance(f"rack-post-{row}-{side}", key_post, "sidecar_frame", body))
+
+    # rack bottom rails: flat 1.5" tall, butted between the bottom long rails
     key_inner = extrusion_key(spec.inner_width_mm)
-    full_profile = profile_1530(spec.width_mm)
     inner_profile = profile_1530(spec.inner_width_mm)
-    bay_rows = (
-        ("rear", spec.rail_long_mm / 2.0),
-        ("front", spec.rack_depth_mm - spec.rail_long_mm / 2.0),
-    )
-    inner_x0 = spec.rail_short_mm
-
-    # rack top crossbars: full width, directly under the top long rails
-    zc_top_flat = spec.z_rack_top_bottom_mm + half_flat
-    for row, yc in bay_rows:
-        body = place(full_profile, (0.0, yc, zc_top_flat), *FLAT_ALONG_X)
-        out.append(
-            AssemblyInstance(f"rack-top-crossbar-{row}", key_full, "sidecar_frame", body)
-        )
-
-    # rack bottom crossbars: between the bottom long rails, on the floor
-    zc_bottom_flat = half_flat
-    for row, yc in bay_rows:
-        body = place(inner_profile, (inner_x0, yc, zc_bottom_flat), *FLAT_ALONG_X)
-        out.append(
-            AssemblyInstance(f"rack-bottom-crossbar-{row}", key_inner, "sidecar_frame", body)
-        )
-
-    # front bottom crossbar between the front legs
-    yc_front = spec.length_mm - spec.rail_long_mm / 2.0
-    body = place(inner_profile, (inner_x0, yc_front, zc_bottom_flat), *FLAT_ALONG_X)
-    out.append(AssemblyInstance("front-bottom-crossbar", key_inner, "sidecar_frame", body))
-
-    # front top tie and Torrent support crossbar, flush with the deck top
-    zc_top_tie = spec.z_deck_mm - half_flat
-    body = place(inner_profile, (inner_x0, yc_front, zc_top_tie), *FLAT_ALONG_X)
-    out.append(AssemblyInstance("front-top-tie", key_inner, "sidecar_frame", body))
-
-    yc_support = spec.torrent_local_y0_mm + spec.support_bar_inset_mm + spec.rail_long_mm / 2.0
-    body = place(inner_profile, (inner_x0, yc_support, zc_top_tie), *FLAT_ALONG_X)
-    out.append(
-        AssemblyInstance("torrent-support-crossbar", key_inner, "sidecar_frame", body)
-    )
+    for row, yc in rack_rows:
+        body = place(inner_profile, (s, yc, half), *FLAT_ALONG_X)
+        out.append(AssemblyInstance(f"rack-bottom-rail-{row}", key_inner, "sidecar_frame", body))
 
     return out
 
@@ -157,10 +133,8 @@ def frame_unique_parts(spec: SidecarSpec = SIDECAR) -> dict[str, Part]:
     return {extrusion_key(length): profile_1530(length) for length in cut_list(spec)}
 
 
-def frame_assembly(spec: SidecarSpec = SIDECAR):
-    """The 17-extrusion frame as one compound (sidecar local frame)."""
-    from build123d import Compound
-
+def frame_assembly(spec: SidecarSpec = SIDECAR) -> Compound:
+    """The 20-extrusion frame as one compound (sidecar local frame)."""
     return Compound(
         children=[inst.body for inst in frame_instances(spec)], label="sidecar-1530-frame"
     )

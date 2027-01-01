@@ -1,182 +1,189 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
-# Sim-Rig-Sidecar — design notes (concept v0.1)
+# Sim-Rig-Sidecar — design notes (concept v0.2)
 
 Working concept: a 1530-extrusion sidecar that parks to the left of the
 Fortney sim rig (`sim-rig` @ a689f7a), carries a 12U 19-inch server rack at
-the rear, has 3 mm clear plexiglass panels, and holds the Fractal Design
-Torrent TG on its top deck at the front.
+the back, has 3 mm clear plexiglass panels, and holds the Fractal Design
+Torrent TG **inside the enclosure at the very top** - 1.5" below the top of
+the frame so it slides out the front (the pedal end of the rig).
 
 Units: millimetres (inch source values in brackets). World frame = the
 `sim-rig` frame: **X** across (negative = left of the rig), **+Y toward the
-pedals**, **+Z up**, origin at the rig's rear-left floor corner.
+pedals = front**, **+Z up**, origin at the rig's rear-left floor corner.
+Sidecar local frame: X 0..width (0 = outer/left face), Y 0 = back face,
+Y = length = front face, Z 0 = floor.
 
-## What the brief asked for
+## What changed from v0.1
 
-| Brief | v0.1 answer |
+| Note | v0.2 change |
 |---|---|
-| 15-series 1530 extrusion, raw silver | Simplified 1530 section (38.1 x 76.2 mm, 6 T-slots, Ø12.7 bore, 4 corner voids), 17 cuts, raw-silver material |
-| "four front to back extrusions ... 48.4 in long, oriented 1.5 wide and 3 tall" | 4 long rails, 1229.36 mm (48.4 in = 97 in cut in half minus 0.1 in kerf), 38.1 mm wide (X) x 76.2 mm tall (Z): bottom-left/right and top-left/right, running the full length |
-| "rear is a server rack ... top and bottoms 1.5 in tall, verticals 1.5 in wide looking from the back" | 4 rack posts 38.1 (X) x 76.2 (Y) x 533.4 (Z) mm at the 19-inch EIA hole columns (465.12 mm apart); flat top and bottom rack crossbars 38.1 mm tall (1.5 in) and 76.2 mm deep; 12U of clear space; 609.6 mm (24 in) deep bay |
-| "not sure where the corner overlap should be yet" | Long rails run through every corner; rack top crossbars are full width (584.2 mm) directly under the top long rails; rack bottom crossbars and all front deck crossbars butt between the long rails; verticals butt between the bottom/top members they sit on (see "Junctions") |
-| plexiglass panels and stuff | 3 mm clear acrylic: outer left + right side panels (1209.36 x 630 mm, 8 holes each) and a front panel (590.2 x 600 mm, 4 holes), bolted into the 1530 T-slot rows |
-| Torrent at the front on the very top, glass side panel up, slide out the back, top controls face the rig, PC back at the sidecar back | Torrent TG (fractal-torrent @ 39f40fe) on the deck at the front: right glass panel down, left glass panel up, case top/I/O controls at +X (toward the rig), case rear at -Y (sidecar rear); slides out the back on the top long rails |
-| sits to the left of the sim rig | Sidecar right face at world X = -68 mm, 25 mm clear of the rig's leftmost low-level body (X = -43); front face flush with the rig front uprights at Y = 1530 |
+| "turn the PC 180 degrees; the pedal end is the front" | PC yawed/rolled 180 deg: rear (I/O) now faces **+Y, the front (pedal end)** and it slides out the **front**; top-panel controls still face the rig; left glass panel up |
+| "verticals right in between the front/back beams ... nice rectangle ... 1.5 inch bezel all the way around" | New frame: front + back **end frames** (top/bottom flat horizontals 1.5" tall, full width + corner verticals 1.5" wide butted between them) give a clean 1.5" bezel when viewed from the front/back |
+| "left/right beams in between the front/back ones at the very top/bottom" | The four 48.4" beams butt **between** the two end frames; overall length grew to 48.4" + 2 x 3.0" = **54.4"** |
+| "put the PC INSIDE the enclosure, at the very top (1.5 inch from the very top)" | PC sits inside the frame: top at Z 647.7 = frame top 685.8 - 38.1; the front top horizontal is the 1.5" lip above it |
+| (implied) PC must pass out the front | Width grew **23.0" -> 26.0"** so the 530 mm-wide PC clears the 1.5" front verticals by 27.1 mm each side; front opening 584.2 x 609.6 mm |
+| (implied) PC needs support inside | Two provisional 2" x 2" x 1/8" aluminium angle slide rails bolted to the front end-frame verticals under the PC (own layer, easy to replace) |
+| plexi | Side panels now 1361.76 mm long; the front panel is now a **lower front** panel only (Z 40..395) so the PC can slide out above it |
+
+Overall size went from 584.2 x 1229.36 x 685.8 (23.0 x 48.4 x 27.0 in) to
+**660.4 x 1381.76 x 685.8 mm (26.0 x 54.4 x 27.0 in)**; height is unchanged.
 
 ## Overall dimensions
 
 | Item | mm | inches |
 |---|---|---|
-| Sidecar frame (extrusions) | 584.2 W x 1229.36 D x 685.8 H | 23.0 x 48.4 x 27.0 |
-| With plexi (3 mm proud each side + front) | 590.2 x 1232.36 x 685.8 | 23.24 x 48.52 x 27.0 |
-| With the Torrent TG on the deck | 590.2 x 1232.36 x 927.8 | 23.24 x 48.52 x 36.53 |
-| World placement (sim-rig frame) | X -658.2..-68.0, Y 300.64..1533.0, Z 0..927.8 | - |
-| Deck top (top of the top long rails) | Z = 685.8 | 27.0 |
-| Clear width between the long rails | 508.0 | 20.0 |
+| Sidecar frame (20 extrusions) | **660.4 W x 1381.76 L x 685.8 H** | 26.0 x 54.4 x 27.0 |
+| With plexi (3 mm proud each side + front) | 666.4 x 1384.76 x 685.8 | 26.24 x 54.52 x 27.0 |
+| With the Torrent inside (PC top 647.7) | 666.4 x 1384.76 x 685.8 | 26.24 x 54.52 x 27.0 |
+| World placement (sim-rig frame) | X -734.4..-68.0, Y 148.24..1533.0, Z 0..685.8 | - |
+| Clear width between long rails / inside of end frames | **584.2** | 23.0 |
+| Front opening (inside the front end frame) | 584.2 x 609.6 | 23.0 x 24.0 |
 
-Vertical stack: bottom long rails Z 0..76.2 -> rack bottom crossbars Z 0..38.1
-(and front bottom crossbar) -> verticals Z 38.1..571.5 (rack posts) and
-Z 76.2..609.6 (front legs, same 533.4 mm cut length) -> rack top crossbars
-Z 571.5..609.6 -> top long rails Z 609.6..685.8.
+Vertical stack: bottom end-frame horizontals + bottom long rails Z 0..76.2
+(horizontals 0..38.1, long rails 0..76.2) -> rack bottom rails Z 0..38.1 ->
+rack posts Z 38.1..571.5 -> rack top rails Z 571.5..609.6 -> top long rails
+Z 609.6..685.8; end-frame verticals Z 38.1..647.7 and top end-frame
+horizontals Z 647.7..685.8. The PC top sits at Z 647.7, i.e. exactly under
+the top horizontals.
 
-## 1530 cut list (17 pieces, 11,826.24 mm = 11.83 m, ~60.6 kg)
+## 1530 cut list (20 pieces, 14,620.24 mm = 14.62 m, ~75 kg)
 
 | Length (mm) | Inches | Qty | Where |
 |---:|---:|---:|---|
-| 1229.36 | 48.4 | 4 | Long rails: bottom-left, bottom-right, top-left, top-right (1.5" wide x 3.0" tall) |
-| 584.2 | 23.0 | 2 | Rack top crossbars (full width, flat 1.5" tall), under the top long rails, rear and front of the rack bay |
-| 533.4 | 21.0 | 6 | Verticals: 2 front legs (outer side planes, Y 1153.16..1229.36) + 4 rack posts (rear pair Y 0..76.2, front pair Y 533.4..609.6) |
-| 508.0 | 20.0 | 5 | Inner-width flat crossbars: 2 rack bottom crossbars (Y 0..76.2 and 533.4..609.6), front bottom crossbar (Y 1153.16..1229.36, Z 0..38.1), front top tie (Y 1153.16..1229.36, Z 647.7..685.8), Torrent support crossbar (Y 685.36..761.56, Z 647.7..685.8) |
+| 1229.36 | 48.4 | 4 | Left/right beams between the end frames: bottom-left, bottom-right, top-left, top-right (1.5" wide x 3.0" tall) |
+| 660.4 | 26.0 | 6 | 4 end-frame horizontals (front/back x top/bottom; flat 1.5" tall x 3.0" deep) + 2 rack top rails (full width, flat 1.5" tall, directly under the top long beams) |
+| 609.6 | 24.0 | 4 | End-frame corner verticals (front-left/right, back-left/right), 1.5" wide (X) x 3.0" deep (Y), butted between the end-frame horizontals |
+| 533.4 | 21.0 | 4 | Rack posts at the 19" EIA hole columns, between the flat rack rails |
+| 584.2 | 23.0 | 2 | Rack bottom rails, flat 1.5" tall, butted between the bottom long beams at the floor |
 
-Total extrusion length 11,826.24 mm. With the simplified section (1899 mm²,
-5.13 kg/m) that is ~60.6 kg of aluminium - a heavy sidecar, driven mostly by
-the four 48.4" long 1530 rails. The cut list is data: `frame.cut_list()`.
+Total extrusion length 14,620.24 mm; at 5.13 kg/m (simplified 1899 mm2
+section) about **74.96 kg** of aluminium.
 
-## Junctions (the corner-overlap question)
+## Junctions (v0.2 corner scheme)
 
 ```
-rear view (looking forward, +Y)                    side view (X = 0 plane)
-                                                     top long rail  ==========   Z 609.6..685.8
-  +---------+---------------------+---------+            (through, 48.4")
-  | top rail|   top crossbar      | top rail|        front leg  ||   front tie + Torrent bar (flush deck)
-  | (end)   |  Z 571.5..609.6     | (end)   |                     ||
-  +---------+---------------------+---------+        bottom long rail ======== Z 0..76.2 (through, 48.4")
-  | post    |                     | post    |        rack bay at rear (left in local Y = 0)
-  | Z 38.1..571.5 (1.5" wide)     |         |
-  +---------+---------------------+---------+
-  | bottom rail | bottom crossbar | bottom rail |
-  +---------+---------------------+---------+
+FRONT / BACK VIEW (looking along Y)            SIDE VIEW (X = 0 plane, Y to the right = front)
+   +----------------------------------+          +-------------------------------+   <- Z 685.8 top
+   |   top horizontal 1.5" tall       |  <- Z H  | top long rail 48.4" (Z 609.6..685.8) |      +---- front end frame (Y L-76.2..L)
+   +--+----------------------------+--+          |                                       |      |  top horizontal Z 647.7..685.8
+   |v |                            |v |          |  (open top over the PC)              |      +-- front vertical Z 38.1..647.7
+   |e |                            |e |          |   +-------------------------------+  |      |
+   |r |   opening 584.2 x 609.6    |r |          |   | top long rail Z 609.6..685.8  |  |      |
+   |t |   (PC 530 x 242 slides     |t |          |   +-------------------------------+  |
+   |i |    out here)               |i |          | bottom long rail Z 0..76.2            |      +-- back end frame (Y 0..76.2)
+   |c |                            |c |          +-------------------------------+       |
+   |a |                            |a |             ^ 48.4" beams between the end frames ^
+   |l |                            |l |             overall length = 76.2 + 1229.36 + 76.2 = 1381.76 (54.4")
+   +--+----------------------------+--+
+   |   bottom horizontal 1.5" tall    |
+   +----------------------------------+
 ```
 
-- **Long rails through**: the four 48.4" rails are continuous through the
-  rear corners and the front corners.
-- **Rack top crossbars** (584.2 mm) are full-width and sit directly under the
-  top long rails at Z 571.5..609.6, so the top rails rest on them.
-- **Rack bottom crossbars** (508.0 mm) butt between the bottom long rails on
-  the floor, Z 0..38.1 (they share the corner lanes with the 3"-tall bottom
-  rails, which run through).
-- **Verticals** butt between the members above and below them: rack posts
-  Z 38.1..571.5; front legs Z 76.2..609.6 (same 533.4 mm cut).
-- **Front deck crossbars** (front bottom, front top tie, Torrent support) butt
-  between the long rails; the two deck-level bars are flush with the deck top
-  at Z 685.8.
-- Alternative to consider later: verticals through the corners (posts
-  full height, top/bottom rails butting between them) - heavier at the
-  corners, different fastener access.
+- **End frames**: verticals butt **between** the top and bottom horizontals
+  (Z 38.1..647.7); the horizontals run the full 660.4 mm width. Seen from the
+  front or the back this is a clean rectangle with a **1.5" bezel all the
+  way around**.
+- **Long beams**: the four 48.4" beams butt **between the front and back end
+  frames** (local Y 76.2..1305.56). At each end a beam's 38.1 x 76.2 end face
+  lands on the inner face of the end frame, half on the horizontal and half
+  on the vertical.
+- **Rack top rails** (full width 660.4) sit under the top long beams at
+  Z 571.5..609.6, at local Y 76.2..152.4 (rear) and 609.6..685.8 (front of
+  the rack bay); their rear faces bear on the back end-frame verticals.
+- **Rack bottom rails** (584.2) butt between the bottom long beams at the
+  same Y positions, Z 0..38.1.
+- **Rack posts** stand on the bottom rails and carry the top rails.
 
 ## Rear server rack (12U, 19-inch, 24-inch deep)
 
 | Item | Value |
 |---|---|
-| Rack units | 12U (1U = 44.45 mm) = 533.4 mm clear vertical space between the flat rack rails |
-| Mounting columns | 465.1248 mm (18.312 in) apart, centred on the sidecar width (X = 59.54 / 524.66 mm) |
-| Posts | 4 x 1530, 38.1 mm wide (seen from the back) x 76.2 mm deep x 533.4 mm; rear pair Y 0..76.2, front pair Y 533.4..609.6 |
-| Clear opening between posts | 427.02 mm; a 482.6 mm (19 in) front panel spans across the posts and its ears land on the rear faces / slots |
-| Post outer span | 503.2 mm, inside the 508.0 mm clear width between the long rails (2.4 mm each side) |
+| Units | 12U (1U = 44.45 mm) = 533.4 mm between the flat rack rails |
+| Hole columns | 465.1248 mm (18.312 in) apart, centred: local X 97.638 / 562.762 mm |
+| Posts | 4 x 1530, 38.1 mm wide (seen from the back) x 76.2 mm deep x 533.4 mm; rear pair Y 76.2..152.4, front pair Y 609.6..685.8; Z 38.1..571.5 |
+| Clear between posts | 427.02 mm; 482.6 mm (19 in) panels span the posts and land their ears on the post faces |
+| Post outer span | 503.2 mm, inside the 584.2 mm clear width (40.5 mm each side) |
 | Flat rails | 38.1 mm (1.5 in) tall: bottom Z 0..38.1, top Z 571.5..609.6 |
-| Bay depth | 609.6 mm (24.0 in) overall; gear is inserted from the rear (-Y) face at local Y = 0 |
-| Mounting | 1/4"-20 or M6 T-nuts / rack studs in the post slots; no holes are drilled in the posts |
-| Gap to Torrent | 45.76 mm between the rack front and the seated Torrent's rear face |
+| Rack bay | local Y 76.2..685.8 = 609.6 mm (24.0 in) deep |
+| Back opening | 584.2 x 609.6 mm through the back end frame (gear enters from the back) |
+| Gap to the PC | 75.76 mm (rack front 685.8, PC inner end 761.56) |
+| Mounting | 1/4"-20 / M6 T-nuts or rack studs in the post slots; no drilling |
 
-No rack equipment is modelled yet; the bay is empty so gear can be added as
-presets (switch, PDU, UPS, servers) later. Rack top crossbars leave the bay
-roof at Z 609.6, i.e. 76.2 mm below the deck - a natural cable well behind
-the Torrent.
+No rack equipment is modelled yet.
 
 ## Plexiglass panels (3 mm clear acrylic)
 
 | Panel | Qty | Size (mm) | Position | Holes |
 |---|---:|---|---|---|
-| Side panels | 2 | 1209.36 x 630 x 3 (Y 20..1229.36, Z 30..660) | Outside faces of the long rails: X -3..0 and X 584.2..587.2 | 8 x Ø6.6 each: Y 140 / 480 / 820 / 1160 on the rail slot rows Z 57.15 (bottom rail upper slot) and Z 628.65 (top rail lower slot) |
-| Front panel | 1 | 590.2 x 600 x 3 (X -3..587.2, Z 40..640) | On the front faces of the front legs, Y 1229.36..1232.36 | 4 x Ø6.6: X 19.05 / 565.15 (front leg slot centres), Z 110 / 575 |
+| Side | 2 | 1361.76 x 630 x 3 (Y 20..1381.76, Z 30..660) | Outside faces of the long rails: X -3..0 and X 660.4..663.4 | 8 x Ø6.6: Y 150 / 500 / 850 / 1200 on the long-rail slots Z 57.15 (bottom rail upper slot) and Z 628.65 (top rail lower slot) |
+| Lower front | 1 | 666.4 x 355 x 3 (X -3..663.4, Z 40..395) | Front faces of the front end-frame verticals, Y 1381.76..1384.76 | 4 x Ø6.6: X 19.05 / 641.35 (vertical slot centres), Z 110 / 330 |
 
-The rear rack face stays open for equipment. The plexi skin closes the front
-bay under the Torrent and both sides of the whole sidecar. The shared
-hardware-viewer renders the panels as glossy tinted sheets (glTF BLEND,
-alpha 0.32); other glTF viewers blend them translucently.
+The lower front panel's top edge (395) stays 10.7 mm below the PC underside
+(405.7) so the PC slides out above it. Top and back stay open.
 
-## Torrent TG deck
+## Torrent TG inside at the top
 
 - Variant: `fractal-torrent` `VARIANTS["tg"]` (4 mm tempered glass both
   sides, 11.1 kg), 122 solids.
-- Placement: origin world (-628.1, 1500.0, 685.8); bounding box
-  X -628.1..-98.1, Y 956.0..1500.0, Z 685.8..927.8.
-- Orientation: case +Z (top panel / I/O controls) -> world +X (toward the
-  rig); case +Y (rear I/O) -> world -Y (sidecar rear); case +X (right side
-  panel) -> world +Z (up). The right glass panel is up (glass side pointing
-  up), the left glass panel rests on the deck.
-- On the deck: 530 mm (case height) across X, 544 mm (depth) along Y, 242 mm
-  (width) thick. It is centred across the 584.2 mm width (27.1 mm each side),
-  30 mm back from the front edge, 45.76 mm ahead of the rack bay.
-- Support: 11.0 mm bearing on each top long rail, plus the Torrent support
-  crossbar and the front top tie flush with the deck under the front/rear
-  ends. The Torrent support crossbar rear edge is 30 mm ahead of the PC's
-  rear edge.
-- Slide-out: nothing on the sidecar rises above the deck; the top long rails
-  run the full 1229.36 mm, so the Torrent slides out the back (-Y) at deck
-  level. Angle-aluminium slide rails are a future addition - intended to bolt
-  on top of the two top long rails (raising the PC by the angle height) and
-  guide the case along Y.
-- Clearances to the rig: 92.2 mm between the Torrent top (Z 927.8) and the
-  underside of the left monitor arm (Z 1020.0); 128.0 mm between the Torrent
-  rear face (Y 956) and the left VESA plate (Y 828.0); 40.0 mm to the left
-  monitor pivot bolt (Y 916).
+- World box: **X -666.2..-136.2, Y 909.8..1453.8, Z 405.7..647.7** (local
+  X 65.2..595.2, Y 761.56..1305.56, Z 405.7..647.7).
+- **1.5" below the top**: Z top 647.7 = frame top 685.8 - 38.1. The 1.5"
+  front top horizontal at Z 647.7..685.8 is the lip it passes under.
+- Orientation (v0.2): case x -> world -Z (left glass panel up, right panel on
+  the rails), case y -> world +Y (rear I/O at the front, pedal end), case z ->
+  world +X (top-panel controls face the rig).
+- Slide-out: front opening 584.2 wide x 609.6 tall; PC 530 wide passes with
+  27.1 mm each side, flush under the top bezel (0 mm nominal clearance -
+  allow 1-2 mm shim in the real build); the forward sweep is clear of frame
+  and plexi. The rack-side gap gives the PC's front grille 75.76 mm.
+- Slide rails (provisional): two 2" x 2" x 1/8" (50.8 x 50.8 x 3.175 mm)
+  aluminium angle rails, 620 mm long, local Y 740..1360. Top flange face at
+  Z 405.7 = PC underside; bearing 23.7 mm under each long edge of the PC
+  (flanges reach to X 88.9 and 571.5). The front 54.4 mm of each rail lies
+  flat on the inner face of a front end-frame vertical (X 38.1..41.275 and
+  619.125..622.3, Z 354.9..402.525) for two bolts each. The rails are their
+  own part key (`slide-rail-angle-2x2x1-8-620`) and viewer layer
+  (`slide_rails`).
 
 ## Clearances to the sim rig
 
 | Item | Value |
 |---|---|
 | Rig reference | `sim-rig` @ a689f7af4d9314f2658df5bb32a210ffe03ab1f9, 91 solids, envelope X -624.7..1204.7, Y 0..1530, Z 0..1210 |
-| Rig left floor body | plexi-vertical-left-outer X -43..-40, Z 0..760 |
-| Sidecar right face | X = -68.0 (includes the 3 mm right plexi); gap = 25.0 mm |
-| Left monitor arm | X -624.7..-388.7, Y 447.4..1006.1, Z 1020.0..1100.0 (92.2 mm above the Torrent) |
-| Left VESA plate | X -523.8..-444.8, Y 619.9..828.0, Z 950..1170 (behind the Torrent in Y) |
-| Overlap test | none: 21 sidecar part boxes vs 91 rig body boxes, 0.5 mm tolerance |
+| Rig left floor body | X -43..-40, Z 0..760 |
+| Sidecar right face | X = -68.0; gap 25.0 mm |
+| Sidecar top vs left monitor hardware | frame top 685.8 vs VESA plate bottom 950.0 -> 264.2 mm; vs arm underside 1020.0 -> 334.2 mm; PC top 647.7 is 302.3 mm below the VESA plate |
+| Overlap test | none: 26 sidecar part boxes vs 91 rig body boxes, 0.5 mm tolerance |
+
+The PC no longer sits under the left monitor arm, so deck height is now set
+only by the 12U stack (previously the arm clearance was the limit).
 
 ## Mass estimate (planning only)
 
 | Part | kg |
 |---|---:|
-| 1530 extrusions (11.83 m at 5.13 kg/m, simplified section) | 60.64 |
-| Plexiglass (PMMA 1.19 g/cm3, 3 mm) | 6.70 |
-| Sidecar subtotal | 67.34 |
+| 1530 extrusions (14.62 m at 5.13 kg/m, simplified section) | 74.96 |
+| Plexiglass (PMMA 1.19 g/cm3, 3 mm: 2 sides + lower front) | 6.97 |
+| Aluminium angle slide rails (2 x 312.5 mm2 x 620 mm, 2.70 g/cm3) | 1.05 |
+| Sidecar subtotal | 82.98 |
 | Torrent TG | 11.10 |
-| **Total** | **78.44** |
+| **Total** | **94.08** |
 
 ## Open questions / next steps
 
-1. **Corner overlap** - v0.1 uses long rails through + full-width rack top
-   crossbars. Confirm or switch to verticals-through.
-2. **Deck height 27.0 in** - driven by 12U + flat rails + 3" top rails; gives
-   92 mm under the left monitor arm and puts the PC's controls at about
-   Z 900..928 mm. Could go taller if the sidecar moves further left, or add U.
-3. **Slide rails** - angle aluminium stock on top of the top long rails, with
-   front stops; not modelled yet.
-4. **Front bay** - the enclosed space under the deck ahead of the rack is
-   currently empty (future UPS / amp / shelf).
-5. **Rack gear presets** - 1U/2U switch, PDU, UPS, servers to be modelled in
-   the 12U bay (cable pass between rack top and deck).
-6. **Feet / levellers** - sidecar sits on the 1530 rails; no pads or casters
-   modelled yet.
-7. **Rig-side panel** - right plexi sits 25 mm from the rig; confirm access
-   for cabling from the rig.
+1. **Frame size** - widened 23.0 -> 26.0 in and lengthened 48.4 -> 54.4 in
+   (overall) as a consequence of the new corner scheme and the PC sliding out
+   the front. Confirm.
+2. **Slide rails** - 2" x 2" x 1/8" angle, 620 mm, bolted to the front
+   verticals, is a placeholder. Alternatives: full-length rails (740..1360
+   cantilever is long; a rear support bracket on the rack top rails could
+   help), drawer slides, or a shallow tray.
+3. **PC top clearance** - 1.5" is the exact nominal lip; slide rails under
+   the PC should leave 1-2 mm running clearance (lower the rails 1.6 mm).
+4. **Rack gear** - 12U bay is empty; add switch / PDU / UPS / server presets.
+5. **Front bay under the PC** - now the space below the PC at the front is
+   open floor-to-PC inside the frame; could take a shelf or UPS.
+6. **Feet / levellers** - sits directly on the bottom extrusions.
+7. **Rig-side plexi** - right side panel is 25 mm from the rig; confirm cable
+   access from the rig.

@@ -1,22 +1,22 @@
 {
   "checks": [
     {
-      "detail": "4 x 1530 x 1229.36 mm (48.4 in) long rails, 38.1 mm (1.5 in) wide x 76.2 mm (3.0 in) tall, running the full length through all corners",
+      "detail": "4 x 1530 x 1229.36 mm (48.4 in) left/right beams, 38.1 mm (1.5 in) wide x 76.2 mm (3.0 in) tall, butted between the front and back end frames; overall length 1381.76 mm (54.4 in)",
       "name": "long_rails",
       "ok": true
     },
     {
-      "detail": "sidecar 584.2 mm (23.0 in) wide, deck top at Z = 685.8 mm (27.0 in), 508 mm (20.0 in) clear between the long rails",
-      "name": "deck_and_width",
+      "detail": "front + back end frames each: 2 horizontals 660.4 mm (26.0 in) x 38.1 mm tall x 76.2 mm deep + 2 verticals 609.6 mm (24.0 in) x 38.1 mm wide butted between them -> a 1.5 in bezel all the way around seen from the front/back",
+      "name": "end_frames",
       "ok": true
     },
     {
-      "detail": "12U (U space 533.4 mm), 19 in EIA hole columns 465.12 mm (18.312 in) apart, posts 1.5 in wide seen from the back, flat top/bottom rails 1.5 in tall, 609.6 mm (24 in) deep bay; post outer span 503.2 mm inside the 508 mm clear width; 427.0 mm clear between posts",
+      "detail": "12U (U space 533.4 mm), 19 in EIA hole columns 465.12 mm (18.312 in) apart, 4 posts 38.1 mm wide seen from the back, flat top/bottom rails 38.1 mm tall, 609.6 mm (24 in) deep bay Y 76.2..685.8; post outer span 503.2 mm inside the 584.2 mm clear width; back opening 584.2 x 609.6 mm",
       "name": "rack_19inch",
       "ok": true
     },
     {
-      "detail": "Torrent top at Z = 927.8 mm, left monitor arm underside at Z = 1020 mm: 92.2 mm above the Torrent; Torrent rear face at Y = 956 mm is 128.0 mm in front of the left VESA plate and 40.0 mm in front of the pivot bolt",
+      "detail": "frame top at Z = 685.8 mm (PC top 647.7 mm); left monitor hardware starts at Z = 950 mm (VESA plate) / 1020 mm (arm underside): 264.2 / 372.3 mm above the sidecar, so the PC no longer lives under the left monitor arm",
       "name": "monitor_arm_clearance",
       "ok": true
     },
@@ -26,32 +26,37 @@
       "ok": true
     },
     {
-      "detail": "Torrent 544 x 530 mm footprint centred on the deck: 11.0 mm bearing on each top long rail, 30 mm front margin, 45.8 mm to the rack bay, support crossbar and front tie under it",
-      "name": "torrent_seat",
+      "detail": "PC top at Z = 647.7 mm = 685.8 - 38.1 (1.5 in below the very top); PC inside the frame at X 65.2..595.2, Y 761.56..1305.56, Z 405.7..647.7 mm",
+      "name": "pc_inside_at_top",
       "ok": true
     },
     {
-      "detail": "Torrent TG: right glass panel down, left glass panel up (glass side pointing up); case top / I/O controls face +X (the rig); case rear faces -Y (sidecar rear), so the PC slides out the back",
+      "detail": "Torrent TG turned 180 deg vs v0.1: left glass panel up (glass side pointing up), right panel on the slide rails; top panel / I/O controls face +X (the rig); case rear faces +Y (the front, pedal end) so the PC slides out the front",
       "name": "torrent_orientation",
       "ok": true
     },
     {
-      "detail": "nothing on the sidecar rises above the deck (Z = 685.8 mm); the top long rails run the full 1229.36 mm, so the Torrent slides out the back (-Y) at deck level (angle-stock slide rails to be added on the top long rails)",
-      "name": "slide_out_path",
+      "detail": "front opening 584.2 x 609.6 mm; PC 530 wide passes with 27.1 mm each side and flush under the 1.5 in top bezel (top clearance 0.0 mm, bottom clearance 367.6 mm); forward sweep Y 1305.56..1382.76 clear",
+      "name": "pc_slides_out_front",
       "ok": true
     },
     {
-      "detail": "side panels: 8 x O6.6 holes per side on the bottom/top rail slots at Z = 57.15 / 628.65 mm; front panel: 4 holes on the front leg slot centres X = 19.05 / 565.15 mm",
+      "detail": "2 x 2 in x 1/8 in angle rails, 620 mm long, Y 740..1360; top flange flush with the PC underside at Z = 405.7; bearing 23.7 mm per side; 54.4 mm overlap on the front end-frame verticals for bolting",
+      "name": "pc_slide_rails",
+      "ok": true
+    },
+    {
+      "detail": "side panels: 8 x O6.6 holes per side on the bottom/top long-rail slots at Z = 57.15 / 628.65 mm; lower front panel: 4 holes on the front vertical slot centres X = 19.05 / 641.35 mm, top edge 395 mm stays 10.7 mm below the PC",
       "name": "plexi_mounting",
       "ok": true
     },
     {
-      "detail": "all 21 sidecar parts (frame, plexi, Torrent) have disjoint bounding boxes, touching allowed",
+      "detail": "all 26 sidecar parts (frame, plexi, slide rails, Torrent) have disjoint bounding boxes, touching allowed",
       "name": "junctions_disjoint",
       "ok": true
     },
     {
-      "detail": "sim-rig bodies: 91 solids, envelope X -624.7..1204.7; left floor body X -43.0; left arm X -624.7..-388.7 Z 1020.0..1100.0; left VESA plate Y 619.9..828.0 Z 950.0..1170.0; pivot Y 904.0..916.0",
+      "detail": "sim-rig bodies: 91 solids, envelope X -624.7..1204.7; left floor body X -43.0; left arm X -624.7..-388.7 Z 1020.0..1100.0; left VESA plate Y 619.9..828.0; pivot Y 904.0..916.0",
       "name": "rig_reference",
       "ok": true
     },
@@ -63,67 +68,89 @@
   ],
   "cut_list": {
     "1229.36": 4,
-    "508": 5,
-    "533.4": 6,
-    "584.2": 2
+    "533.4": 4,
+    "584.2": 2,
+    "609.6": 4,
+    "660.4": 6
   },
   "dimensions_mm": {
     "clearance_to_arm": [
-      92.2
+      372.3
     ],
-    "deck_z": [
-      685.8
+    "clearance_to_monitor_hardware": [
+      264.2
+    ],
+    "front_opening": [
+      584.2,
+      609.6
+    ],
+    "front_side_clearance": [
+      27.1
     ],
     "gap_to_rig": [
       25.0
     ],
+    "pc_top_below_frame_top": [
+      38.1
+    ],
+    "pc_top_z": [
+      647.7
+    ],
+    "rack_to_pc_gap": [
+      75.76
+    ],
     "sidecar_frame": [
-      584.2,
-      1229.36,
+      660.4,
+      1381.76,
       685.8
     ],
     "sidecar_with_plexi": [
-      590.2,
-      1232.36,
+      666.4,
+      1384.76,
       685.8
     ],
     "sidecar_with_torrent": [
-      590.2,
-      1232.36,
-      927.8
+      666.4,
+      1384.76,
+      685.8
     ],
     "torrent_world": [
       [
-        -628.1,
-        956.0,
-        685.8
+        -666.2,
+        909.8,
+        405.7
       ],
       [
-        -98.1,
-        1500.0,
-        927.8
+        -136.2,
+        1453.8,
+        647.7
       ]
     ],
     "world_max": [
       -68.0,
       1533.0,
-      927.8
+      685.8
     ],
     "world_min": [
-      -658.2,
-      300.64,
+      -734.4,
+      148.24,
       0.0
     ]
   },
   "mass_estimate_kg": {
-    "extrusions_kg": 60.64,
-    "plexi_kg": 6.7,
-    "sidecar_kg": 67.34,
+    "extrusions_kg": 74.96,
+    "plexi_kg": 6.97,
+    "sidecar_kg": 82.98,
+    "slide_rails_kg": 1.05,
     "torrent_kg": 11.1,
-    "total_kg": 78.44
+    "total_kg": 94.08
   },
   "ok": true,
   "rack": {
+    "back_opening_mm": [
+      584.2,
+      609.6
+    ],
     "clear_between_posts_mm": 427.025,
     "depth_mm": 609.6,
     "flat_rail_height_mm": 38.1,
@@ -135,8 +162,12 @@
       76.2
     ],
     "post_x_centres_mm": [
-      59.538,
-      524.662
+      97.638,
+      562.762
+    ],
+    "rack_y_mm": [
+      76.2,
+      685.8
     ],
     "u_space_mm": 533.4,
     "units": 12,

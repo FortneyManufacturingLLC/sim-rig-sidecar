@@ -37,21 +37,27 @@
   },
   {
     "group": "sidecar_frame",
-    "name": "15-series 1530 T-slot extrusion, 508 mm (20.00 in), raw silver",
-    "part_key": "extrusion-1530-508",
-    "qty": 5
-  },
-  {
-    "group": "sidecar_frame",
     "name": "15-series 1530 T-slot extrusion, 533.4 mm (21.00 in), raw silver",
     "part_key": "extrusion-1530-533.4",
-    "qty": 6
+    "qty": 4
   },
   {
     "group": "sidecar_frame",
     "name": "15-series 1530 T-slot extrusion, 584.2 mm (23.00 in), raw silver",
     "part_key": "extrusion-1530-584.2",
     "qty": 2
+  },
+  {
+    "group": "sidecar_frame",
+    "name": "15-series 1530 T-slot extrusion, 609.6 mm (24.00 in), raw silver",
+    "part_key": "extrusion-1530-609.6",
+    "qty": 4
+  },
+  {
+    "group": "sidecar_frame",
+    "name": "15-series 1530 T-slot extrusion, 660.4 mm (26.00 in), raw silver",
+    "part_key": "extrusion-1530-660.4",
+    "qty": 6
   },
   {
     "group": "torrent",
@@ -115,14 +121,14 @@
   },
   {
     "group": "sidecar_plexi",
-    "name": "Plexiglass front panel, 3 mm clear (590.2 x 600 x 3 mm)",
-    "part_key": "plexi-panel-front-590.2x600x3",
+    "name": "Plexiglass lower front panel, 3 mm clear (666.4 x 355 x 3 mm)",
+    "part_key": "plexi-panel-front-666.4x355x3",
     "qty": 1
   },
   {
     "group": "sidecar_plexi",
-    "name": "Plexiglass side panel, 3 mm clear (1209.36 x 630 x 3 mm)",
-    "part_key": "plexi-panel-side-1209.36x630x3",
+    "name": "Plexiglass side panel, 3 mm clear (1361.76 x 630 x 3 mm)",
+    "part_key": "plexi-panel-side-1361.76x630x3",
     "qty": 2
   },
   {
@@ -142,6 +148,12 @@
     "name": "Torrent rear panel with fan / I/O / slot / PSU cut-outs",
     "part_key": "rear-panel",
     "qty": 1
+  },
+  {
+    "group": "slide_rails",
+    "name": "Aluminium angle slide rail, 2 in x 2 in x 1/8 in, raw silver",
+    "part_key": "slide-rail-angle-2x2x1-8-620",
+    "qty": 2
   },
   {
     "group": "torrent",

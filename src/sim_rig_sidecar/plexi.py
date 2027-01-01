@@ -1,22 +1,28 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""3 mm clear plexiglass panels for the sidecar.
+"""3 mm clear plexiglass panels for the sidecar (concept v0.2).
 
-Three panels enclose the space under the deck while leaving the rear rack face
-open for equipment:
+Three panels enclose the sides and the lower front of the frame while leaving
+the top open (the Torrent sits inside at the top, its glass panel visible
+from above) and the rear rack face open for equipment:
 
-* ``plexi-panel-side-*`` (qty 2) - outer left and outer right side sheets,
-  mounted on the outside faces of the bottom and top long rails;
-* ``plexi-panel-front-*`` (qty 1) - front sheet across the pedal end, mounted
-  on the front faces of the two front legs.
+* ``plexi-panel-side-*`` (qty 2) - outer left and outer right side sheets on
+  the outside faces of the bottom and top long rails, Y 20..length (1361.76
+  mm) x Z 30..660 mm;
+* ``plexi-panel-front-*`` (qty 1) - lower front sheet across the pedal end,
+  mounted on the front faces of the front end-frame verticals, below the PC
+  slide-out opening: X -3..width+3 (666.4 mm) x Z 40..395 mm. Its top edge
+  stays 10.7 mm below the underside of the PC so the PC slides out the front
+  above it.
 
 Holes (Ø 6.6 mm for 1/4"-20 / M6 button-head bolts into T-nuts) sit on the
-T-slot centre lines of the 1530 rails they bolt to:
+T-slot centre lines of the 1530 members they bolt to:
 
-* bottom long rail outer face: two slots at Z = 19.05 and 57.15 mm (the panel
-  uses the upper row, Z = 57.15 mm);
-* top long rail outer face: two slots at Z = 628.65 and 666.75 mm (the panel
-  uses the lower row, Z = 628.65 mm);
-* front leg front face: one slot at the leg centre line X = 19.05 / 565.15 mm.
+* bottom long rail outer face: slot rows Z = 19.05 and 57.15 mm (panel uses
+  the upper row, Z = 57.15 mm);
+* top long rail outer face: slot rows Z = 628.65 and 666.75 mm (panel uses
+  the lower row, Z = 628.65 mm);
+* front end-frame verticals' front faces: one slot at each vertical's centre
+  line X = 19.05 / width - 19.05 mm.
 """
 from __future__ import annotations
 
@@ -31,7 +37,7 @@ PANEL_CORNER_RADIUS_MM = 6.0
 def side_panel_hole_rows_z(spec: SidecarSpec = SIDECAR) -> tuple[float, float]:
     """Z rows of the side-panel holes: the inner slot of the bottom / top rail."""
     bottom = spec.rail_long_mm - spec.rail_short_mm / 2.0  # 57.15
-    top = spec.z_deck_underside_mm + (spec.rail_long_mm - spec.rail_short_mm) / 2.0  # 628.65
+    top = spec.z_rack_top_top_mm + (spec.rail_long_mm - spec.rail_short_mm) / 2.0  # 628.65
     return (bottom, top)
 
 
@@ -42,7 +48,7 @@ def side_panel_holes(spec: SidecarSpec = SIDECAR) -> list[tuple[float, float]]:
 
 
 def front_panel_holes(spec: SidecarSpec = SIDECAR) -> list[tuple[float, float]]:
-    """(X, Z) hole centres for the front panel (front leg slot centres)."""
+    """(X, Z) hole centres for the lower front panel (front vertical slot centres)."""
     cols = (spec.rail_short_mm / 2.0, spec.width_mm - spec.rail_short_mm / 2.0)
     return [(x, z) for z in spec.plexi_front_hole_rows_z_mm for x in cols]
 
@@ -56,7 +62,7 @@ def side_panel_size_mm(spec: SidecarSpec = SIDECAR) -> tuple[float, float]:
 
 
 def front_panel_size_mm(spec: SidecarSpec = SIDECAR) -> tuple[float, float]:
-    """(width along X, height along Z) of the front panel."""
+    """(width along X, height along Z) of the lower front panel."""
     return (
         spec.width_mm + 2.0 * spec.plexi_mm,
         spec.plexi_front_z_mm[1] - spec.plexi_front_z_mm[0],
@@ -65,12 +71,12 @@ def front_panel_size_mm(spec: SidecarSpec = SIDECAR) -> tuple[float, float]:
 
 def side_panel_key(spec: SidecarSpec = SIDECAR) -> str:
     w, h = side_panel_size_mm(spec)
-    return f"plexi-panel-side-{w:g}x{h:g}x{spec.plexi_mm:g}"
+    return f"plexi-panel-side-{round(w, 3):g}x{round(h, 3):g}x{spec.plexi_mm:g}"
 
 
 def front_panel_key(spec: SidecarSpec = SIDECAR) -> str:
     w, h = front_panel_size_mm(spec)
-    return f"plexi-panel-front-{w:g}x{h:g}x{spec.plexi_mm:g}"
+    return f"plexi-panel-front-{round(w, 3):g}x{round(h, 3):g}x{spec.plexi_mm:g}"
 
 
 def build_side_panel(spec: SidecarSpec = SIDECAR, right: bool = False) -> Part:
@@ -86,7 +92,7 @@ def build_side_panel(spec: SidecarSpec = SIDECAR, right: bool = False) -> Part:
 
 
 def build_front_panel(spec: SidecarSpec = SIDECAR) -> Part:
-    """The 3 mm front panel in the sidecar frame (proud of the front face)."""
+    """The 3 mm lower front panel in the sidecar frame (proud of the front face)."""
     z0, z1 = spec.plexi_front_z_mm
     face = rrect(-spec.plexi_mm, spec.width_mm + spec.plexi_mm, z0, z1, PANEL_CORNER_RADIUS_MM)
     for x, z in front_panel_holes(spec):

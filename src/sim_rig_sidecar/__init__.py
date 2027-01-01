@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""Sim-Rig-Sidecar: 1530 extrusion sidecar with rear rack, plexi and a Torrent deck.
+"""Sim-Rig-Sidecar: 1530 sidecar with rear rack, plexi and an internal Torrent deck.
 
 Quick start::
 
@@ -7,10 +7,10 @@ Quick start::
         SIDECAR, check_sidecar, cut_list, build_sidecar_assembly, estimate_mass_kg,
     )
 
-    spec = SIDECAR                                  # 23 x 48.4 in, 27 in deck, 12U rack
-    print(cut_list(spec))                           # 1530 cut list (17 pieces)
-    report = check_sidecar(spec)                    # design-rule checks
-    model = build_sidecar_assembly(spec)            # sidecar + Torrent TG (world frame)
+    spec = SIDECAR                                  # 26 x 54.4 in footprint, 27 in tall, 12U rack
+    print(cut_list(spec))                           # 20-piece 1530 cut list
+    report = check_sidecar(spec)                    # 11 design-rule checks (13 with the sim-rig bodies)
+    model = build_sidecar_assembly(spec)            # sidecar + Torrent TG inside at the top (world frame)
 """
 from .fit import (
     FitCheck,
@@ -18,6 +18,8 @@ from .fit import (
     check_sidecar,
     estimate_mass_kg,
     sidecar_boxes_world,
+    slide_rail_bearing_mm,
+    slide_rail_bolt_overlap_mm,
 )
 from .frame import (
     cut_list,
@@ -56,6 +58,12 @@ from .plexi import (
     side_panel_holes,
 )
 from .profiles import mass_kg_per_m, profile_1530, section_1530
+from .slide_rails import (
+    build_slide_rail,
+    slide_rail_instances,
+    slide_rail_key,
+    slide_rail_section_pts,
+)
 from .torrent_mount import (
     TORRENT_FRAME,
     TORRENT_VARIANT,
@@ -85,6 +93,7 @@ __all__ = [
     "build_side_panel",
     "build_sidecar_assembly",
     "build_sidecar_frame_assembly",
+    "build_slide_rail",
     "build_unique_parts",
     "check_sidecar",
     "cut_list",
@@ -103,6 +112,11 @@ __all__ = [
     "sidecar_boxes_world",
     "sidecar_instances_local",
     "sidecar_instances_world",
+    "slide_rail_bearing_mm",
+    "slide_rail_bolt_overlap_mm",
+    "slide_rail_instances",
+    "slide_rail_key",
+    "slide_rail_section_pts",
     "torrent_bbox_world",
     "torrent_instances_world",
     "torrent_origin_world",

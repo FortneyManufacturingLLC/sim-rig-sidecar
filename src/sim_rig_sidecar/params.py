@@ -6,8 +6,11 @@ The sidecar is built from **15-series 1530** T-slot extrusion (1.5" x 3.0" =
 set into the top T-slot, **2" x 2" x 1/8" aluminium angle** for the provisional
 server shelf rails, **two 1/4" 6061-T6 tapped rack plate strips**, a 1/2"
 plywood PC base shelf and the Fractal Design Torrent TG **upright** (feet on).
-It parks to the left of the Fortney sim rig (``sim-rig`` @ b6874ac) with its
-full eRacing-Lab RS ULTIMATE Gen 2 motion setup at a 25 mm swept clearance.
+It parks to the left of the Fortney sim rig (``sim-rig`` @ a6bb4ee) with its
+full eRacing-Lab RS ULTIMATE Gen 2 motion setup (vendored from ``rs-ultimate``
+@ 2b93f1d, source identical to 7986ca1; 53 mechanical solids, all 7 actuators
+the same two-piece unit) at a 25 mm swept clearance at the default 752 x 1020
+mm actuator spacing.
 
 **v0.7 (22 in frame, 1/4" plexi top in the top slot, no side/front panels):**
 
@@ -60,8 +63,10 @@ full eRacing-Lab RS ULTIMATE Gen 2 motion setup at a 25 mm swept clearance.
   X 38.1..88.9 and 469.9..520.7.  One provisional pair with its top face at
   Z 120.65 (bottom of U1); bearing is 34.5 mm per side under a 450 mm
   chassis.  Add one pair per server U.
-* **Rig motion**: sidecar right face at X -350.5 = the rig's swept left
-  reach (-325.5) minus **25 mm**.
+* **Rig motion**: sidecar right face at X -353.0 = the rig's swept left
+  reach (-328.0) minus **25 mm** (at the default 752 x 1020 mm actuator
+  spacing; widening the viewer's spacing sliders moves the left actuators
+  further out toward the sidecar).
 
 Frames:
 
@@ -70,7 +75,8 @@ Frames:
   sit at Y -6.35..0) .. length = front face (pedal end), Z 0 = floor.
 * **World frame** = the ``sim-rig`` frame: X across (left negative), +Y
   toward the pedals, +Z up, origin at the rig's rear-left base-frame corner
-  (room floor = bottom of the RS ULTIMATE platform, world Z = -220).
+  (room floor = bottom of the RS ULTIMATE platform, world Z = -300: the rig
+  base frame is mounted at RS Z 300).
 """
 from __future__ import annotations
 
@@ -108,37 +114,40 @@ PLYWOOD_DENSITY_G_CM3 = 0.68
 PMMA_DENSITY_G_CM3 = 1.19
 
 # ---------------------------------------------------------------------------
-# Reference geometry measured from sim-rig @ b6874ac0ded6b571b43298ddff0aa73ee215d67a
-# (the live "Fortney Sim Rig" model with the RS ULTIMATE Gen 2 motion setup).
+# Reference geometry measured from sim-rig @ a6bb4eec93711cf86b8cb7c5cdb7de86e6be4c95
+# (the live "Fortney Sim Rig" model with the RS ULTIMATE Gen 2 motion setup,
+# vendored from rs-ultimate @ 2b93f1d / source identical to 7986ca1).
 # ---------------------------------------------------------------------------
-#: Bottom of the RS ULTIMATE bottom layer = the room floor (rig base frame at Z 0).
-RIG_FLOOR_Z_MM = -220.0
-#: Front uprights Y 1450..1530 (the pedal end = the front of the rig).
-RIG_FRONT_Y_MM = 1530.0
+#: Bottom of the RS ULTIMATE bottom layer = the room floor (rig base frame at RS Z 300,
+#: RS origin at sim-rig (290, 725, -300) = rs_ultimate.attach.TK_RACING_PRO_OFFSET_MM).
+RIG_FLOOR_Z_MM = -300.0
+#: Front uprights / rig front face at Y 1450 (the pedal end = the front of the rig).
+RIG_FRONT_Y_MM = 1450.0
 #: Static footprint of the RS ULTIMATE bottom layer, X -260..840, Y 30..1420.
 RIG_STATIC_PLATFORM_LEFT_X_MM = -260.0
 #: Leftmost chassis body at rest: left uprights X -40..0 (Z 0..1210).
 RIG_CHASSIS_LEFT_X_MM = -40.0
 #: Worst-case left reach of the whole rig over its actuator-feasible 6-DOF
-#: range, within the sidecar's Y/Z window: the left vertical actuator's
-#: cylinder at full roll (-11.43 deg) + yaw (-11.46 deg) + sway (-3.49 mm) +
-#: surge (-48.8 mm) reaches X = -325.47 mm.  Rounded up to -325.5 mm.
+#: range, within the sidecar's Y/Z window at the default 752 x 1020 mm spacing:
+#: the left front vertical actuator cylinder assembly (RS two-piece body) at
+#: full roll (-11.43 deg) + yaw (-11.45 deg) + sway (-3.53 mm) + surge
+#: (-48.8 mm) reaches X = -327.97 mm.  Rounded conservatively to -328.0 mm.
 #: Checked against the real rig geometry by ``motion.swept_envelope``.
-RIG_SWEPT_LEFT_X_MM = -325.5
-#: Left monitor arm beam bounding box (sim-rig @ b6874ac, 45 deg monitor array).
+RIG_SWEPT_LEFT_X_MM = -328.0
+#: Left monitor arm beam bounding box (sim-rig @ a6bb4ee, 45 deg monitor array).
 RIG_MONITOR_ARM_LEFT_X_MM = (-580.73, -142.32)
-RIG_MONITOR_ARM_Y_MM = (272.91, 711.32)
-RIG_MONITOR_ARM_Z_MM = (1020.0, 1100.0)
+RIG_MONITOR_ARM_Y_MM = (392.91, 831.32)
+RIG_MONITOR_ARM_Z_MM = (881.53, 961.53)
 #: Left VESA plate.
 RIG_LEFT_VESA_X_MM = (-358.49, -200.10)
-RIG_LEFT_VESA_Y_MM = (392.19, 550.59)
-RIG_LEFT_VESA_Z_MM = (950.0, 1170.0)
+RIG_LEFT_VESA_Y_MM = (512.19, 670.59)
+RIG_LEFT_VESA_Z_MM = (811.53, 1031.53)
 #: Left monitor pivot bolt.
 RIG_MONITOR_PIVOT_X_MM = (-229.64, -217.64)
-RIG_MONITOR_PIVOT_Y_MM = (624.0, 636.0)
-RIG_MONITOR_PIVOT_Z_MM = (970.0, 1066.0)
-#: Monitor shell underside (LG 27GP83B-B array).
-RIG_MONITOR_SHELL_Z_MM = (877.6, 1242.4)
+RIG_MONITOR_PIVOT_Y_MM = (744.0, 756.0)
+RIG_MONITOR_PIVOT_Z_MM = (831.53, 927.53)
+#: Monitor shell underside / top (LG 27GP83B-B array).
+RIG_MONITOR_SHELL_Z_MM = (739.13, 1103.93)
 
 #: Torrent TG (the reference model from fractal-torrent @ 39f40fe) envelope.
 TORRENT_WIDTH_MM = 242.0  # case width -> across the sidecar X when upright
@@ -506,30 +515,31 @@ class SidecarSpec:
     @property
     def world_right_face_x_mm(self) -> float:
         """World X of the sidecar's right face (frame outer face, toward the rig)."""
-        return self.rig_swept_left_x_mm - self.rig_motion_clearance_mm  # -350.5
+        return self.rig_swept_left_x_mm - self.rig_motion_clearance_mm  # -353.0
 
     @property
     def world_origin_mm(self) -> tuple[float, float, float]:
         """World position of the sidecar's local (0, 0, 0).
 
         The sidecar's right face sits ``rig_motion_clearance_mm`` left of the
-        rig's swept envelope over its full actuator-feasible motion range; its
-        front face is flush with the rig front uprights (Y 1530); it stands on
-        the room floor (the RS ULTIMATE bottom layer, Z = -220).
+        rig's swept envelope over its full actuator-feasible motion range at
+        the default actuator spacing; its front face is flush with the rig
+        front uprights (Y 1450); it stands on the room floor (the RS ULTIMATE
+        bottom layer, Z = -300).
         """
-        x_left = self.world_right_face_x_mm - self.width_mm  # -909.3
-        y_back = self.rig_front_y_mm - self.length_mm  # 148.24
+        x_left = self.world_right_face_x_mm - self.width_mm  # -911.8
+        y_back = self.rig_front_y_mm - self.length_mm  # 68.24
         return (x_left, y_back, self.rig_floor_z_mm)
 
     @property
     def static_clearance_to_platform_mm(self) -> float:
         """Rest gap from the sidecar right face to the static RS platform footprint."""
-        return RIG_STATIC_PLATFORM_LEFT_X_MM - self.world_right_face_x_mm  # 90.5
+        return RIG_STATIC_PLATFORM_LEFT_X_MM - self.world_right_face_x_mm  # 93.0
 
     @property
     def static_clearance_to_chassis_mm(self) -> float:
         """Rest gap from the sidecar right face to the rig's left uprights."""
-        return RIG_CHASSIS_LEFT_X_MM - self.world_right_face_x_mm  # 310.5
+        return RIG_CHASSIS_LEFT_X_MM - self.world_right_face_x_mm  # 313.0
 
 
 #: Default product: the sidecar as parked to the left of the rig.

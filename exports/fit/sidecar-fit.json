@@ -31,12 +31,12 @@
       "ok": true
     },
     {
-      "detail": "sidecar top at world Z = 465.8 mm on the room floor (-220); left monitor hardware starts at Z = 877.6 mm (VESA plate / monitor shell) and the arm underside at 1020 mm (sim-rig @ b6874ac): 411.8 / 554.2 mm above the sidecar top at rest; motion envelopes are covered by rig_motion_swept",
+      "detail": "sidecar top at world Z = 385.8 mm on the room floor (-300); left monitor hardware starts at Z = 739.13 mm (VESA plate / monitor shell) and the arm underside at 881.53 mm (sim-rig @ a6bb4ee): 353.3 / 495.7 mm above the sidecar top at rest; motion envelopes are covered by rig_motion_swept",
       "name": "monitor_clearance",
       "ok": true
     },
     {
-      "detail": "sidecar right face X = -350.50 mm, rig swept left reach X = -325.5 mm (full actuator-feasible 6-DOF range, sidecar Y/Z window): 25.0 mm motion clearance; at rest: 90.5 mm to the static RS platform footprint (X -260) and 310.5 mm to the rig's left uprights (X -40); floor Z = -220",
+      "detail": "sidecar right face X = -353.00 mm, rig swept left reach X = -328.0 mm (full actuator-feasible 6-DOF range, sidecar Y/Z window): 25.0 mm motion clearance; at rest: 93.0 mm to the static RS platform footprint (X -260) and 313.0 mm to the rig's left uprights (X -40); floor Z = -300",
       "name": "rig_motion_clearance",
       "ok": true
     },
@@ -71,7 +71,7 @@
       "ok": true
     },
     {
-      "detail": "sim-rig bodies: 143 solids (rig 101, upper 17, static 22, horizontal 3); envelope X -580.73..1160.73, Y -0..1530, Z -220..1242.4; room floor Z = -220; static RS platform footprint X -260..840; left uprights X -40; left monitor arm X -580.73..-142.32 Z 1020..1100; monitor shells Z 877.6..1242.4",
+      "detail": "sim-rig bodies: 143 solids (rig 98, upper 17, static 22, horizontal 6); envelope X -580.73..1160.73, Y -0..1450, Z -300..1210.0; room floor Z = -300; static RS platform footprint X -260..840; left uprights X -40; left monitor arm X -580.73..-142.32 Z 882..962; monitor shells Z 739.1..1103.9",
       "name": "rig_reference",
       "ok": true
     },
@@ -81,7 +81,7 @@
       "ok": true
     },
     {
-      "detail": "full actuator-feasible 6-DOF sweep (143 bodies, window Y 141.9..1530.0, Z -220..465.8): leftmost reach X = -325.25 mm - rs-vertical-actuator-front-left at heave -0.00, pitch -0.00 deg, roll -11.43 deg, surge -48.80, sway -3.53, yaw -11.45 deg; sidecar right face X = -350.50: swept clearance 25.25 mm (reference RIG_SWEPT_LEFT_X_MM -325.5 mm); static platform reach -260.0 mm, upper-layer reach -290.37 mm",
+      "detail": "full actuator-feasible 6-DOF sweep (143 bodies, window Y 61.9..1450.0, Z -300..385.8): leftmost reach X = -327.97 mm - rs-vertical-actuator-front-left-body at heave -0.00, pitch -0.00 deg, roll -11.43 deg, surge -48.80, sway -3.53, yaw -11.45 deg; sidecar right face X = -353.00: swept clearance 25.03 mm (reference RIG_SWEPT_LEFT_X_MM -328.0 mm); static platform reach -260.0 mm, upper-layer reach -290.37 mm",
       "name": "rig_motion_swept",
       "ok": true
     }
@@ -94,10 +94,10 @@
   },
   "dimensions_mm": {
     "clearance_to_arm": [
-      554.2
+      495.73
     ],
     "clearance_to_monitor_hardware": [
-      411.8
+      353.33
     ],
     "front_opening": [
       482.6,
@@ -161,7 +161,7 @@
       25.0
     ],
     "rig_swept_left_x": [
-      -325.5
+      -328.0
     ],
     "sidecar_frame": [
       558.8,
@@ -174,10 +174,10 @@
       685.8
     ],
     "static_clearance_to_chassis": [
-      310.5
+      313.0
     ],
     "static_clearance_to_platform": [
-      90.5
+      93.0
     ],
     "top_panel_centre_z": [
       666.75
@@ -204,25 +204,25 @@
     ],
     "torrent_world": [
       [
-        -640.6,
-        909.8,
-        -131.1
+        -643.1,
+        829.8,
+        -211.1
       ],
       [
-        -398.6,
-        1453.8,
-        398.9
+        -401.1,
+        1373.8,
+        318.9
       ]
     ],
     "world_max": [
-      -350.5,
-      1530.0,
-      465.8
+      -353.0,
+      1450.0,
+      385.8
     ],
     "world_min": [
-      -909.3,
-      141.89,
-      -220.0
+      -911.8,
+      61.89,
+      -300.0
     ]
   },
   "mass_estimate_kg": {

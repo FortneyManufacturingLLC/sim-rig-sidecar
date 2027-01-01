@@ -248,18 +248,18 @@ def test_pc_base_shelf_geometry():
 def test_world_placement_beside_the_moving_rig():
     s = SIDECAR
     ox, oy, oz = s.world_origin_mm
-    assert (ox, oy, oz) == pytest.approx((-909.3, 148.24, -220.0))  # on the room floor
-    # right frame face clears the rig's swept left reach (-325.5) by 25 mm (no side plexi in v0.7)
-    assert ox + s.width_mm == pytest.approx(-350.5)
-    assert s.world_right_face_x_mm == pytest.approx(-350.5)
+    assert (ox, oy, oz) == pytest.approx((-911.8, 68.24, -300.0))  # on the room floor
+    # right frame face clears the rig's swept left reach (-328.0) by 25 mm (no side plexi in v0.7)
+    assert ox + s.width_mm == pytest.approx(-353.0)
+    assert s.world_right_face_x_mm == pytest.approx(-353.0)
     assert s.rig_swept_left_x_mm - (ox + s.width_mm) == pytest.approx(25.0)
-    # at rest: 90.5 mm to the static RS platform footprint (-260), 310.5 mm to the uprights (-40)
-    assert (-260.0) - (-350.5) == pytest.approx(s.static_clearance_to_platform_mm) == pytest.approx(90.5)
-    assert (-40.0) - (-350.5) == pytest.approx(s.static_clearance_to_chassis_mm) == pytest.approx(310.5)
+    # at rest: 93.0 mm to the static RS platform footprint (-260), 313.0 mm to the uprights (-40)
+    assert (-260.0) - (-353.0) == pytest.approx(s.static_clearance_to_platform_mm) == pytest.approx(93.0)
+    assert (-40.0) - (-353.0) == pytest.approx(s.static_clearance_to_chassis_mm) == pytest.approx(313.0)
     # front face (pedal end) flush with the rig's front uprights; strips stick out 6.35 mm at the rear
-    assert oy + s.length_mm == pytest.approx(1530.0)
+    assert oy + s.length_mm == pytest.approx(1450.0)
     assert oz == pytest.approx(RIG_FLOOR_Z_MM)
-    assert oy - s.rack_plate_mm == pytest.approx(141.89)
+    assert oy - s.rack_plate_mm == pytest.approx(61.89)
 
 
 def test_1530_profile_is_one_solid_with_six_slots():
@@ -346,33 +346,33 @@ def test_frame_assembly_envelope():
 def test_torrent_upright_geometry(world_instances):
     s = SIDECAR
     # case frame origin: PC right face, front face, feet underside (world)
-    assert torrent_origin_world(s) == pytest.approx((-398.6, 1453.8, -131.1), abs=TOL)
+    assert torrent_origin_world(s) == pytest.approx((-401.1, 1373.8, -211.1), abs=TOL)
     (lo, hi) = torrent_bbox_world(s)
-    assert lo == pytest.approx((-640.6, 909.8, -131.1), abs=TOL)
-    assert hi == pytest.approx((-398.6, 1453.8, 398.9), abs=TOL)
+    assert lo == pytest.approx((-643.1, 829.8, -211.1), abs=TOL)
+    assert hi == pytest.approx((-401.1, 1373.8, 318.9), abs=TOL)
     assert hi[0] - lo[0] == pytest.approx(TORRENT_WIDTH_MM)  # 242 across X
     assert hi[1] - lo[1] == pytest.approx(TORRENT_DEPTH_MM)  # 544 along Y
     assert hi[2] - lo[2] == pytest.approx(TORRENT_HEIGHT_MM)  # 530 tall, feet on
     # actual Torrent bodies fit that bbox exactly
     tor = [i.body.bounding_box() for i in world_instances if i.group.startswith("torrent_")]
-    assert min(b.min.X for b in tor) == pytest.approx(-640.6, abs=TOL)
-    assert max(b.max.X for b in tor) == pytest.approx(-398.6, abs=TOL)
-    assert min(b.min.Y for b in tor) == pytest.approx(909.8, abs=TOL)
-    assert max(b.max.Y for b in tor) == pytest.approx(1453.8, abs=TOL)
-    assert min(b.min.Z for b in tor) == pytest.approx(-131.1, abs=TOL)
-    assert max(b.max.Z for b in tor) == pytest.approx(398.9, abs=TOL)
+    assert min(b.min.X for b in tor) == pytest.approx(-643.1, abs=TOL)
+    assert max(b.max.X for b in tor) == pytest.approx(-401.1, abs=TOL)
+    assert min(b.min.Y for b in tor) == pytest.approx(829.8, abs=TOL)
+    assert max(b.max.Y for b in tor) == pytest.approx(1373.8, abs=TOL)
+    assert min(b.min.Z for b in tor) == pytest.approx(-211.1, abs=TOL)
+    assert max(b.max.Z for b in tor) == pytest.approx(318.9, abs=TOL)
     # the case front grille is at the front (+Y); the rear panel faces -Y toward the rack bay
     grille = _inst(world_instances, "torrent-front-grille").body.bounding_box()
-    assert grille.max.Y == pytest.approx(1453.8, abs=TOL)
+    assert grille.max.Y == pytest.approx(1373.8, abs=TOL)
     rear = _inst(world_instances, "torrent-chassis-rear-panel").body.bounding_box()
-    assert rear.min.Y == pytest.approx(909.8, abs=TOL)
-    # top lid / I-O up: the top I/O module sits at the top of the case (world Z 398.9)
+    assert rear.min.Y == pytest.approx(829.8, abs=TOL)
+    # top lid / I-O up: the top I/O module sits at the top of the case (world Z 318.9)
     io = _inst(world_instances, "torrent-io-module").body.bounding_box()
-    assert io.max.Z == pytest.approx(398.9, abs=TOL)
-    # the 4 feet are installed (bottom at the base shelf, world Z -131.1)
+    assert io.max.Z == pytest.approx(318.9, abs=TOL)
+    # the 4 feet are installed (bottom at the base shelf, world Z -211.1)
     feet = [i for i in world_instances if i.part_key == "foot"]
     assert len(feet) == 4
-    assert all(f.body.bounding_box().min.Z == pytest.approx(-131.1, abs=TOL) for f in feet)
+    assert all(f.body.bounding_box().min.Z == pytest.approx(-211.1, abs=TOL) for f in feet)
 
 
 def test_torrent_instances_groups_and_glass(world_instances):
@@ -390,14 +390,14 @@ def test_torrent_instances_groups_and_glass(world_instances):
     glass = [i for i in world_instances if i.group == "torrent_glass"]
     assert all(i.part_key == "glass-panel" for i in glass)
     xs = sorted((round(i.body.bounding_box().min.X, 3), round(i.body.bounding_box().max.X, 3)) for i in glass)
-    # the two glass side panels: right side (case left panel) at world X -402.6..-398.6 (open right side),
-    # left side (case right panel) at world X -640.6..-636.6
-    assert xs[0] == pytest.approx((-640.6, -636.6), abs=TOL)
-    assert xs[1] == pytest.approx((-402.6, -398.6), abs=TOL)
+    # the two glass side panels: right side (case left panel) at world X -405.1..-401.1 (open right side),
+    # left side (case right panel) at world X -643.1..-639.1
+    assert xs[0] == pytest.approx((-643.1, -639.1), abs=TOL)
+    assert xs[1] == pytest.approx((-405.1, -401.1), abs=TOL)
 
 
 def test_world_assembly_envelope(world_instances):
     asm = Compound(children=[i.body for i in world_instances], label="sim-rig-sidecar")
     bb = asm.bounding_box()
-    assert (bb.min.X, bb.min.Y, bb.min.Z) == pytest.approx((-909.3, 141.89, -220.0), abs=TOL)
-    assert (bb.max.X, bb.max.Y, bb.max.Z) == pytest.approx((-350.5, 1530.0, 465.8), abs=TOL)
+    assert (bb.min.X, bb.min.Y, bb.min.Z) == pytest.approx((-911.8, 61.89, -300.0), abs=TOL)
+    assert (bb.max.X, bb.max.Y, bb.max.Z) == pytest.approx((-353.0, 1450.0, 385.8), abs=TOL)

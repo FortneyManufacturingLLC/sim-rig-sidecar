@@ -17,8 +17,9 @@
 * the 1/4" clear plexiglass top panel set into the top T-slot, its mid-plane
   0.75" below the top of the frame (no side/front plexi panels in this revision);
 * the sidecar standing on the same room floor as the RS ULTIMATE platform
-  (world Z = -220) and clearing the static rig and the rig's **swept envelope
-  over the full actuator-feasible 6-DOF motion range** by 25 mm.
+  (world Z = -300) and clearing the static rig and the rig's **swept envelope
+  over the full actuator-feasible 6-DOF motion range** by 25 mm at the default
+  752 x 1020 mm actuator spacing.
 """
 from __future__ import annotations
 
@@ -300,16 +301,16 @@ def _rig_reference_checks(spec: SidecarSpec, rig_bodies, checks: list[FitCheck])
 
     constants_ok = (
         len(boxes) == 143
-        and groups.get("rig") == 101
+        and groups.get("rig") == 98
         and groups.get("upper") == 17
         and groups.get("static") == 22
-        and groups.get("horizontal") == 3
+        and groups.get("horizontal") == 6
         and near(rig_lo[0], -580.73)
         and near(rig_hi[0], 1160.73)
         and near(rig_lo[1], 0.0)
-        and near(rig_hi[1], 1530.0)
+        and near(rig_hi[1], 1450.0)
         and near(rig_lo[2], RIG_FLOOR_Z_MM)
-        and near(rig_hi[2], 1242.4)
+        and near(rig_hi[2], 1210.0)
         and near(arm_lo[0], RIG_MONITOR_ARM_LEFT_X_MM[0])
         and near(arm_hi[0], RIG_MONITOR_ARM_LEFT_X_MM[1])
         and near(arm_lo[1], RIG_MONITOR_ARM_Y_MM[0])
@@ -647,9 +648,9 @@ def check_sidecar(
         FitCheck(
             "monitor_clearance",
             monitor_clr >= MIN_MONITOR_ARM_CLEARANCE_MM and arm_clr >= MIN_MONITOR_ARM_CLEARANCE_MM,
-            f"sidecar top at world Z = {sidecar_top_world:g} mm on the room floor (-220); left monitor "
+            f"sidecar top at world Z = {sidecar_top_world:g} mm on the room floor ({RIG_FLOOR_Z_MM:g}); left monitor "
             f"hardware starts at Z = {monitor_lowest_static:g} mm (VESA plate / monitor shell) and the arm "
-            f"underside at {RIG_MONITOR_ARM_Z_MM[0]:g} mm (sim-rig @ b6874ac): {monitor_clr:.1f} / "
+            f"underside at {RIG_MONITOR_ARM_Z_MM[0]:g} mm (sim-rig @ a6bb4ee): {monitor_clr:.1f} / "
             f"{arm_clr:.1f} mm above the sidecar top at rest; motion envelopes are covered by rig_motion_swept",
         ),
         FitCheck(
@@ -658,8 +659,8 @@ def check_sidecar(
             and abs(spec.rig_motion_clearance_mm - 25.0) < 1e-9
             and abs(world_right - (spec.rig_swept_left_x_mm - spec.rig_motion_clearance_mm)) < 1e-9
             and abs(spec.world_origin_mm[2] - RIG_FLOOR_Z_MM) < 1e-9
-            and abs(spec.static_clearance_to_platform_mm - 90.5) < 0.01
-            and abs(spec.static_clearance_to_chassis_mm - 310.5) < 0.01,
+            and abs(spec.static_clearance_to_platform_mm - 93.0) < 0.01
+            and abs(spec.static_clearance_to_chassis_mm - 313.0) < 0.01,
             f"sidecar right face X = {world_right:.2f} mm, rig swept left reach X = "
             f"{spec.rig_swept_left_x_mm:.1f} mm (full actuator-feasible 6-DOF range, sidecar Y/Z window): "
             f"{swept_gap:.1f} mm motion clearance; at rest: {spec.static_clearance_to_platform_mm:.1f} mm to "

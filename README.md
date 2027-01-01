@@ -73,17 +73,18 @@ monitors) and holds the electronics that should not vibrate on the rig.
   28.8 mm above** (top at Z 618.9 under the top front horizontal at
   Z 647.7), riding on its base-shelf tongue.
 - **Placed against the full rig motion** - stands on the same room floor as
-  the RS ULTIMATE platform (world Z = -220 mm) and clears the rig's swept
+  the RS ULTIMATE platform (world Z = -300 mm) and clears the rig's swept
   envelope over its **actuator-feasible 6-DOF range by 25 mm** (swept left
-  reach X = -325.5 mm, sidecar right face X = -350.5 mm; 90.5 mm to the
-  static RS platform footprint and 310.5 mm to the rig's left uprights at
-  rest).
+  reach X = -328.0 mm, sidecar right face X = -353.0 mm; 93.0 mm to the
+  static RS platform footprint and 313.0 mm to the rig's left uprights at
+  rest; the clearance is sized at the default 752 x 1020 mm actuator spacing).
 
 Everything is parametric Python on [`fortney-cad`](https://github.com/FortneyManufacturingLLC/fortney-cad).
-The full sim rig is pulled in at a pinned commit (`sim-rig` @ b6874ac: 85 rig
-bodies + 42 RS ULTIMATE bottom-assembly solids + 4 vertical actuators + 12
+The full sim rig is pulled in at a pinned commit (`sim-rig` @ a6bb4ee: 44 rig
+bodies + 53 RS ULTIMATE Gen 2 solids (all 7 actuators the same two-piece RS
+unit, vendored from `rs-ultimate` @ 2b93f1d / source identical to 7986ca1) + 46
 monitor solids = 143 solids) as a viewer reference and for real clearance
-checks; the 6-DOF kinematics mirror `rs-ultimate` @ b7fad8a (`tools/motion.js`);
+checks; the 6-DOF kinematics mirror `rs-ultimate` @ 7986ca1 (`tools/motion.js`);
 the Torrent comes from the pinned
 [`fractal-torrent`](https://github.com/FortneyManufacturingLLC/fractal-torrent)
 model (TG variant, @ 39f40fe), **upright with its four feet on**.
@@ -151,7 +152,7 @@ estimate_mass_kg(spec)               # 54.65 + 1.26 + 1.23 + 4.65 + 2.94 + 11.10
 
 World frame = the `sim-rig` frame: **X** across (left = negative), **+Y
 toward the pedals = front**, **+Z** up, origin at the rig's rear-left base
-frame corner; the room floor is **Z = -220 mm**. Sidecar local frame: X
+frame corner; the room floor is **Z = -300 mm**. Sidecar local frame: X
 0..width (0 = outer/left face), Y 0 = back face of the 1530 frame (the
 1/4" rack plate strips sit at Y -6.35..0), Y = length = front face, Z 0 floor.
 
@@ -161,13 +162,13 @@ frame corner; the room floor is **Z = -220 mm**. Sidecar local frame: X
 | Clear width between the uprights | **482.6** | 19.0 |
 | With the rear rack strips (no side/front panels) | 558.8 x 1388.11 x 685.8 (Y -6.35..1381.76 local) | 22.0 x 54.65 x 27.0 |
 | With the upright Torrent (PC top 618.9 local) | same | same |
-| World placement (frame) | X -909.3..-350.5, Y 148.24..1530.0, Z -220.0..465.8 | - |
-| World placement (with rack strips) | X -909.3..-350.5, Y 141.89..1530.0, Z -220.0..465.8 | - |
-| Torrent world box (upright, feet on) | X -640.6..-398.6, Y 909.8..1453.8, Z -131.1..398.9 | - |
-| Rig swept left reach (full 6-DOF motion) | -325.5 | - |
+| World placement (frame) | X -911.8..-353.0, Y 68.24..1450.0, Z -300.0..385.8 | - |
+| World placement (with rack strips) | X -911.8..-353.0, Y 61.89..1450.0, Z -300.0..385.8 | - |
+| Torrent world box (upright, feet on) | X -643.1..-401.1, Y 829.8..1373.8, Z -211.1..318.9 | - |
+| Rig swept left reach (full 6-DOF motion) | -328.0 | - |
 | Motion clearance (swept envelope to sidecar right face) | **25.0** | 0.98 |
-| Rest gap to the static RS platform footprint (X -260) | 90.5 | 3.56 |
-| Rest gap to the rig's left uprights (X -40) | 310.5 | 12.22 |
+| Rest gap to the static RS platform footprint (X -260) | 93.0 | 3.66 |
+| Rest gap to the rig's left uprights (X -40) | 313.0 | 12.32 |
 
 ## 1530 cut list (raw silver, 14 pieces, 10,657.84 mm, ~54.7 kg)
 
@@ -244,18 +245,19 @@ Surge actuator (100 mm working stroke -> +/-50 mm). The pose domain is the
 exact actuator-feasible set of all seven strokes (`pose_feasible`).
 
 `motion.swept_envelope` sweeps the actual rig geometry (body vertices) over
-that domain inside the sidecar's Y/Z window (Y 141.89..1530.0, Z -220..465.8):
+that domain inside the sidecar's Y/Z window (Y 61.89..1450.0, Z -300..385.8), at the
+default 752 x 1020 mm actuator spacing:
 
 | Item | Value |
 |---|---|
-| Worst-case left reach | **X = -325.47 mm** (check with body vertices: -325.25 mm; reference constant `RIG_SWEPT_LEFT_X_MM` = -325.5 mm) |
-| Driven by | Left vertical actuator cylinder, top-left corner (-123.7, 184.6, 532) mm |
-| At pose | heave 0.00, pitch 0.00, roll **-11.43 deg**, surge **-48.80 mm**, sway **-3.49 mm**, yaw **-11.46 deg** (all 7 strokes inside limits) |
-| Upper-layer reach (sway/yaw only) | X = -290.42 mm (upper layer D-beam corner) |
+| Worst-case left reach | **X = -327.97 mm** (vertex sweep; reference constant `RIG_SWEPT_LEFT_X_MM` = -328.0 mm) |
+| Driven by | Left front vertical actuator cylinder assembly (two-piece RS body), point (-124.0, 187.0, 466.0) mm |
+| At pose | heave 0.00, pitch 0.00, roll **-11.43 deg**, surge **-48.80 mm**, sway **-3.53 mm**, yaw **-11.45 deg** (all 7 strokes inside limits) |
+| Upper-layer reach (sway/yaw only) | X = -290.37 mm (upper layer D-beam corner) |
 | Static RS platform footprint | X = -260.0 mm |
-| Sidecar right face | X = **-350.5 mm** -> **25.0 mm clearance** to the swept envelope |
-| Rest gaps | 90.5 mm to the RS platform footprint, 310.5 mm to the rig's left uprights |
-| Monitors | sit above the sidecar: at rest the left monitor hardware starts at Z 877.6 mm (shells) / 950 mm (VESA) / 1020 mm (arm) = 411.8 / 484.2 / 554.2 mm above the sidecar top (world Z 465.8) |
+| Sidecar right face | X = **-353.0 mm** -> **25.0 mm clearance** to the swept envelope |
+| Rest gaps | 93.0 mm to the RS platform footprint, 313.0 mm to the rig's left uprights |
+| Monitors | sit above the sidecar: at rest the left monitor hardware starts at Z 739.13 mm (shells) / 811.53 mm (VESA) / 881.53 mm (arm) = 353.33 / 425.73 / 495.73 mm above the sidecar top (world Z 385.8) |
 
 ## Fit checks
 

@@ -253,4 +253,4 @@ def test_exports_exist():
     assert metrics["sidecar"]["size_mm"] == pytest.approx([558.8, 1388.11, 685.8])
     assert metrics["mass_estimate_kg"]["torrent_kg"] == pytest.approx(11.1)
     assert metrics["mass_estimate_kg"]["total_kg"] == pytest.approx(75.83, abs=0.5)
-    assert metrics["torrent_origin_world_mm"] == pytest.approx([-398.6, 1453.8, -131.1], abs=0.01)
+    assert metrics["torrent_origin_world_mm"] == pytest.approx([-401.1, 1373.8, -211.1], abs=0.01)

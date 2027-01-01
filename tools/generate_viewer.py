@@ -7,8 +7,9 @@ Run from the repository root::
     python ../hardware-viewer/tools/build_viewer.py viewer.json
 
 Writes ``models/sim-rig-sidecar.glb`` (8 nodes: the full ``sim_rig`` reference
-- 85 rig CAD bodies + 42 RS ULTIMATE bottom-assembly solids + 4 RS vertical
-actuators + 12 monitor solids - then ``sidecar_frame``, ``rack_plate``,
+- 44 rig CAD bodies + 53 RS ULTIMATE Gen 2 solids (all 7 actuators the same
+two-piece RS unit) + 46 monitor solids = 143 solids, from sim-rig @ a6bb4ee -
+then ``sidecar_frame``, ``rack_plate``,
 ``shelf_rails``, ``top_panel``, ``base_shelf``, ``torrent_body``,
 ``torrent_glass``) and ``viewer.json``. The manifest's ``build.outputs`` point
 the shared hardware-viewer builder at ``docs/index.html`` and
@@ -74,7 +75,7 @@ EXPLODE: dict[str, float] = {
 NODE_CONTROLS: dict[str, tuple[str, str]] = {
     "sim_rig": (
         "Reference",
-        "Fortney sim rig + RS ULTIMATE Gen 2 motion platform + 3 monitors (sim-rig @ b6874ac, 143 solids)",
+        "Fortney sim rig + RS ULTIMATE Gen 2 motion platform (53 solids, 7 identical two-piece actuators) + monitors (sim-rig @ a6bb4ee, 143 solids)",
     ),
     "sidecar_frame": (
         "Sidecar",
@@ -355,8 +356,9 @@ def _manifest() -> dict:
                 "panels yet. It slides straight out the open front (482.6 x 609.6 mm opening). The 1530 frame is "
                 "<strong>14 cuts: 4 x 48.4 in, 4 x 22.0 in, 4 x 24.0 in, 2 x 21.0 in mid uprights</strong>; height "
                 "stays 27 in. Sidecar stands on the same floor as the rig's <strong>RS ULTIMATE Gen 2 motion "
-                "platform</strong> (220 mm below the rig base frame) and clears the rig's swept envelope over its "
-                "full actuator-feasible 6-DOF range by <strong>25 mm</strong>. <strong>Concept only, not for "
+                "platform</strong> (300 mm below the rig base frame: base frame mounted at RS Z 300) and clears the "
+                "rig's swept envelope over its full actuator-feasible 6-DOF range at the default 752 x 1020 mm "
+                "actuator spacing by <strong>25 mm</strong>. <strong>Concept only, not for "
                 "fabrication.</strong>"
             ),
             "specs": [
@@ -378,9 +380,11 @@ def _manifest() -> dict:
             "mark_html": "FortneyMFG <span class=\"sep\">/</span> Sim-Rig Sidecar",
             "note_html": (
                 "<strong>Working concept &mdash; not for fabrication.</strong> Sidecar parks to the left of the "
-                "full Fortney sim rig (reference: <code>sim-rig</code> @ b6874ac: 85 rig bodies + RS ULTIMATE "
-                "Gen 2 bottom assembly and 4 vertical actuators + 3 LG 27GP83B-B monitors; motion kinematics "
-                "mirroring <code>rs-ultimate</code> @ b7fad8a; Torrent TG: <code>fractal-torrent</code> @ 39f40fe, "
+                "full Fortney sim rig (reference: <code>sim-rig</code> @ a6bb4ee: 44 rig bodies + 53 RS ULTIMATE "
+                "Gen 2 solids (vendored from <code>rs-ultimate</code> @ 2b93f1d, source identical to 7986ca1: all 7 "
+                "actuators the same two-piece RS unit, RS origin at (290, 725, -300)) + 46 monitor solids; motion "
+                "kinematics mirroring <code>rs-ultimate</code> @ 7986ca1 at the default 752 x 1020 mm actuator spacing; "
+                "Torrent TG: <code>fractal-torrent</code> @ 39f40fe, "
                 "upright with its feet on). The 1530 profile is a simplified section; the 1/4 in clear plexiglass "
                 "top panel is shown seated 6.35 mm into the upper T-slot (slot mouth ~7.6 mm); the 1/4 in tapped "
                 "rack plate strips (10-32 UNF), the 2 x 2 x 1/8 in angle shelf rails and the 1/2 in plywood PC base "

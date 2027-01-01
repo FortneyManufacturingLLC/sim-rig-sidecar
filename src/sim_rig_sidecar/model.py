@@ -3,7 +3,7 @@
 
 Everything is placed in the **world frame** of the sim rig (X across, +Y
 toward the pedals = front, +Z up, origin at the rig's rear-left base-frame
-corner, room floor at Z = -220), so the sidecar bodies, the upright Torrent
+corner, room floor at Z = -300), so the sidecar bodies, the upright Torrent
 and the full ``sim-rig`` reference (rig + RS ULTIMATE motion platform +
 monitors) can be dropped into the same scene.
 """

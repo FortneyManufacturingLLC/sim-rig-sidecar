@@ -59,11 +59,11 @@ def test_report_numbers():
     dims = report["dimensions_mm"]
     assert dims["sidecar_frame"] == pytest.approx([558.8, 1381.76, 685.8])
     assert dims["sidecar_overall"] == pytest.approx([558.8, 1388.11, 685.8])
-    assert dims["world_min"] == pytest.approx([-909.3, 141.89, -220.0])  # left face / rack strip / floor
-    assert dims["world_max"] == pytest.approx([-350.5, 1530.0, 465.8])
+    assert dims["world_min"] == pytest.approx([-911.8, 61.89, -300.0])  # left face / rack strip / floor
+    assert dims["world_max"] == pytest.approx([-353.0, 1450.0, 385.8])
     assert dims["inner_width"] == pytest.approx([482.6])
-    assert dims["torrent_world"][0] == pytest.approx([-640.6, 909.8, -131.1])
-    assert dims["torrent_world"][1] == pytest.approx([-398.6, 1453.8, 398.9])  # upright, feet on
+    assert dims["torrent_world"][0] == pytest.approx([-643.1, 829.8, -211.1])
+    assert dims["torrent_world"][1] == pytest.approx([-401.1, 1373.8, 318.9])  # upright, feet on
     assert dims["pc_top_z"] == pytest.approx([618.9])
     assert dims["pc_top_clearance"] == pytest.approx([28.8])
     assert dims["pc_top_panel_clearance"] == pytest.approx([44.675])
@@ -87,12 +87,12 @@ def test_report_numbers():
     assert dims["top_panel_engagement"] == pytest.approx([6.35])
     assert dims["pc_base_z"] == pytest.approx([76.2, 88.9])
     assert dims["pc_base_size"] == pytest.approx([558.8, 620.2, 12.7])
-    assert dims["rig_swept_left_x"] == pytest.approx([-325.5])
+    assert dims["rig_swept_left_x"] == pytest.approx([-328.0])
     assert dims["rig_motion_clearance"] == pytest.approx([25.0])
-    assert dims["static_clearance_to_platform"] == pytest.approx([90.5])
-    assert dims["static_clearance_to_chassis"] == pytest.approx([310.5])
-    assert dims["clearance_to_arm"] == pytest.approx([554.2])  # 1020 - 465.8
-    assert dims["clearance_to_monitor_hardware"] == pytest.approx([411.8])  # 877.6 - 465.8
+    assert dims["static_clearance_to_platform"] == pytest.approx([93.0])
+    assert dims["static_clearance_to_chassis"] == pytest.approx([313.0])
+    assert dims["clearance_to_arm"] == pytest.approx([495.73], abs=0.02)  # 881.53 arm - 385.8 sidecar top
+    assert dims["clearance_to_monitor_hardware"] == pytest.approx([353.33], abs=0.02)  # 739.13 shell - 385.8
     assert report["cut_list"] == {"1229.36": 4, "533.4": 2, "558.8": 4, "609.6": 4}
     rack = report["rack"]
     assert rack["units"] == 8
@@ -130,20 +130,20 @@ def test_rig_clearance_checks_pass_against_the_real_sim_rig(rig_bodies):
     ]
     ref = report.checks[-3]
     swept = report.checks[-1]
-    assert "sim-rig bodies: 143 solids (rig 101, upper 17, static 22, horizontal 3)" in ref.detail
-    assert "left monitor arm X -580.73..-142.32 Z 1020..1100" in ref.detail
-    assert "room floor Z = -220" in ref.detail
+    assert "sim-rig bodies: 143 solids (rig 98, upper 17, static 22, horizontal 6)" in ref.detail
+    assert "left monitor arm X -580.73..-142.32 Z 882..962" in ref.detail
+    assert "room floor Z = -300" in ref.detail
     assert len(rig_bodies) == 143
-    # swept envelope: leftmost reach ~-325.25 mm (vertex check) vs reference -325.5 mm
-    assert "leftmost reach X = -325." in swept.detail
-    assert "rs-vertical-actuator-front-left" in swept.detail
-    assert "swept clearance 25." in swept.detail
-    assert RIG_FLOOR_Z_MM == pytest.approx(-220.0)
-    assert RIG_SWEPT_LEFT_X_MM == pytest.approx(-325.5)
+    # swept envelope: leftmost reach ~-327.97 mm (vertex check) vs reference -328.0 mm
+    assert "leftmost reach X = -327.9" in swept.detail
+    assert "rs-vertical-actuator-front-left-body" in swept.detail
+    assert "swept clearance 25.0" in swept.detail
+    assert RIG_FLOOR_Z_MM == pytest.approx(-300.0)
+    assert RIG_SWEPT_LEFT_X_MM == pytest.approx(-328.0)
     assert RIG_STATIC_PLATFORM_LEFT_X_MM == pytest.approx(-260.0)
     assert RIG_CHASSIS_LEFT_X_MM == pytest.approx(-40.0)
-    assert RIG_FRONT_Y_MM == pytest.approx(1530.0)
-    assert RIG_MONITOR_ARM_Z_MM[0] == pytest.approx(1020.0)
+    assert RIG_FRONT_Y_MM == pytest.approx(1450.0)
+    assert RIG_MONITOR_ARM_Z_MM[0] == pytest.approx(881.53, abs=0.01)
 
 
 def test_layout_boxes_cover_every_part():
@@ -161,14 +161,14 @@ def test_layout_boxes_cover_every_part():
     assert not any("plexi-panel" in n for n in names)  # no side/front panels in v0.7
     assert len(boxes) == 22  # 14 frame + 2 strips + 2 shelf rails + 1 top panel + 2 base + PC
     for name, lo, hi in boxes:
-        assert hi[2] <= 465.8 + 1e-6
-        assert lo[2] >= -220.0 - 1e-6
+        assert hi[2] <= 385.8 + 1e-6
+        assert lo[2] >= -300.0 - 1e-6
 
 
 def test_plate_shelf_top_and_base_boxes():
     boxes = {b[0]: (b[1], b[2]) for b in sidecar_boxes_world(SIDECAR)}
     ox, oy, oz = SIDECAR.world_origin_mm
-    assert (ox, oy, oz) == pytest.approx((-909.3, 148.24, -220.0))
+    assert (ox, oy, oz) == pytest.approx((-911.8, 68.24, -300.0))
     plate_l = boxes["rack-plate-left"]
     assert plate_l[0] == pytest.approx((ox + 0.0, oy - 6.35, oz + 0.0))
     assert plate_l[1] == pytest.approx((ox + 54.4, oy, oz + 685.8))

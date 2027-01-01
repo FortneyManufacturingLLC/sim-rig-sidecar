@@ -113,6 +113,7 @@ def test_rig_and_upper_point_transforms():
 def test_swept_envelope_is_consistent_with_the_placement_constant():
     from sim_rig_sidecar.params import RIG_SWEPT_LEFT_X_MM, SIDECAR
 
-    # the reference constant is rounded conservatively (more negative) from the accurate sweep (-325.47 mm)
-    assert RIG_SWEPT_LEFT_X_MM == pytest.approx(-325.5)
+    # the reference constant is rounded conservatively (more negative) from the accurate sweep (-327.97 mm)
+    assert PIVOT_MM[2] == pytest.approx(-100.0)  # RS Z 200 + offset -300 (rounded base frame at RS Z 300)
+    assert RIG_SWEPT_LEFT_X_MM == pytest.approx(-328.0)
     assert SIDECAR.world_right_face_x_mm == pytest.approx(RIG_SWEPT_LEFT_X_MM - 25.0)

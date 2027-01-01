@@ -9,16 +9,18 @@ strips** (#10 / 10-32 UNF, no cage nuts), cheap **2" x 2" x 1/8" aluminium
 angle shelf rails** carry each server, and a **1/4" clear plexiglass top
 panel** is set into the top T-slot with its mid-plane 0.75" below the frame
 top.  No side or lower front panels are modelled in this revision.  It parks
-to the left of the Fortney sim rig (`sim-rig` @ b6874ac, with the eRacing-Lab
+to the left of the Fortney sim rig (`sim-rig` @ a6bb4ee, with the eRacing-Lab
 RS ULTIMATE Gen 2 motion platform and 3-monitor array).
 
 Units: millimetres (inch source values in brackets). World frame = the
 `sim-rig` frame: **X** across (negative = left of the rig), **+Y toward the
 pedals = front**, **+Z up**, origin at the rig's rear-left base-frame corner.
-The room floor is the bottom of the RS ULTIMATE platform, world **Z = -220**.
+The room floor is the bottom of the RS ULTIMATE platform, world **Z = -300**
+(the rig base frame is mounted at RS Z 300; RS origin at sim-rig
+(290, 725, -300)).
 Sidecar local frame: X 0..width (0 = outer/left face), Y 0 = back face of the
 1530 frame (the 1/4" rack strips are at Y -6.35..0), Y = length = front face,
-Z 0 = floor (world Z -220).
+Z 0 = floor (world Z -300).
 
 ## What changed from v0.6
 
@@ -38,8 +40,8 @@ Z 0 = floor (world Z -220).
 | Clear width between the uprights | **482.6** | 19.0 |
 | With the rear rack strips (no side/front panels) | 558.8 x 1388.11 x 685.8 (Y -6.35..1381.76) | 22.0 x 54.65 x 27.0 |
 | Front opening (inside the front end frame) | 482.6 x 609.6 | 19.0 x 24.0 |
-| World placement (frame) | X -909.3..-350.5, Y 148.24..1530.0, Z -220.0..465.8 | - |
-| World placement (with rack strips) | X -909.3..-350.5, Y 141.89..1530.0, Z -220.0..465.8 | - |
+| World placement (frame) | X -911.8..-353.0, Y 68.24..1450.0, Z -300.0..385.8 | - |
+| World placement (with rack strips) | X -911.8..-353.0, Y 61.89..1450.0, Z -300.0..385.8 | - |
 
 Vertical stack (local Z): bottom end-frame horizontals 0..38.1, bottom long
 beams 0..76.2 -> **PC base shelf 76.2..88.9** (PC top at 618.9) -> rack space
@@ -222,15 +224,19 @@ four sides (0.625" above its top face).
 
 ## Rig motion and swept clearance
 
-Reference: `sim-rig` @ b6874ac (85 rig bodies + 42 RS ULTIMATE bottom-assembly
-solids + 4 vertical actuators + 12 LG 27GP83B-B monitor solids = 143 solids,
-envelope X -580.73..1160.73, Y 0..1530, Z -220..1242.4).  Motion kinematics
-mirror `rs-ultimate` @ b7fad8a (`tools/motion.js`), implemented in
-`sim_rig_sidecar/motion.py`.
+Reference: `sim-rig` @ a6bb4ee (44 rig bodies + 53 RS ULTIMATE Gen 2 solids +
+46 LG 27GP83B-B monitor-array solids = 143 solids; the RS kit is vendored from
+`rs-ultimate` @ 2b93f1d, source identical to 7986ca1: 53 mechanical solids,
+all 7 actuators the same two-piece RS unit, RS origin at sim-rig
+(290, 725, -300) with the cockpit base frame mounted at RS Z 300).  Envelope
+X -580.73..1160.73, Y 0..1450, Z -300..1210.  Motion kinematics mirror
+`rs-ultimate` @ 7986ca1 (`tools/motion.js`), implemented in
+`sim_rig_sidecar/motion.py` at the default 752 x 1020 mm actuator spacing
+(widening the viewer's spacing sliders moves the left actuators outward).
 
 | Actuators (RS ULTIMATE Gen 2) | Geometry |
 |---|---|
-| 4 vertical, 150 mm stroke (+/-75 mm) | Pucks world X 290 +/- 376, Y 725 +/- 510; vertical corner travel `heave +/- 510*pitch_rad +/- 376*roll_rad`; foot plane Z -20 |
+| 4 vertical, 150 mm stroke (+/-75 mm) | Pucks world X 290 +/- 376, Y 725 +/- 510 at default spacing; vertical corner travel `heave +/- 510*pitch_rad +/- 376*roll_rad`; foot plane Z -100 (RS Z 200 - 300) |
 | 2 Traction-Loss, 100 mm working stroke (+/-50 mm) | Rod eyes world (122, 980) and (458, 470), trunnions 450 mm outboard in +X / -X; extension `|eye' - trunnion| - 450` |
 | 1 Surge, 100 mm working stroke (+/-50 mm) | Rod eye world (290, 205), trunnion (290, 655); extension `|eye' - trunnion| - 450` |
 
@@ -238,30 +244,30 @@ The pose domain is the exact 7-actuator-feasible set: `|heave| + 510|pitch| +
 376|roll| <= 75 mm` and the three horizontal extensions within +/-50 mm.
 
 `swept_envelope` sweeps every rig body's vertices over that domain, restricted
-to the sidecar's Y/Z window (Y 141.89..1530.0 including the rear strips,
-Z -220..465.8):
+to the sidecar's Y/Z window (Y 61.89..1450.0 including the rear strips,
+Z -300..385.8):
 
 | Item | Value |
 |---|---|
-| Worst-case left reach | **X = -325.47 mm** (fine tessellation); body-vertex check in the fit report gives **-325.25 mm** |
-| Reference constant | `RIG_SWEPT_LEFT_X_MM` = **-325.5 mm** |
-| Worst body / point | Left vertical actuator cylinder, top-left corner (-123.7, 184.6, 532) local |
-| Worst pose | heave 0.00, pitch 0.00, roll **-11.43 deg** (left side down, full budget), surge **-48.80 mm**, sway **-3.49 mm**, yaw **-11.46 deg** |
-| Upper-layer reach | X = -290.42 mm (upper-layer D-beam corner) |
+| Worst-case left reach | **X = -327.97 mm** (body-vertex sweep; checked in the fit report) |
+| Reference constant | `RIG_SWEPT_LEFT_X_MM` = **-328.0 mm** |
+| Worst body / point | Left front vertical actuator cylinder assembly (`rs-vertical-actuator-front-left-body`), point (-124.0, 187.0, 466.0) mm |
+| Worst pose | heave 0.00, pitch 0.00, roll **-11.43 deg** (left side down, full budget), surge **-48.80 mm**, sway **-3.53 mm**, yaw **-11.45 deg** |
+| Upper-layer reach | X = -290.37 mm (upper-layer D-beam corner) |
 | Static reach | X = -260.0 mm (RS platform bottom layer) |
-| Sidecar right face | X = -325.5 - 25.0 = **-350.5 mm** -> **25.03 mm** clearance to the fine swept reach, **25.25 mm** in the vertex-based check |
-| Rest gaps | 90.5 mm to the static RS platform footprint (-260), 310.5 mm to the rig's left uprights (-40) |
+| Sidecar right face | X = -328.0 - 25.0 = **-353.0 mm** -> **25.03 mm** clearance to the swept reach |
+| Rest gaps | 93.0 mm to the static RS platform footprint (-260), 313.0 mm to the rig's left uprights (-40) |
 
-The origin is **(-909.3, 148.24, -220)**: right face at X -350.5
-(25 mm from the swept reach), 22.0" frame width, front face flush with the
-front uprights (Y 1530), on the room floor.  With no side panels the right
+The origin is **(-911.8, 68.24, -300)**: right face at X -353.0
+(25 mm from the swept reach at the default 752 x 1020 mm spacing), 22.0" frame width, front face flush with the
+front uprights (Y 1450), on the room floor.  With no side panels the right
 face is the frame's right outer face.
 
-Monitors: at rest the left monitor arm is X -580.73..-142.32, Y 272.91..711.32,
-Z 1020..1100; left VESA plate X -358.49..-200.10, Y 392.19..550.59,
-Z 950..1170; left pivot bolt X -229.64..-217.64, Y 624..636, Z 970..1066;
-monitor shells Z 877.6..1242.4.  The sidecar top is world Z 465.8, so the
-static gaps are 411.8 mm (shells) / 484.2 mm (VESA) / 554.2 mm (arm); the
+Monitors: at rest the left monitor arm is X -580.73..-142.32, Y 392.91..831.32,
+Z 881.53..961.53; left VESA plate X -358.49..-200.10, Y 512.19..670.59,
+Z 811.53..1031.53; left pivot bolt X -229.64..-217.64, Y 744..756, Z 831.53..927.53;
+monitor shells Z 739.13..1103.93.  The sidecar top is world Z 385.8, so the
+static gaps are 353.33 mm (shells) / 425.73 mm (VESA) / 495.73 mm (arm); the
 swept-envelope check covers the monitors in motion too.
 
 ## Mass estimate (planning only)
@@ -300,9 +306,14 @@ swept-envelope check covers the monitors in motion too.
    shelf-rail bolts are not modelled yet (deferred).
 7. **Cables / power / networking / rig accessories** - deferred; not modelled.
 8. **Motion envelope assumptions** - the swept check uses the RS ULTIMATE
-   rigid-body 6-DOF model (sim-rig's vendored single-piece RS blockouts, with
-   vertical actuators conservatively treated as riding with the rig).  Real
-   actuator compliance and cabling are not modelled; 25 mm is a nominal swept
-   clearance, not a safety factor.
+   rigid-body 6-DOF model from sim-rig @ a6bb4ee (vendored rs-ultimate @
+   2b93f1d / 7986ca1): 7 identical two-piece actuators (cylinder assembly +
+   piston rod), with the vertical cylinder assemblies and piston rods
+   conservatively treated as riding with the rig, Slick Pod / pivot bridge as
+   upper-layer parts, and the horizontal actuators inside the static footprint.
+   Evaluated at the default 752 x 1020 mm actuator spacing; widening the
+   viewer spacing sliders moves the left vertical actuators outward toward the
+   sidecar.  Real actuator compliance and cabling are not modelled; 25 mm is a
+   nominal swept clearance, not a safety factor.
 9. **Feet / levellers** - the sidecar sits directly on the bottom extrusions
-   on the room floor (world Z -220).
+   on the room floor (world Z -300).

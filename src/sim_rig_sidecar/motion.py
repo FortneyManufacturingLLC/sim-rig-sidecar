@@ -2,8 +2,13 @@
 """6-DOF rig motion on the eRacing-Lab RS ULTIMATE Gen 2 platform.
 
 Mirrors the actuator kinematics of ``rs-ultimate/tools/motion.js`` (rs-ultimate
-@ b7fad8a) in the sim-rig world frame (+X across the rig, +Y toward the
-pedals, +Z up, room floor at Z = -220 mm).
+@ 7986ca1, vendor copy in sim-rig @ a6bb4ee) in the sim-rig world frame (+X
+across the rig, +Y toward the pedals, +Z up, room floor at Z = -300 mm: the
+RS origin sits at (290, 725, -300) = ``TK_RACING_PRO_OFFSET_MM`` with the
+cockpit base frame mounted at RS Z 300).  Evaluated at the default 752 x 1020
+mm actuator spacing; the viewer's spacing sliders can widen it to 826 x 1100
+mm, which moves the left vertical actuators further out toward the sidecar, so
+the swept clearance below is the default-spacing figure.
 
 Pose inputs (each centred on 0):
 
@@ -27,16 +32,20 @@ Actuator limits (the true feasible pose set is bounded by all seven):
   ``|eye' - trunnion| - 450`` where ``eye'`` follows the upper layer
   (sway, surge, yaw).
 
-What moves (two-piece actuators):
+What moves (all 7 actuators are the same two-piece RS unit: cylinder assembly
++ piston rod with conical foot):
 
 * ``rig``      - the chassis, monitors and the four vertical actuator
-  cylinder assemblies: upper-layer plan transform (sway/surge/yaw) plus
-  heave and pitch/roll about the foot plane Z = -20 mm;
+  cylinder assemblies (plus their piston rods, conservatively grouped here):
+  upper-layer plan transform (sway/surge/yaw) plus heave and pitch/roll about
+  the foot plane at world Z = -100 mm (RS Z 200 - 300);
 * ``upper``    - upper-layer frame (D/E extrusions), slick tyres, suspension
-  pucks, Omni Pod, pivot bridge, clevises and vertical actuator rods:
-  sway/surge/yaw only;
-* ``horizontal`` - the TL and Surge actuator cylinders pivot and their rods
-  follow the upper clevises (they stay inside the static platform footprint);
+  pucks, Slick Pod / Omni Pod, pivot bridge, clevises and upper mounts:
+  sway/surge/yaw only (the Slick Pod and pivot bridge actually stay put in
+  surge; treating them as upper is conservative for the Y-window check);
+* ``horizontal`` - the 2 TL + 1 Surge actuator cylinder assemblies pivot and
+  their rods follow the upper clevises (they stay inside the static platform
+  footprint);
 * ``static``   - bottom layer, corner brackets, sliding plates, lower mounts.
 
 The viewer slider ranges are the pure-axis feasible travels rounded;
@@ -53,8 +62,8 @@ import numpy as np
 #: RS ULTIMATE Gen 2 platform position in the sim-rig frame.
 PLATFORM_CENTRE_X_MM = 290.0
 PLATFORM_CENTRE_Y_MM = 725.0
-#: Actuator-foot plane: RS model Z = 200, offset -220 into the sim-rig frame.
-PIVOT_Z_MM = -20.0
+#: Actuator-foot plane: RS model Z = 200, offset -300 into the sim-rig frame.
+PIVOT_Z_MM = -100.0
 PIVOT_MM = (PLATFORM_CENTRE_X_MM, PLATFORM_CENTRE_Y_MM, PIVOT_Z_MM)
 #: Vertical actuator positions relative to the platform centre and stroke.
 PUCK_HALF_X_MM = 376.0

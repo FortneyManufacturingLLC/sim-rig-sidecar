@@ -1,0 +1,243 @@
+{
+  "schema": "fortney.hardware-viewer/v1",
+  "page": {
+    "title": "Sim-Rig-Sidecar - 1530 rack sidecar for the Fortney Sim Rig | FortneyMFG",
+    "eyebrow": [
+      "Working concept",
+      "build123d",
+      "CERN-OHL-S-2.0"
+    ],
+    "kicker": "FORTNEYMFG / SIM-RIG SIDECAR",
+    "heading_html": "Sim-Rig <span>Sidecar</span>",
+    "lead_html": "Working concept for a <strong>15-series 1530 sidecar</strong> that parks to the left of the Fortney sim rig: raw-silver aluminium extrusion, 3 mm clear plexiglass panels, a <strong>12U 19-inch rear server rack</strong> and the <strong>Fractal Design Torrent TG</strong> lying on its side on the top deck at the front &mdash; glass panel up, top-panel controls facing the rig, PC rear at the sidecar rear so it slides out the back. The grey ghost is the live sim-rig model (sim-rig @ a689f7a). Corner overlaps, U layout and the slide rails are first-pass decisions &mdash; <strong>concept only, not for fabrication</strong>.",
+    "specs": [
+      {
+        "label": "Sidecar",
+        "value": "23.0 &times; 48.4 &times; 27.0 in &middot; 584 &times; 1229 &times; 686 mm"
+      },
+      {
+        "label": "1530 frame",
+        "value": "17 cuts &middot; 11.83 m &middot; raw silver"
+      },
+      {
+        "label": "Rear rack",
+        "value": "12U &middot; 19 in EIA &middot; 24 in deep"
+      },
+      {
+        "label": "Loaded",
+        "value": "&asymp; 78.4 kg incl. Torrent TG (11.1 kg)"
+      }
+    ],
+    "hints": [
+      "Drag to orbit",
+      "Scroll to zoom",
+      "Toggle layers in the sidebar",
+      "Try the view presets"
+    ],
+    "mark_html": "FortneyMFG <span class=\"sep\">/</span> Sim-Rig Sidecar",
+    "note_html": "<strong>Working concept &mdash; not for fabrication.</strong> Sidecar parks to the left of the Fortney sim rig (reference: <code>sim-rig</code> @ a689f7a; Torrent TG: <code>fractal-torrent</code> @ 39f40fe). 1530 profile is a simplified section; plexiglass panels are 3 mm clear acrylic; the rear rack holds 12U of 19-inch equipment on 465.12 mm hole columns but no rack gear is modelled yet. Slide rails (angle aluminium) are a future addition on the top long rails. See <code>docs/SIDECAR_DESIGN.md</code> for dimensions, cut list and open questions.",
+    "count_noun": "bodies visible",
+    "stage_badge": "Sim-Rig-Sidecar / 1530 + plexi + Torrent TG / concept"
+  },
+  "controls": [
+    {
+      "id": "show_sim_rig",
+      "type": "checkbox",
+      "label": "Fortney sim rig (sim-rig @ a689f7a) - the sidecar parks to its left",
+      "section": "Reference",
+      "default": true
+    },
+    {
+      "id": "show_sidecar_frame",
+      "type": "checkbox",
+      "label": "1530 frame, raw silver - 4 long rails, 6 verticals, 7 flat crossbars (17 cuts)",
+      "section": "Sidecar",
+      "default": true
+    },
+    {
+      "id": "show_sidecar_plexi",
+      "type": "checkbox",
+      "label": "3 mm clear plexiglass - left + right side panels and front panel",
+      "section": "Sidecar",
+      "default": true
+    },
+    {
+      "id": "show_torrent_body",
+      "type": "checkbox",
+      "label": "Torrent TG case, fans and internals on the deck (glass side up)",
+      "section": "Torrent (TG)",
+      "default": true
+    },
+    {
+      "id": "show_torrent_glass",
+      "type": "checkbox",
+      "label": "Torrent TG tempered glass side panels",
+      "section": "Torrent (TG)",
+      "default": true
+    }
+  ],
+  "layers": [
+    {
+      "id": "sim_rig_sidecar",
+      "glb": "models/sim-rig-sidecar.glb",
+      "node": "sim_rig",
+      "when": {
+        "show_sim_rig": true
+      },
+      "explode": 0.0
+    },
+    {
+      "id": "sidecar_frame_sidecar",
+      "glb": "models/sim-rig-sidecar.glb",
+      "node": "sidecar_frame",
+      "when": {
+        "show_sidecar_frame": true
+      },
+      "explode": 0.0
+    },
+    {
+      "id": "sidecar_plexi_sidecar",
+      "glb": "models/sim-rig-sidecar.glb",
+      "node": "sidecar_plexi",
+      "when": {
+        "show_sidecar_plexi": true
+      },
+      "explode": 0.35
+    },
+    {
+      "id": "torrent_body_sidecar",
+      "glb": "models/sim-rig-sidecar.glb",
+      "node": "torrent_body",
+      "when": {
+        "show_torrent_body": true
+      },
+      "explode": 0.45
+    },
+    {
+      "id": "torrent_glass_sidecar",
+      "glb": "models/sim-rig-sidecar.glb",
+      "node": "torrent_glass",
+      "when": {
+        "show_torrent_glass": true
+      },
+      "explode": 0.6
+    }
+  ],
+  "presets": [
+    {
+      "id": "sidecar-full",
+      "label": "Sidecar + rig + Torrent",
+      "description": "The whole scene: sim rig, 1530 sidecar with plexi, Torrent TG on top at the front.",
+      "view": "iso",
+      "controls": {
+        "show_sim_rig": true,
+        "show_sidecar_frame": true,
+        "show_sidecar_plexi": true,
+        "show_torrent_body": true,
+        "show_torrent_glass": true
+      }
+    },
+    {
+      "id": "sidecar-only",
+      "label": "Sidecar + Torrent only",
+      "description": "Sidecar and Torrent without the sim-rig reference.",
+      "view": "iso",
+      "controls": {
+        "show_sim_rig": false,
+        "show_sidecar_frame": true,
+        "show_sidecar_plexi": true,
+        "show_torrent_body": true,
+        "show_torrent_glass": true
+      }
+    },
+    {
+      "id": "sidecar-frame",
+      "label": "Frame only - 17 x 1530",
+      "description": "Just the raw-silver 1530 frame (4 long rails, 6 verticals, 7 flat crossbars) beside the rig.",
+      "view": "iso",
+      "controls": {
+        "show_sim_rig": true,
+        "show_sidecar_frame": true,
+        "show_sidecar_plexi": false,
+        "show_torrent_body": false,
+        "show_torrent_glass": false
+      }
+    },
+    {
+      "id": "sidecar-plexi-off",
+      "label": "Plexi panels off",
+      "description": "Rig, frame and Torrent with the three plexiglass panels hidden.",
+      "view": "iso",
+      "controls": {
+        "show_sim_rig": true,
+        "show_sidecar_frame": true,
+        "show_sidecar_plexi": false,
+        "show_torrent_body": true,
+        "show_torrent_glass": true
+      }
+    },
+    {
+      "id": "sidecar-no-torrent",
+      "label": "No Torrent - see deck + rack",
+      "description": "Rig, sidecar frame and plexi only: empty deck, slide path and rear rack bay.",
+      "view": "iso",
+      "controls": {
+        "show_sim_rig": true,
+        "show_sidecar_frame": true,
+        "show_sidecar_plexi": true,
+        "show_torrent_body": false,
+        "show_torrent_glass": false
+      }
+    },
+    {
+      "id": "sidecar-rear-rack",
+      "label": "Rear rack view - frame only",
+      "description": "Looking at the rear of the rig and the 12U rear rack bay of the sidecar (plexi and Torrent hidden).",
+      "view": "front",
+      "controls": {
+        "show_sim_rig": true,
+        "show_sidecar_frame": true,
+        "show_sidecar_plexi": false,
+        "show_torrent_body": false,
+        "show_torrent_glass": false
+      }
+    },
+    {
+      "id": "sidecar-top-deck",
+      "label": "Top view - Torrent on deck",
+      "description": "Plan view of the Torrent sitting on the front deck, clear of the rear rack bay.",
+      "view": "top",
+      "controls": {
+        "show_sim_rig": true,
+        "show_sidecar_frame": true,
+        "show_sidecar_plexi": false,
+        "show_torrent_body": true,
+        "show_torrent_glass": true
+      }
+    }
+  ],
+  "explode": {
+    "enabled": true,
+    "max_mm": 500,
+    "label": "Explode"
+  },
+  "camera": {
+    "fov": 32,
+    "default_view": "iso",
+    "view_order": [
+      "iso",
+      "front",
+      "top",
+      "side"
+    ],
+    "auto_fit_controls": true,
+    "zoom_min_m": 0.05,
+    "zoom_max_m": 10.0
+  },
+  "build": {
+    "outputs": [
+      "docs/index.html",
+      "exports/sim-rig-sidecar-viewer.html"
+    ]
+  }
+}

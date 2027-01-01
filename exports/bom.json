@@ -1,0 +1,152 @@
+[
+  {
+    "group": "torrent",
+    "name": "Fractal front badge plate",
+    "part_key": "badge",
+    "qty": 1
+  },
+  {
+    "group": "torrent",
+    "name": "Bottom dust filter",
+    "part_key": "bottom-dust-filter",
+    "qty": 1
+  },
+  {
+    "group": "torrent",
+    "name": "Bottom fan bracket (3 x 136 mm openings)",
+    "part_key": "bottom-fan-bracket",
+    "qty": 1
+  },
+  {
+    "group": "torrent",
+    "name": "Torrent bottom panel with intake opening",
+    "part_key": "bottom-panel",
+    "qty": 1
+  },
+  {
+    "group": "torrent",
+    "name": "3.5-inch drive blockout on tray cable side",
+    "part_key": "drive-35-blockout",
+    "qty": 2
+  },
+  {
+    "group": "sidecar_frame",
+    "name": "15-series 1530 T-slot extrusion, 1229.36 mm (48.40 in), raw silver",
+    "part_key": "extrusion-1530-1229.36",
+    "qty": 4
+  },
+  {
+    "group": "sidecar_frame",
+    "name": "15-series 1530 T-slot extrusion, 508 mm (20.00 in), raw silver",
+    "part_key": "extrusion-1530-508",
+    "qty": 5
+  },
+  {
+    "group": "sidecar_frame",
+    "name": "15-series 1530 T-slot extrusion, 533.4 mm (21.00 in), raw silver",
+    "part_key": "extrusion-1530-533.4",
+    "qty": 6
+  },
+  {
+    "group": "sidecar_frame",
+    "name": "15-series 1530 T-slot extrusion, 584.2 mm (23.00 in), raw silver",
+    "part_key": "extrusion-1530-584.2",
+    "qty": 2
+  },
+  {
+    "group": "torrent",
+    "name": "140 x 25 mm bottom fan blockout (Dynamic X2 GP-14)",
+    "part_key": "fan-140x25",
+    "qty": 3
+  },
+  {
+    "group": "torrent",
+    "name": "180 x 38 mm front fan blockout (Dynamic X2 GP-18)",
+    "part_key": "fan-180x38",
+    "qty": 2
+  },
+  {
+    "group": "torrent",
+    "name": "Torrent tapered foot",
+    "part_key": "foot",
+    "qty": 4
+  },
+  {
+    "group": "torrent",
+    "name": "Torrent front chassis frame ring",
+    "part_key": "front-chassis-frame",
+    "qty": 1
+  },
+  {
+    "group": "torrent",
+    "name": "Front mesh filter",
+    "part_key": "front-filter",
+    "qty": 1
+  },
+  {
+    "group": "torrent",
+    "name": "Torrent front grille: frame ring + 11 slats",
+    "part_key": "front-grille",
+    "qty": 1
+  },
+  {
+    "group": "torrent",
+    "name": "Torrent tempered glass side panel (4 mm, TG versions)",
+    "part_key": "glass-panel",
+    "qty": 2
+  },
+  {
+    "group": "torrent",
+    "name": "Top-front I/O module (power, reset, 2x USB-A, USB-C, audio, mic)",
+    "part_key": "io-module",
+    "qty": 1
+  },
+  {
+    "group": "torrent",
+    "name": "ATX motherboard + standoffs reference blockout",
+    "part_key": "motherboard-assembly",
+    "qty": 1
+  },
+  {
+    "group": "torrent",
+    "name": "Torrent motherboard tray with cable grommets",
+    "part_key": "motherboard-tray",
+    "qty": 1
+  },
+  {
+    "group": "sidecar_plexi",
+    "name": "Plexiglass front panel, 3 mm clear (590.2 x 600 x 3 mm)",
+    "part_key": "plexi-panel-front-590.2x600x3",
+    "qty": 1
+  },
+  {
+    "group": "sidecar_plexi",
+    "name": "Plexiglass side panel, 3 mm clear (1209.36 x 630 x 3 mm)",
+    "part_key": "plexi-panel-side-1209.36x630x3",
+    "qty": 2
+  },
+  {
+    "group": "torrent",
+    "name": "ATX PSU bay blockout (150 x 86 x 230 mm)",
+    "part_key": "psu-blockout",
+    "qty": 1
+  },
+  {
+    "group": "torrent",
+    "name": "Rear 140 mm fan mounting ring (empty mount)",
+    "part_key": "rear-fan-mount",
+    "qty": 1
+  },
+  {
+    "group": "torrent",
+    "name": "Torrent rear panel with fan / I/O / slot / PSU cut-outs",
+    "part_key": "rear-panel",
+    "qty": 1
+  },
+  {
+    "group": "torrent",
+    "name": "Torrent top lid with front I/O opening",
+    "part_key": "top-lid",
+    "qty": 1
+  }
+]

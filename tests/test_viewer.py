@@ -1,0 +1,153 @@
+# SPDX-License-Identifier: GPL-3.0-only
+"""Checks for the interactive hardware-viewer asset, manifest and exports."""
+from __future__ import annotations
+
+import json
+import struct
+from pathlib import Path
+
+import pytest
+
+from sim_rig_sidecar.model import SIDECAR_NODES, VIEWER_NODES
+
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = ROOT / "viewer.json"
+MODELS = ROOT / "models"
+
+
+def _glb_json(path: Path) -> dict:
+    blob = path.read_bytes()
+    assert blob[:4] == b"glTF", f"{path} is not a binary GLB"
+    chunk_length = struct.unpack_from("<I", blob, 12)[0]
+    return json.loads(blob[20 : 20 + chunk_length])
+
+
+def test_glb_contains_all_nodes_and_materials():
+    glb = MODELS / "sim-rig-sidecar.glb"
+    assert glb.is_file()
+    doc = _glb_json(glb)
+    names = {node.get("name") for node in doc["nodes"]}
+    assert set(VIEWER_NODES) == {"sim_rig", "sidecar_frame", "sidecar_plexi", "torrent_body", "torrent_glass"}
+    assert names >= set(VIEWER_NODES)
+    assert "sim_rig_sidecar" in names
+    mats = {m["name"]: m for m in doc["materials"]}
+    assert set(mats) == {
+        "sim_rig_reference_grey",
+        "aluminium_1530_raw_silver",
+        "plexiglass_clear_3mm",
+        "torrent_charcoal",
+        "torrent_tempered_glass",
+    }
+    silver = mats["aluminium_1530_raw_silver"]["pbrMetallicRoughness"]
+    assert silver["metallicFactor"] > 0.8  # raw aluminium
+    assert silver["baseColorFactor"][:3] == pytest.approx([0.72, 0.74, 0.77])
+    assert mats["aluminium_1530_raw_silver"].get("alphaMode", "OPAQUE") == "OPAQUE"
+    for glass in ("plexiglass_clear_3mm", "torrent_tempered_glass"):
+        assert mats[glass]["alphaMode"] == "BLEND"
+        assert len(mats[glass]["pbrMetallicRoughness"]["baseColorFactor"]) == 4
+        assert mats[glass]["pbrMetallicRoughness"]["roughnessFactor"] < 0.1
+
+
+def test_manifest_covers_all_nodes():
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    assert manifest["schema"] == "fortney.hardware-viewer/v1"
+    controls = {c["id"]: c for c in manifest["controls"]}
+    assert set(controls) == {f"show_{n}" for n in VIEWER_NODES}
+    for node in VIEWER_NODES:
+        c = controls[f"show_{node}"]
+        assert c["type"] == "checkbox" and c["default"] is True and c["label"] and c["section"]
+    layers = manifest["layers"]
+    assert len(layers) == len(VIEWER_NODES) == 5
+    for layer in layers:
+        node = layer["node"]
+        assert node in VIEWER_NODES
+        assert layer["glb"] == "models/sim-rig-sidecar.glb"
+        assert layer["when"] == {f"show_{node}": True}
+        assert 0.0 <= layer["explode"] <= 1.0
+    assert {l["node"] for l in layers} == set(VIEWER_NODES)
+    assert manifest["build"]["outputs"] == ["docs/index.html", "exports/sim-rig-sidecar-viewer.html"]
+
+
+def test_presets_are_valid_and_distinct():
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    controls = {c["id"]: c for c in manifest["controls"]}
+    presets = {p["id"]: p for p in manifest["presets"]}
+    assert len(presets) >= 6
+    signatures = set()
+    for preset in presets.values():
+        assert set(preset["controls"]) == set(controls)
+        for value in preset["controls"].values():
+            assert isinstance(value, bool)
+        sig = (tuple(sorted(k for k, v in preset["controls"].items() if v)), preset["view"])
+        assert sig not in signatures, f"duplicate preset {preset['id']}"
+        signatures.add(sig)
+    full = presets["sidecar-full"]["controls"]
+    assert all(full.values())
+    assert presets["sidecar-only"]["controls"]["show_sim_rig"] is False
+    frame = presets["sidecar-frame"]["controls"]
+    assert frame["show_sidecar_frame"] is True and frame["show_sim_rig"] is True
+    assert not any(frame[f"show_{n}"] for n in ("sidecar_plexi", "torrent_body", "torrent_glass"))
+    plexi_off = presets["sidecar-plexi-off"]["controls"]
+    assert plexi_off["show_sidecar_plexi"] is False and plexi_off["show_torrent_body"] is True
+    no_torrent = presets["sidecar-no-torrent"]["controls"]
+    assert no_torrent["show_torrent_body"] is False and no_torrent["show_torrent_glass"] is False
+    assert no_torrent["show_sidecar_plexi"] is True
+    assert presets["sidecar-rear-rack"]["view"] == "front"
+    assert presets["sidecar-top-deck"]["view"] == "top"
+    assert SIDECAR_NODES == ("sidecar_frame", "sidecar_plexi", "torrent_body", "torrent_glass")
+
+
+def test_built_viewer_pages_exist():
+    for rel in ("docs/index.html", "exports/sim-rig-sidecar-viewer.html"):
+        page = ROOT / rel
+        assert page.is_file() and page.stat().st_size > 5_000_000
+        text = page.read_text(encoding="utf-8", errors="ignore")
+        assert "Sidecar" in text
+        assert "sim_rig" in text
+
+
+def test_exports_exist():
+    exports = ROOT / "exports"
+    for rel, minimum in (
+        ("sim-rig-sidecar.step", 500_000),
+        ("sidecar-frame.step", 200_000),
+        ("bom.json", 100),
+        ("metrics.json", 100),
+        ("fit/sidecar-fit.json", 100),
+    ):
+        path = exports / rel
+        assert path.is_file() and path.stat().st_size > minimum, f"missing export {rel}"
+    fit = json.loads((exports / "fit" / "sidecar-fit.json").read_text(encoding="utf-8"))
+    assert fit["ok"] is True
+    names = [c["name"] for c in fit["checks"]]
+    assert names[-2:] == ["rig_reference", "rig_no_overlap"]
+    assert len(names) == 12
+
+    parts = sorted(p.stem for p in (exports / "parts").glob("*.step"))
+    assert len(parts) == 25
+    assert {
+        "extrusion-1530-1229.36",
+        "extrusion-1530-584.2",
+        "extrusion-1530-533.4",
+        "extrusion-1530-508",
+        "plexi-panel-side-1209.36x630x3",
+        "plexi-panel-front-590.2x600x3",
+        "glass-panel",
+        "fan-180x38",
+    } <= set(parts)
+
+    bom = {row["part_key"]: row for row in json.loads((exports / "bom.json").read_text(encoding="utf-8"))}
+    assert bom["extrusion-1530-1229.36"]["qty"] == 4
+    assert bom["extrusion-1530-584.2"]["qty"] == 2
+    assert bom["extrusion-1530-533.4"]["qty"] == 6
+    assert bom["extrusion-1530-508"]["qty"] == 5
+    assert bom["plexi-panel-side-1209.36x630x3"]["qty"] == 2
+    assert bom["plexi-panel-front-590.2x600x3"]["qty"] == 1
+    assert bom["glass-panel"]["qty"] == 2
+    assert bom["extrusion-1530-1229.36"]["name"].startswith("15-series 1530 T-slot extrusion, 1229.36 mm")
+
+    metrics = json.loads((exports / "metrics.json").read_text(encoding="utf-8"))
+    assert metrics["cut_list_mm"] == {"1229.36": 4, "584.2": 2, "533.4": 6, "508": 5}
+    assert metrics["sidecar"]["solid_count"] == 142
+    assert metrics["frame"]["solid_count"] == 17
+    assert metrics["mass_estimate_kg"]["torrent_kg"] == pytest.approx(11.1)

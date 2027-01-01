@@ -1,0 +1,46 @@
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+Sim-Rig-Sidecar — 1530 sidecar with rear rack, plexiglass and Torrent deck
+Copyright (c) 2026 Fortney Manufacturing LLC
+
+This repository holds Fortney Manufacturing's original sidecar design for the
+Fortney sim rig: a 15-series 1530 T-slot extrusion frame with a 12U 19-inch
+rear server rack, 3 mm clear plexiglass panels and a deck carrying a Fractal
+Design Torrent TG. It references the Fortney sim rig (`sim-rig`) and the
+Fractal Design Torrent reference model (`fractal-torrent`) at pinned commits.
+
+Original work in this repository (sidecar design, 1530 frame layout and cut
+list, plexiglass panels, Torrent deck placement, fit-check logic, STEP
+exports, viewer assets and documentation) is Copyright (c) 2026 Fortney
+Manufacturing LLC and is licensed as described in README.md and the files in
+LICENSES/. "Fractal Design", "Torrent" and related marks belong to Fractal
+Design (Fractal Gaming AB); the Torrent reference geometry is redistributed
+only as a pinned dependency of the open `fractal-torrent` repository. No
+alternative commercial license is currently offered (see
+COMMERCIAL_LICENSING.md).
+
+First-party material (owned or controlled by Fortney Manufacturing LLC):
+  - Sidecar design, outputs and geometry source - exports/ (STEP, metrics,
+    BOM, fit report, viewer HTML), the viewer GLB asset (models/) and the
+    geometry source (src/sim_rig_sidecar/params.py, geom.py, profiles.py,
+    frame.py, plexi.py, torrent_mount.py, fit.py, model.py) and the design
+    notes (docs/SIDECAR_DESIGN.md):
+        CERN-OHL-S-2.0  (LICENSE, LICENSES/CERN-OHL-S-2.0.txt)
+  - Viewer manifest and viewer tooling (viewer.json, tools/):
+        GPL-3.0-only    (LICENSES/GPL-3.0-only.txt)
+  - Python software - src/sim_rig_sidecar/export.py and other scripts,
+    tests/ and workflows:
+        GPL-3.0-only    (LICENSES/GPL-3.0-only.txt)
+  - Documentation - README.md, this file and the other policy documents:
+        CC-BY-SA-4.0    (LICENSES/CC-BY-SA-4.0.txt)
+  - Names, logos and brand assets:
+        All rights reserved (TRADEMARKS.md)
+
+Trademarks: Fractal Design, Torrent, Torrent Compact, Torrent Nano, Dynamic
+X2 and related names are marks of Fractal Design (Fractal Gaming AB) or their
+respective owner and are used only to identify hardware this project works
+with. TK Racing, TK Racing Pro and related marks belong to their respective
+owner. No trademark rights are granted by this repository.
+
+Third-party tools and dependencies (fortney-cad, build123d, OCP/OpenCascade,
+sim-rig, fractal-torrent, numpy, pygltflib, pytest and others) are consumed as
+tools and are not bundled or relicensed here. See THIRD_PARTY_NOTICES.md.

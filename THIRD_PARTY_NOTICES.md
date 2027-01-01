@@ -1,0 +1,38 @@
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+
+# Third-Party Notices
+
+First-party material is licensed as described in `NOTICE`. Third-party tools
+and dependencies are **not** relicensed by the first-party licenses and are
+not bundled here:
+
+| Component | Use in this repo | Third-party terms |
+|---|---|---|
+| [build123d](https://github.com/gumyr/build123d) | CAD modelling (via `fortney-cad`) | Apache-2.0 |
+| OpenCascade (OCP / OCCT) | Geometry kernel (via `build123d`) | LGPL-2.1 with OCCT exception |
+| [fortney-cad](https://github.com/FortneyManufacturingLLC/fortney-cad) | STEP export and shape metrics toolkit | see upstream repository |
+| [sim-rig](https://github.com/FortneyManufacturingLLC/sim-rig) @ a689f7a | Reference overlay and clearance checks (first-party) | CERN-OHL-S-2.0 / GPL-3.0-only / CC-BY-SA-4.0 per that repository |
+| [fractal-torrent](https://github.com/FortneyManufacturingLLC/fractal-torrent) @ 39f40fe | Torrent TG reference model seated on the deck (first-party) | CERN-OHL-S-2.0 / GPL-3.0-only / CC-BY-SA-4.0 per that repository |
+| [uv](https://docs.astral.sh/uv/) | Python environment and lockfile | Apache-2.0 / MIT |
+| pytest | Tests | MIT |
+| numpy, pygltflib | GLB generation for the hardware viewer (`tools/`) | BSD-3-Clause / MIT |
+| [hardware-viewer](https://github.com/FortneyManufacturingLLC/hardware-viewer) | Shared viewer shell/engine embedded into `docs/index.html` and `exports/sim-rig-sidecar-viewer.html` | GPL-3.0-only (engine); brand marks all rights reserved; embedded in the viewer HTML by its own builder |
+
+## Product information
+
+The sidecar uses generic 15-series 1530 T-slot extrusion (1.5" x 3.0"), 3 mm
+clear plexiglass sheet, EIA-310 19-inch rack dimensions (1U = 44.45 mm,
+18.312" hole columns) and standard 1/4"-20 / M6 fasteners. The section in
+`src/sim_rig_sidecar/profiles.py` is a first-party parametric simplification,
+not a vendor profile drawing. No vendor CAD, photos or manuals are
+redistributed here.
+
+## First-party re-use
+
+The geometry helpers in `geom.py`, the viewer generator pattern in
+`tools/generate_viewer.py` and the policy documents follow the conventions of
+Fortney Manufacturing's own CAD repositories (`fractal-torrent`, `sim-rig`,
+`rs-ultimate`) and the `fortney-cad` product template.
+
+Add a row here with source and license before adding any third-party CAD,
+images or code.

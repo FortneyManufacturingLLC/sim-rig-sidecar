@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sim-rig-sidecar"
+version = "0.1.0"
+description = "Sim-Rig-Sidecar: 15-series 1530 extrusion sidecar with rack, plexi and a Torrent deck for the Fortney sim rig"
+requires-python = ">=3.11"
+dependencies = [
+  "fortney-cad @ git+https://github.com/FortneyManufacturingLLC/fortney-cad@v0.1.4",
+  "fractal-torrent @ git+https://github.com/FortneyManufacturingLLC/fractal-torrent@39f40fe034fac6e35e7dcc70deb48e69009e42a0",
+  "sim-rig @ git+https://github.com/FortneyManufacturingLLC/sim-rig@a689f7af4d9314f2658df5bb32a210ffe03ab1f9",
+]
+
+[dependency-groups]
+dev = [
+  "numpy>=2.4.6",
+  "pygltflib>=1.16.5",
+  "pytest>=8",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sim_rig_sidecar"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

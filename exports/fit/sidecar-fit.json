@@ -1,0 +1,148 @@
+{
+  "checks": [
+    {
+      "detail": "4 x 1530 x 1229.36 mm (48.4 in) long rails, 38.1 mm (1.5 in) wide x 76.2 mm (3.0 in) tall, running the full length through all corners",
+      "name": "long_rails",
+      "ok": true
+    },
+    {
+      "detail": "sidecar 584.2 mm (23.0 in) wide, deck top at Z = 685.8 mm (27.0 in), 508 mm (20.0 in) clear between the long rails",
+      "name": "deck_and_width",
+      "ok": true
+    },
+    {
+      "detail": "12U (U space 533.4 mm), 19 in EIA hole columns 465.12 mm (18.312 in) apart, posts 1.5 in wide seen from the back, flat top/bottom rails 1.5 in tall, 609.6 mm (24 in) deep bay; post outer span 503.2 mm inside the 508 mm clear width; 427.0 mm clear between posts",
+      "name": "rack_19inch",
+      "ok": true
+    },
+    {
+      "detail": "Torrent top at Z = 927.8 mm, left monitor arm underside at Z = 1020 mm: 92.2 mm above the Torrent; Torrent rear face at Y = 956 mm is 128.0 mm in front of the left VESA plate and 40.0 mm in front of the pivot bolt",
+      "name": "monitor_arm_clearance",
+      "ok": true
+    },
+    {
+      "detail": "sidecar right face at X = -68 mm, rig left floor body at X = -43 mm: 25 mm gap",
+      "name": "rig_gap",
+      "ok": true
+    },
+    {
+      "detail": "Torrent 544 x 530 mm footprint centred on the deck: 11.0 mm bearing on each top long rail, 30 mm front margin, 45.8 mm to the rack bay, support crossbar and front tie under it",
+      "name": "torrent_seat",
+      "ok": true
+    },
+    {
+      "detail": "Torrent TG: right glass panel down, left glass panel up (glass side pointing up); case top / I/O controls face +X (the rig); case rear faces -Y (sidecar rear), so the PC slides out the back",
+      "name": "torrent_orientation",
+      "ok": true
+    },
+    {
+      "detail": "nothing on the sidecar rises above the deck (Z = 685.8 mm); the top long rails run the full 1229.36 mm, so the Torrent slides out the back (-Y) at deck level (angle-stock slide rails to be added on the top long rails)",
+      "name": "slide_out_path",
+      "ok": true
+    },
+    {
+      "detail": "side panels: 8 x O6.6 holes per side on the bottom/top rail slots at Z = 57.15 / 628.65 mm; front panel: 4 holes on the front leg slot centres X = 19.05 / 565.15 mm",
+      "name": "plexi_mounting",
+      "ok": true
+    },
+    {
+      "detail": "all 21 sidecar parts (frame, plexi, Torrent) have disjoint bounding boxes, touching allowed",
+      "name": "junctions_disjoint",
+      "ok": true
+    },
+    {
+      "detail": "sim-rig bodies: 91 solids, envelope X -624.7..1204.7; left floor body X -43.0; left arm X -624.7..-388.7 Z 1020.0..1100.0; left VESA plate Y 619.9..828.0 Z 950.0..1170.0; pivot Y 904.0..916.0",
+      "name": "rig_reference",
+      "ok": true
+    },
+    {
+      "detail": "no sidecar part overlaps any sim-rig body",
+      "name": "rig_no_overlap",
+      "ok": true
+    }
+  ],
+  "cut_list": {
+    "1229.36": 4,
+    "508": 5,
+    "533.4": 6,
+    "584.2": 2
+  },
+  "dimensions_mm": {
+    "clearance_to_arm": [
+      92.2
+    ],
+    "deck_z": [
+      685.8
+    ],
+    "gap_to_rig": [
+      25.0
+    ],
+    "sidecar_frame": [
+      584.2,
+      1229.36,
+      685.8
+    ],
+    "sidecar_with_plexi": [
+      590.2,
+      1232.36,
+      685.8
+    ],
+    "sidecar_with_torrent": [
+      590.2,
+      1232.36,
+      927.8
+    ],
+    "torrent_world": [
+      [
+        -628.1,
+        956.0,
+        685.8
+      ],
+      [
+        -98.1,
+        1500.0,
+        927.8
+      ]
+    ],
+    "world_max": [
+      -68.0,
+      1533.0,
+      927.8
+    ],
+    "world_min": [
+      -658.2,
+      300.64,
+      0.0
+    ]
+  },
+  "mass_estimate_kg": {
+    "extrusions_kg": 60.64,
+    "plexi_kg": 6.7,
+    "sidecar_kg": 67.34,
+    "torrent_kg": 11.1,
+    "total_kg": 78.44
+  },
+  "ok": true,
+  "rack": {
+    "clear_between_posts_mm": 427.025,
+    "depth_mm": 609.6,
+    "flat_rail_height_mm": 38.1,
+    "hole_columns_mm": 465.1248,
+    "one_u_mm": 44.45,
+    "panel_width_mm": 482.6,
+    "post_section_mm": [
+      38.1,
+      76.2
+    ],
+    "post_x_centres_mm": [
+      59.538,
+      524.662
+    ],
+    "u_space_mm": 533.4,
+    "units": 12,
+    "z_bottom_u_mm": [
+      38.1,
+      571.5
+    ]
+  }
+}

@@ -123,16 +123,17 @@ def test_rack_plate_geometry_and_eia_holes():
     assert right - left == pytest.approx(465.1248)
     assert (left + right) / 2.0 == pytest.approx(s.width_mm / 2.0)
     assert s.rack_hole_columns_mm == pytest.approx(465.1248)
-    # plate: full rear face, 1/8" thick, on the back face of the rear end frame
-    assert s.rack_plate_outer_mm == pytest.approx((609.6, 685.8))
+    # two narrow strips: 3-1/8" (79.375 mm) wide x 27.0" (685.8 mm) tall x 1/8", on the back of the rear end frame
+    assert s.rack_plate_strip_mm == pytest.approx((79.375, 685.8))
+    assert s.rack_plate_width_mm == pytest.approx(3.125 * 25.4)
     assert s.rack_plate_mm == pytest.approx(3.175)
     assert s.rack_plate_y_mm == pytest.approx((-3.175, 0.0))
     assert s.rack_mounting_face_y_mm == pytest.approx(-3.175)
-    # equipment opening 450.0 x 533.4, centred in X, Z 76.2..609.6 (12U)
-    assert s.rack_clear_opening_mm == pytest.approx(450.0)
-    assert s.rack_plate_opening_x_mm == pytest.approx((79.8, 529.8))
-    assert s.rack_plate_opening_z_mm == pytest.approx((76.2, 609.6))
-    # square holes: 72 total (36 per side, 3 per U per column)
+    # nothing spans the top/bottom: clear opening between the strips is 450.85 mm (17.75"), full height
+    assert s.rack_plate_opening_x_mm == pytest.approx((79.375, 530.225))
+    assert s.rack_opening_width_mm == pytest.approx(450.85)
+    assert s.rack_clear_opening_mm == pytest.approx(450.0)  # the minimum standard 19" opening
+    # square holes: 72 total (36 per strip, 3 per U per column)
     holes = rack_plate_square_holes_xz(s)
     assert len(holes) == 72
     zs = s.rack_hole_z_mm
@@ -142,47 +143,43 @@ def test_rack_plate_geometry_and_eia_holes():
     for x in (left, right):
         for z in zs:
             assert (x, z) in holes
-    # 2.81 mm of plate between the square hole edge and the opening edge
-    assert (79.8 - (left + 4.75)) == pytest.approx(2.8124, abs=1e-4)
-    # 16 mounting holes on the rear end-frame slot centres
+    # 2.39 mm of strip inboard of the square hole (and 67.49 mm outboard)
+    assert (79.375 - (left + 4.75)) == pytest.approx(2.3874, abs=1e-4)
+    # 12 mounting holes: 6 per strip on the rear end-frame slot centres
     bolts = s.rack_plate_bolt_holes_xz_mm
-    assert len(bolts) == 16
+    assert len(bolts) == 12
     bxs = [round(x, 4) for x, _z in bolts]
     bzs = [round(z, 4) for _x, z in bolts]
-    # 4 holes per rear corner vertical at X 19.05 / 590.55, Z 110 / 265 / 420 / 575
     for x in (19.05, 590.55):
-        assert bxs.count(x) == 4
-    for z in (110.0, 265.0, 420.0, 575.0):
-        assert bzs.count(z) == 2
-    # 4 holes per horizontal at Z 19.05 / 666.75, X 96.35 / 236.35 / 373.25 / 513.25
-    for x in (96.35, 236.35, 373.25, 513.25):
-        assert bxs.count(x) == 2
-    assert bzs.count(19.05) == 4 and bzs.count(666.75) == 4
+        assert bxs.count(x) == 6
+    for z in (19.05, 150.0, 300.0, 450.0, 600.0, 666.75):
+        assert bzs.count(z) == 2  # left + right strip
+    assert s.rack_plate_bolt_z_per_strip_mm == pytest.approx((19.05, 150.0, 300.0, 450.0, 600.0, 666.75))
     # rack depth: plate mounting face (-3.175) to PC inner face (837.76) = 840.935 (33.11")
     assert s.rack_depth_mm == pytest.approx(840.935)
     assert s.rack_frame_depth_mm == pytest.approx(761.56)  # frame bay behind the plate = 30.0"
 
-    # actual solid
-    plate = build_rack_plate(s)
-    assert len(plate.solids()) == 1
-    bb = plate.bounding_box()
-    assert (bb.min.X, bb.max.X) == pytest.approx((0.0, 609.6), abs=TOL)
-    assert (bb.min.Y, bb.max.Y) == pytest.approx((-3.175, 0.0), abs=TOL)
-    assert (bb.min.Z, bb.max.Z) == pytest.approx((0.0, 685.8), abs=TOL)
-    # volume: outer rounded plate - rounded opening - 72 rounded-square holes - 16 round bolt holes
-    corner_gain = (4.0 - math.pi) * 6.0**2
-    net_area = (
-        (609.6 * 685.8 - corner_gain)
-        - (450.0 * 533.4 - corner_gain)
-        - 72 * (9.5 * 9.5 - (4.0 - math.pi) * 1.2**2)
-        - 16 * math.pi * 3.3**2
-    )
-    expected = net_area * 3.175
-    assert shape_metrics(plate)["volume_mm3"] == pytest.approx(expected, rel=1e-3)
-    assert rack_plate_key(s) == "rack-plate-rear-609.6x685.8x3.175"
+    # actual solids: left strip X 0..79.375, right strip X 530.225..609.6
+    left_plate = build_rack_plate(s)
+    right_plate = build_rack_plate(s, right=True)
+    for body, (x0, x1) in ((left_plate, (0.0, 79.375)), (right_plate, (530.225, 609.6))):
+        assert len(body.solids()) == 1
+        bb = body.bounding_box()
+        assert (bb.min.X, bb.max.X) == pytest.approx((x0, x1), abs=TOL)
+        assert (bb.min.Y, bb.max.Y) == pytest.approx((-3.175, 0.0), abs=TOL)
+        assert (bb.min.Z, bb.max.Z) == pytest.approx((0.0, 685.8), abs=TOL)
+        # volume per strip: rounded rectangle - 36 square holes - 6 round bolt holes
+        corner_gain = (4.0 - math.pi) * 6.0**2
+        net_area = (
+            (79.375 * 685.8 - corner_gain)
+            - 36 * (9.5 * 9.5 - (4.0 - math.pi) * 1.2**2)
+            - 6 * math.pi * 3.3**2
+        )
+        assert shape_metrics(body)["volume_mm3"] == pytest.approx(net_area * 3.175, rel=1e-3)
+    assert rack_plate_key(s) == "rack-plate-strip-79.375x685.8x3.175"
     inst = rack_plate_instances(s)
-    assert [i.name for i in inst] == ["rack-plate-rear"]
-    assert inst[0].group == "rack_plate" and inst[0].part_key == rack_plate_key(s)
+    assert [i.name for i in inst] == ["rack-plate-left", "rack-plate-right"]
+    assert all(i.group == "rack_plate" and i.part_key == rack_plate_key(s) for i in inst)
 
 
 def test_shelf_rail_geometry_and_bolting():
@@ -213,9 +210,9 @@ def test_shelf_rail_geometry_and_bolting():
     expected = (50.8**2 - (50.8 - 3.175) ** 2) * 1381.76
     assert shape_metrics(left)["volume_mm3"] == pytest.approx(expected, rel=1e-4)
     assert len(left.solids()) == 1
-    # bearing under a 450 mm-wide chassis: 9.1 mm each side
-    assert 88.9 - 79.8 == pytest.approx(9.1)
-    assert 529.8 - 520.7 == pytest.approx(9.1)
+    # bearing under a chassis filling the opening between the rack plate strips: 9.525 mm each side
+    assert 88.9 - 79.375 == pytest.approx(9.525)
+    assert 530.225 - 520.7 == pytest.approx(9.525)
     assert shelf_rail_key(s) == "shelf-rail-angle-2x2x1-8-1381.76"
     inst = shelf_rail_instances(s)
     assert [i.name for i in inst] == ["shelf-rail-left", "shelf-rail-right"]
@@ -421,14 +418,14 @@ def test_torrent_instances_orientation_and_glass_up(world_instances):
     groups = Counter(i.group for i in world_instances)
     assert groups == {
         "sidecar_frame": 14,
-        "rack_plate": 1,
+        "rack_plate": 2,
         "shelf_rails": 2,
         "sidecar_plexi": 3,
         "slide_rails": 2,
         "torrent_body": 21,
         "torrent_glass": 2,
     }
-    assert len(world_instances) == 45
+    assert len(world_instances) == 46
     # the four feet are removed
     assert not any(i.part_key == "foot" for i in world_instances)
     assert not any("foot" in i.name for i in world_instances)

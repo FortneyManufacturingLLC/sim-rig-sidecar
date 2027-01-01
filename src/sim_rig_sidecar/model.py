@@ -69,8 +69,8 @@ def part_display_name(part_key: str) -> str:
     if part_key.startswith(RACK_PLATE_PREFIX):
         dims = part_key[len(RACK_PLATE_PREFIX) + 1 :]
         return (
-            "Laser-cut rear rack plate, 1/8 in aluminium, "
-            f"{dims.replace('x', ' x ')} mm, 12U EIA square holes + 450 x 533.4 mm opening"
+            "Laser-cut rear rack plate strip, 1/8 in aluminium, "
+            f"{dims.replace('x', ' x ')} mm, 36 EIA square cage-nut holes"
         )
     for prefix, name in _PLEXI_NAMES.items():
         if part_key.startswith(prefix):

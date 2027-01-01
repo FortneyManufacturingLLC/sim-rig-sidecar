@@ -9,7 +9,7 @@
     ],
     "kicker": "FORTNEYMFG / SIM-RIG SIDECAR",
     "heading_html": "Sim-Rig <span>Sidecar</span>",
-    "lead_html": "Working concept (v0.5) for a <strong>24 in wide 15-series 1530 sidecar</strong> that parks to the left of the Fortney sim rig: raw-silver aluminium extrusion, 3 mm clear plexiglass panels, a <strong>flat 1/8 in laser-cut rear rack plate</strong> bolted onto the rear end frame with a 450 x 533.4 mm equipment opening and 72 square EIA cage-nut holes, dirt-cheap <strong>2 x 2 x 1/8 in aluminium angle server shelf rails</strong> bolted rear + mid + front, and the <strong>Fractal Design Torrent TG inside at the very top with its feet removed</strong> &mdash; 514 mm across, 9.7 mm each side of the 533.4 mm opening, top face 1.5 in below the top of the frame, glass panel up, controls facing the rig, PC rear flush with the front face. Front and back end frames show a 1.5 in bezel; the four 48.4 in beams butt between them and double as the rack's top and bottom rails &mdash; the whole 1530 frame is <strong>14 cuts: 4 x 48.4 in, 8 x 24.0 in, 2 x 21.0 in mid uprights</strong>. The sidecar stands on the same floor as the rig's <strong>RS ULTIMATE Gen 2 motion platform</strong> (220 mm below the rig base frame) and clears the rig's swept envelope over its full actuator-feasible 6-DOF motion range by 10 mm. <strong>Concept only, not for fabrication.</strong>",
+    "lead_html": "Working concept (v0.5) for a <strong>24 in wide 15-series 1530 sidecar</strong> that parks to the left of the Fortney sim rig: raw-silver aluminium extrusion, 3 mm clear plexiglass panels, a <strong>two narrow 1/8 in laser-cut rear rack plate strips</strong> (3-1/8 x 27 in) bolted onto the rear end frame, leaving a 450.85 mm opening with 36 square EIA cage-nut holes each, dirt-cheap <strong>2 x 2 x 1/8 in aluminium angle server shelf rails</strong> bolted rear + mid + front, and the <strong>Fractal Design Torrent TG inside at the very top with its feet removed</strong> &mdash; 514 mm across, 9.7 mm each side of the 533.4 mm opening, top face 1.5 in below the top of the frame, glass panel up, controls facing the rig, PC rear flush with the front face. Front and back end frames show a 1.5 in bezel; the four 48.4 in beams butt between them and double as the rack's top and bottom rails &mdash; the whole 1530 frame is <strong>14 cuts: 4 x 48.4 in, 8 x 24.0 in, 2 x 21.0 in mid uprights</strong>. The sidecar stands on the same floor as the rig's <strong>RS ULTIMATE Gen 2 motion platform</strong> (220 mm below the rig base frame) and clears the rig's swept envelope over its full actuator-feasible 6-DOF motion range by 10 mm. <strong>Concept only, not for fabrication.</strong>",
     "specs": [
       {
         "label": "Frame",
@@ -25,7 +25,7 @@
       },
       {
         "label": "Rear rack",
-        "value": "12U &middot; 19 in EIA &middot; laser-cut plate &middot; 450 x 533.4 mm opening"
+        "value": "12U &middot; 19 in EIA &middot; 2 laser-cut plate strips &middot; 450.85 mm opening"
       },
       {
         "label": "Shelves",
@@ -47,7 +47,7 @@
       "Try the view presets"
     ],
     "mark_html": "FortneyMFG <span class=\"sep\">/</span> Sim-Rig Sidecar",
-    "note_html": "<strong>Working concept &mdash; not for fabrication.</strong> Sidecar parks to the left of the full Fortney sim rig (reference: <code>sim-rig</code> @ b6874ac: 85 rig bodies + RS ULTIMATE Gen 2 bottom assembly and 4 vertical actuators + 3 LG 27GP83B-B monitors; motion kinematics mirroring <code>rs-ultimate</code> @ b7fad8a; Torrent TG: <code>fractal-torrent</code> @ 39f40fe, modelled with its four feet removed). The 1530 profile is a simplified section; plexiglass panels are 3 mm clear acrylic; the 1/8 in laser-cut rack plate and the 2 x 2 x 1/8 in angle PC slide / server shelf rails are simplified fabrications (one provisional shelf pair shown at U1); no rack gear is modelled yet. The rig reference is viewer-only, not part of the sidecar BOM or STEP. See <code>docs/SIDECAR_DESIGN.md</code> for dimensions, cut list, motion clearance and open questions.",
+    "note_html": "<strong>Working concept &mdash; not for fabrication.</strong> Sidecar parks to the left of the full Fortney sim rig (reference: <code>sim-rig</code> @ b6874ac: 85 rig bodies + RS ULTIMATE Gen 2 bottom assembly and 4 vertical actuators + 3 LG 27GP83B-B monitors; motion kinematics mirroring <code>rs-ultimate</code> @ b7fad8a; Torrent TG: <code>fractal-torrent</code> @ 39f40fe, modelled with its four feet removed). The 1530 profile is a simplified section; plexiglass panels are 3 mm clear acrylic; the 1/8 in laser-cut rack plate strips and the 2 x 2 x 1/8 in angle PC slide / server shelf rails are simplified fabrications (one provisional shelf pair shown at U1); no rack gear is modelled yet. The rig reference is viewer-only, not part of the sidecar BOM or STEP. See <code>docs/SIDECAR_DESIGN.md</code> for dimensions, cut list, motion clearance and open questions.",
     "count_noun": "bodies visible",
     "stage_badge": "Sim-Rig-Sidecar / 24 in 1530 + rack plate + angle shelves + Torrent TG / concept v0.5"
   },
@@ -69,7 +69,7 @@
     {
       "id": "show_rack_plate",
       "type": "checkbox",
-      "label": "Flat laser-cut rear rack plate, 1/8 in aluminium: 12U EIA square holes + 450 x 533.4 mm opening",
+      "label": "2 laser-cut rear rack plate strips, 3-1/8 x 27 in x 1/8 in aluminium: 36 EIA square holes each",
       "section": "Sidecar",
       "default": true
     },

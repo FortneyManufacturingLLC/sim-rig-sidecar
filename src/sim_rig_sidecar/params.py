@@ -24,19 +24,21 @@ setup.
   face Z 76.2) and top long beams (underside Z 609.6) - exactly 12U tall.
   Their inner faces (X 38.1 / 571.5) are the mid bolt station for the
   server shelf rails and the PC slide rails.
-* **Rear laser-cut rack plate** (replaces the v0.4 angle rack rails): a flat
-  1/8" (3.175 mm) aluminium plate, 609.6 x 685.8 mm (the full rear face),
-  bolted onto the back face of the rear end frame - the two rear corner
-  verticals and the bottom/top horizontals - so it sits at local Y -3.175..0.
-  It has a **450.0 x 533.4 mm (17.72" x 21.0") equipment opening** for the
-  server chassis and **72 square cage-nut holes** (36 per side, 3 per U per
-  column; 9.5 mm, 1.2 mm corner radius) on the EIA pattern at the 465.1248 mm hole columns
-  (local X 72.2376 / 537.3624, Z 76.2..609.6 = 12U), plus 16 mounting holes
-  (O6.6) on the rear end-frame members' T-slot centres: 2 x 4 into the
-  verticals (X 19.05 / 590.55) and 2 x 4 into the horizontals (Z 19.05 /
-  666.75).  Rack depth from the plate's mounting face (Y -3.175) to the PC
-  inner face (Y 837.76) is **840.94 mm (33.11")**; the frame bay behind the
-  plate is 761.56 mm (30.0") deep.
+* **Rear laser-cut rack plates = two narrow left/right strips** (replaces
+  the v0.4 angle rack rails): each a flat 1/8" (3.175 mm) aluminium strip
+  **3-1/8" (79.375 mm) wide x 27.0" (685.8 mm) tall** (full frame height),
+  bolted onto the back face of the rear end frame at local Y -3.175..0 - the
+  left strip at X 0..79.375, the right at X 530.225..609.6.  No material
+  across the top or bottom between them: the **clear opening between the
+  strips is 450.85 mm (17.75")**, full height.  Each strip carries its EIA
+  hole column: **36 square cage-nut holes** (9.5 mm, 1.2 mm corner radius,
+  3 per U per column -> 72 total) at local X 72.2376 / 537.3624,
+  Z 76.2..609.6 = 12U, plus **6 mounting holes** (O6.6) on the slot centres
+  of the members behind it: 4 into the rear corner upright (X 19.05 / 590.55,
+  Z 150 / 300 / 450 / 600) and 1 each into the bottom and top horizontals
+  (Z 19.05 / 666.75).  Rack depth from the strip mounting face (Y -3.175) to
+  the PC inner face (Y 837.76) is **840.94 mm (33.11")**; the frame bay
+  behind the strips is 761.56 mm (30.0") deep.
 * **Dirt-cheap angle-stock server shelf rails**: two 2" x 2" x 1/8"
   aluminium angle rails (same stock as the PC slide rails) run front-to-back
   and bolt to the **rear, mid and front** uprights (76.2 mm overlap at each).
@@ -81,16 +83,14 @@ EIA_HOLE_COLUMNS_MM = 18.312 * IN  # 465.1248 hole-column spacing
 #: The 3-hole repeating pattern inside one U: 5/8", 5/8", 1/2" (from U bottom).
 EIA_HOLE_OFFSETS_MM = (0.25 * IN, 0.875 * IN, 1.5 * IN)  # 6.35, 22.225, 38.1
 #: Standard clear opening between the left/right 19-inch mounting rails; the
-#: rack plate's equipment cutout is this wide.
+#: gap between the two rear rack plate strips must be at least this wide.
 RACK_CLEAR_OPENING_MM = 450.0  # 17.72"
 
-#: Z rows of the rear rack plate's mounting holes into the rear end frame:
-#: four per upright, on the upright slot centre line X = 19.05 / width - 19.05.
-RACK_PLATE_BOLT_Z_MM = (110.0, 265.0, 420.0, 575.0)
-#: X offsets from the frame centre of the plate's mounting holes into the
-#: bottom/top horizontals (their rear-face slot runs along X at Z 19.05 / 666.75).
-RACK_PLATE_BOLT_X_OFFSETS_MM = (-208.45, -68.45, 68.45, 208.45)
-
+#: Z rows of the rear rack plate strips' mounting holes into the rear corner
+#: uprights (4 per upright, on the slot centre line X = 19.05 / width - 19.05);
+#: each strip also gets one hole at Z 19.05 (bottom horizontal) and
+#: Z height - 19.05 (top horizontal) -> 6 mounting holes per strip.
+RACK_PLATE_BOLT_Z_MM = (150.0, 300.0, 450.0, 600.0)
 # ---------------------------------------------------------------------------
 # Reference geometry measured from sim-rig @ b6874ac0ded6b571b43298ddff0aa73ee215d67a
 # (the live "Fortney Sim Rig" model with the RS ULTIMATE Gen 2 motion setup).
@@ -157,9 +157,13 @@ class SidecarSpec:
     # --- rear server rack: 12U between the existing beams --------------------
     rack_units: int = 12  # 12U between the bottom and top long beams
     rack_hole_columns_mm: float = EIA_HOLE_COLUMNS_MM  # 465.1248
-    rack_clear_opening_mm: float = RACK_CLEAR_OPENING_MM  # 450.0 plate cutout width
+    rack_clear_opening_mm: float = RACK_CLEAR_OPENING_MM  # 450.0 minimum clear opening
 
-    # --- rear laser-cut rack plate (1/8" aluminium) -------------------------
+    # --- rear laser-cut rack plate strips (two narrow 1/8" aluminium strips) -
+    #: Each strip is a few inches wide: X 0..strip width (left) and mirrored
+    #: (right), full frame height, bolted onto the rear end frame, carrying
+    #: its EIA hole column.  3-1/8" wide leaves 450.85 mm clear between them.
+    rack_plate_width_mm: float = 3.125 * IN  # 79.375 strip width
     rack_plate_mm: float = 0.125 * IN  # 3.175 plate thickness
     rack_hole_mm: float = 9.5  # 0.375" square cage-nut holes
     rack_hole_corner_mm: float = 1.2
@@ -223,12 +227,13 @@ class SidecarSpec:
             raise ValueError("slide rail angle section is invalid")
         if self.slide_rail_len_mm <= 0.0:
             raise ValueError("slide rail length must be positive")
-        if self.rack_plate_mm <= 0.0:
-            raise ValueError("rack plate thickness must be positive")
-        if self.rack_clear_opening_mm >= self.rack_hole_columns_mm or self.rack_clear_opening_mm <= 0.0:
-            raise ValueError("rack plate opening must be narrower than the EIA hole columns")
-        if self.rack_hole_columns_mm / 2.0 - self.rack_hole_mm / 2.0 <= self.rack_clear_opening_mm / 2.0:
-            raise ValueError("rack square holes do not fit between the plate opening and the hole column")
+        if self.rack_plate_mm <= 0.0 or self.rack_plate_width_mm <= 0.0:
+            raise ValueError("rack plate thickness / strip width must be positive")
+        if 2.0 * self.rack_plate_width_mm >= self.width_mm:
+            raise ValueError("rack plate strips do not fit inside the frame width")
+        hole_col = self.width_mm / 2.0 - self.rack_hole_columns_mm / 2.0
+        if hole_col + self.rack_hole_mm / 2.0 + 1.5 > self.rack_plate_width_mm:
+            raise ValueError("rack square holes do not fit inside the plate strip")
         if self.shelf_rail_thickness_mm <= 0.0 or self.shelf_rail_size_mm <= self.shelf_rail_thickness_mm:
             raise ValueError("shelf rail angle section is invalid")
         if self.shelf_rail_top_z_mm <= self.shelf_rail_size_mm:
@@ -302,41 +307,45 @@ class SidecarSpec:
             for offset in EIA_HOLE_OFFSETS_MM
         ]
 
-    # ---- rear laser-cut rack plate ------------------------------------------
+    # ---- rear laser-cut rack plate strips ------------------------------------
     @property
-    def rack_plate_outer_mm(self) -> tuple[float, float]:
-        """Plate outer size (X, Z): the full rear face of the frame."""
-        return (self.width_mm, self.height_mm)  # 609.6 x 685.8
+    def rack_plate_strip_mm(self) -> tuple[float, float]:
+        """Size of each strip (X width, Z height): a few inches wide, full frame height."""
+        return (self.rack_plate_width_mm, self.height_mm)  # 79.375 x 685.8
 
     @property
     def rack_plate_opening_x_mm(self) -> tuple[float, float]:
-        """X extents of the plate's equipment cutout (450.0 mm wide, centred)."""
-        half = self.rack_clear_opening_mm / 2.0
-        return (self.width_mm / 2.0 - half, self.width_mm / 2.0 + half)  # 79.8, 529.8
+        """X extents of the gap between the two strips (450.85 mm on the 24" frame)."""
+        return (self.rack_plate_width_mm, self.width_mm - self.rack_plate_width_mm)  # 79.375, 530.225
 
     @property
-    def rack_plate_opening_z_mm(self) -> tuple[float, float]:
-        """Z extents of the plate's equipment cutout (12U, Z 76.2..609.6)."""
-        return (self.rack_z0_mm, self.rack_z1_mm)
+    def rack_opening_width_mm(self) -> float:
+        """Clear opening between the left and right rack plate strips."""
+        return self.width_mm - 2.0 * self.rack_plate_width_mm  # 450.85 (17.75")
 
     @property
     def rack_plate_y_mm(self) -> tuple[float, float]:
-        """Y extents of the plate: bolted onto the back face of the rear end frame."""
+        """Y extents of the strips: bolted onto the back face of the rear end frame."""
         return (-self.rack_plate_mm, 0.0)  # -3.175..0.0
 
     @property
+    def rack_plate_bolt_z_per_strip_mm(self) -> tuple[float, ...]:
+        """Z rows of the 6 mounting holes in each strip: 1 horizontal + 4 upright + 1 horizontal."""
+        return (
+            self.rail_short_mm / 2.0,  # bottom horizontal, its slot centre Z 19.05
+            *RACK_PLATE_BOLT_Z_MM,  # four into the rear corner upright
+            self.height_mm - self.rail_short_mm / 2.0,  # top horizontal, Z 666.75
+        )
+
+    @property
     def rack_plate_bolt_holes_xz_mm(self) -> list[tuple[float, float]]:
-        """(X, Z) of the 16 plate mounting holes into the rear end frame."""
-        holes: list[tuple[float, float]] = []
-        # four per rear corner vertical, on the 38.1 mm face slot centre (X 19.05)
-        for x in (self.rail_short_mm / 2.0, self.width_mm - self.rail_short_mm / 2.0):
-            for z in RACK_PLATE_BOLT_Z_MM:
-                holes.append((x, z))
-        # four per horizontal (bottom/top), on the 38.1 mm face slot centre (Z 19.05)
-        for z in (self.rail_short_mm / 2.0, self.height_mm - self.rail_short_mm / 2.0):
-            for dx in RACK_PLATE_BOLT_X_OFFSETS_MM:
-                holes.append((self.width_mm / 2.0 + dx, z))
-        return holes
+        """(X, Z) of the 12 strip mounting holes: 6 per strip into the rear end frame."""
+        zs = self.rack_plate_bolt_z_per_strip_mm
+        return [
+            (x, z)
+            for x in (self.rail_short_mm / 2.0, self.width_mm - self.rail_short_mm / 2.0)
+            for z in zs
+        ]
 
     # ---- rack bay / depth ----------------------------------------------------
     @property

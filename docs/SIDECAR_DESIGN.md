@@ -25,7 +25,7 @@ Z 0 = floor (world Z -220).
 | "make the left/right's 24 inch ... standard 24 inch piece of stock for the table top ... cut list is easier" | Frame width 23.5" -> **24.0" (609.6 mm)**; end-frame horizontals 609.6 mm, same as the 24.0" corner verticals -> **8 x 24.0"** pieces; with the 4 x 48.4" beams that is two lengths until the mid uprights add a third (21.0").  A standard 24" wide board now sits on the frame as a table top. Clear opening between the uprights 520.7 -> **533.4 mm (21.0")**; PC (footless, 514 mm) clearance 3.35 -> **9.7 mm** each side |
 | "one more set of uprights 21 tall each that sit half way across for all our server/pc rails to bolt to" | **Two 21.0" (533.4 mm) mid uprights** at Y centred on 690.88 (Y 652.78..728.98), X 0..38.1 and 571.5..609.6, butted between the bottom long beams (top Z 76.2) and top long beams (underside Z 609.6) - exactly 12U tall.  Inner faces X 38.1 / 571.5 are the mid bolt station: shelf rails and PC slide rails bolt there with 76.2 mm overlap.  **PC slide rails lengthened 544 -> 728.98 mm (28.7")** to run from the mid uprights' rear face to the front face |
 | "get rid of your current server angle things" | The four vertical 2" x 2" x 1/8" angle rack rails of v0.4 are removed |
-| "on the rear I want flat laser cut plate, that bolts onto the rear uprights (and the bottom/top left right members) and then has the square holes in it" | **Flat 1/8" aluminium laser-cut rear rack plate**, 609.6 x 685.8 mm, bolted onto the back face of the rear end frame (two rear corner verticals + bottom/top horizontals, 16 x O6.6 holes on their slot centres).  It has a **450.0 x 533.4 mm equipment opening** (chassis passes through) and **72 square 9.5 mm cage-nut holes** (36 per side, 3 per U per column) at the EIA hole columns (local X 72.2376 / 537.3624) |
+| "on the rear I want flat laser cut plate ... only be left and right ... a few inches wide" | **Two narrow 1/8" aluminium laser-cut rear rack plate strips**, each **3-1/8" (79.375 mm) wide x 27.0" (685.8 mm) tall** (full frame height), bolted onto the back face of the rear end frame: left strip X 0..79.375, right strip X 530.225..609.6.  Nothing spans the top or bottom between them: **clear opening 450.85 mm (17.75") full height**.  Each strip carries **36 square 9.5 mm cage-nut holes** (3 per U per column, 72 total) at the EIA hole columns (local X 72.2376 / 537.3624) and **6 x O6.6 mounting holes** (4 into the rear corner upright, 1 each into the bottom/top horizontals) |
 | "front/back is where we will put angle stock to serve as dirt cheap server rails ... basically shelfs" | **Provisional angle-stock shelf rails**: two 2" x 2" x 1/8" aluminium angles (same stock as the PC slides), 54.4" long, running front-to-back at X 38.1..88.9 / 520.7..571.5 and bolted to the **rear end-frame verticals, the mid uprights and the front end-frame verticals** (76.2 mm overlap each).  One pair is modelled as a placeholder shelf with its top face at the bottom of U1 (Z 120.65) |
 
 ## Overall dimensions
@@ -110,26 +110,26 @@ FRONT / BACK VIEW (looking along Y)            SIDE VIEW (X = 0 plane, Y to the 
 
 ## Rear rack (12U, 19-inch, laser-cut plate + angle shelves)
 
-### Laser-cut rear rack plate
+### Laser-cut rear rack plate strips (left + right only)
 
 | Item | Value |
 |---|---|
-| Part | `rack-plate-rear-609.6x685.8x3.175`, 1/8" (3.175 mm) aluminium, raw silver |
-| Outer size | **609.6 x 685.8 mm** (the full rear face of the frame); 6 mm outer corner radius |
-| Position | Bolted onto the back face of the rear end frame: local Y **-3.175..0**; the rear face at Y -3.175 is the rack's mounting face (server ears bolt against it) |
-| Mounting holes (16 x O6.6) | 4 per rear corner vertical at **X 19.05 / 590.55**, Z 110 / 265 / 420 / 575 mm; 4 per bottom/top horizontal at **Z 19.05 / 666.75**, X 96.35 / 236.35 / 373.25 / 513.25 mm - all on the 1530 slot centres (T-nuts in the rear faces of the members) |
-| Equipment opening | **450.0 x 533.4 mm** (17.72" x 21.0" = standard 19" clear opening x 12U), centred in X: X **79.8..529.8**, Z **76.2..609.6**; 6 mm corner radius |
-| Square cage-nut holes | **72 x 9.5 x 9.5 mm** (R1.2 corners): 2 columns (left/right) x 3 holes per U x 12U = 36 per side |
-| Hole columns | 465.1248 mm (18.312 in) apart, centred: local X **72.2376 / 537.3624**; the hole row is 7.5624 mm outboard of the opening edge, leaving 2.81 mm of plate between the 9.5 mm hole and the opening |
+| Part | `rack-plate-strip-79.375x685.8x3.175` (one part, qty 2), 1/8" (3.175 mm) aluminium, raw silver |
+| Strip size | **79.375 x 685.8 mm** each (3-1/8" wide x 27.0" tall = full frame height); 6 mm corner radius |
+| Position | Bolted onto the back face of the rear end frame: local Y **-3.175..0**; left strip **X 0..79.375**, right strip **X 530.225..609.6**.  Nothing spans across the top or bottom between them |
+| Clear opening | **450.85 mm (17.75")** between the strips, full height - the standard 19" rack opening (minimum 450.0 mm) |
+| Mounting holes (6 x O6.6 per strip) | On the 1530 slot centres of the members behind the strip, at X **19.05 / 590.55**: Z **19.05** (bottom horizontal), **150 / 300 / 450 / 600** (rear corner upright), **666.75** (top horizontal) -> 12 holes total |
+| EIA square cage-nut holes | **36 per strip** (72 total): 9.5 x 9.5 mm, R1.2 corners, 3 per U per column |
+| Hole columns | 465.1248 mm (18.312 in) apart, centred: local X **72.2376 / 537.3624**; 7.1374 mm from the strip's inboard edge to the hole centre, leaving 2.39 mm of strip inboard of the 9.5 mm hole (67.49 mm outboard) |
 | Hole Z pattern | Z = 76.2 + u x 44.45 + 6.35 / 22.225 / 38.1 mm for u = 0..11 (first hole 82.55, last 603.25), symmetric about mid-height |
-| Usable rack depth | Mounting face Y -3.175 to PC inner face Y 837.76 = **840.935 mm (33.11")**; frame bay behind the plate 761.56 mm (30.0") |
-| Back opening in the frame | 533.4 x 609.6 mm; 19" panel 482.6 mm fits with 25.4 mm each side |
-| Mass | ~1.47 kg (0.557 m2 net plate area x 3.175 mm x 2.70 g/cm3) |
+| Usable rack depth | Mounting face Y -3.175 to PC inner face Y 837.76 = **840.935 mm (33.11")**; frame bay behind the strips 761.56 mm (30.0") |
+| Back opening in the frame | 533.4 x 609.6 mm; 19" panel 482.6 mm fits with 25.4 mm each side and overlaps the strips (panel edge X 63.5..546.1) |
+| Mass | ~0.87 kg for the pair (2 x 0.051 m2 net strip area x 3.175 mm x 2.70 g/cm3) |
 
-A 19" server's ears sit against the plate's rear face at Y -3.175, holes on
-the 465.1248 mm columns; its chassis (up to 450 mm wide) passes through the
-450 mm opening into the bay.  The plate carries all 12U of holes, so no
-separate rack rails are needed.
+A 19" server's ears sit against the strips' rear face at Y -3.175, holes on
+the 465.1248 mm columns; its chassis (up to 450.85 mm wide) passes between
+the strips into the bay.  Two narrow strips keep the laser-cut bill small and
+still carry all 12U of holes, so no separate rack rails are needed.
 
 ### Angle-stock server shelf rails (provisional)
 
@@ -140,7 +140,7 @@ separate rack rails are needed.
 | X lanes | Left X **38.1..88.9** (vertical leg 38.1..41.275 against the uprights' inner faces), right X **520.7..571.5** |
 | Z (modelled pair) | Shelf top face **Z 120.65** = bottom of U1 (76.2 + 44.45) - the lowest full 2" angle shelf that clears the bottom end-frame horizontals (Z 0..38.1); flange Z 117.475..120.65, vertical leg Z 69.85..117.475 |
 | Bolting | Rear end-frame verticals (Y 0..76.2), **mid uprights** (Y 652.78..728.98) and front end-frame verticals (Y 1305.56..1381.76): 76.2 mm overlap each |
-| Capacity | 9.1 mm bearing under each bottom edge of a 450 mm-wide chassis (opening edges at X 79.8 / 529.8; flanges reach to 88.9 / 520.7) |
+| Capacity | 9.525 mm bearing under each bottom edge of a chassis filling the opening between the strips (opening edges at X 79.375 / 530.225; flanges reach to 88.9 / 520.7) |
 | Mass | ~2.33 kg for the pair (~1.17 kg each) |
 
 One provisional pair is modelled at U1; add one pair per server at its U
@@ -236,20 +236,23 @@ swept-envelope check covers the monitors in motion too.
 | Part | kg |
 |---|---:|
 | 1530 extrusions (10.861 m at 5.13 kg/m, simplified section) | 55.69 |
-| 1/8" aluminium laser-cut rear rack plate (0.557 m2 net x 3.175 mm) | 1.47 |
+| 1/8" aluminium laser-cut rear rack plate strips (2 x 3-1/8" x 27") | 0.87 |
 | Angle shelf rails (2 x 2" x 1/8" x 54.4" aluminium angle) | 2.33 |
 | Plexiglass (PMMA 1.19 g/cm3, 3 mm: 2 sides + 615.6 x 355 lower front) | 6.90 |
 | Angle PC slide rails (2 x 2" x 1/8" x 28.7" aluminium angle) | 1.23 |
-| Sidecar subtotal | 67.62 |
+| Sidecar subtotal | 67.03 |
 | Torrent TG (published with feet; feet removed ~negligible) | 11.10 |
-| **Total** | **78.72** |
+| **Total** | **78.13** |
 
 ## Open questions / next steps
 
-1. **Plate thickness / material** - modelled as 1/8" (3.175 mm) aluminium.
-   Confirm that is stiff enough for loaded rack ears and whether the
-   laser-cut shop can keep the 9.5 mm square holes with 1.2 mm corners (or
-   just cut 9.5 mm square holes sharp).
+1. **Plate strips** - modelled as two 3-1/8" x 27" x 1/8" (79.375 x 685.8 x
+   3.175 mm) aluminium strips, one per side, so only a few inches of plate
+   are cut and nothing spans the top/bottom (clear opening 450.85 mm).
+   Confirm 1/8" is stiff enough for loaded rack ears, whether the shop can
+   keep the 9.5 mm square holes with 1.2 mm corners (or just cut sharp
+   squares), and whether 3-1/8" or a round 3" (76.2 mm - would not quite
+   reach past the 9.5 mm hole at X 72.24) / 3.25" is the best stock width.
 2. **Shelf rails** - the modelled pair is a placeholder at U1 (Z 120.65).  For
    each server add a pair at its U height; the rails bolt to the uprights'
    inner faces at the rear, mid and front stations.  Confirm 2" x 2" x 1/8"

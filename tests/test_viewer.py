@@ -178,7 +178,7 @@ def test_exports_exist():
         "extrusion-1530-1229.36",
         "extrusion-1530-609.6",
         "extrusion-1530-533.4",
-        "rack-plate-rear-609.6x685.8x3.175",
+        "rack-plate-strip-79.375x685.8x3.175",
         "shelf-rail-angle-2x2x1-8-1381.76",
         "plexi-panel-side-1361.76x630x3",
         "plexi-panel-front-615.6x355x3",
@@ -206,8 +206,8 @@ def test_exports_exist():
     assert bom["extrusion-1530-533.4"]["qty"] == 2
     assert not any(k.startswith(("extrusion-1530-660.4", "extrusion-1530-596.9")) for k in bom)
     assert "foot" not in bom
-    assert bom["rack-plate-rear-609.6x685.8x3.175"]["qty"] == 1
-    assert bom["rack-plate-rear-609.6x685.8x3.175"]["group"] == "rack_plate"
+    assert bom["rack-plate-strip-79.375x685.8x3.175"]["qty"] == 2
+    assert bom["rack-plate-strip-79.375x685.8x3.175"]["group"] == "rack_plate"
     assert bom["shelf-rail-angle-2x2x1-8-1381.76"]["qty"] == 2
     assert bom["shelf-rail-angle-2x2x1-8-1381.76"]["group"] == "shelf_rails"
     assert bom["plexi-panel-side-1361.76x630x3"]["qty"] == 2
@@ -217,11 +217,11 @@ def test_exports_exist():
     assert bom["extrusion-1530-1229.36"]["name"].startswith("15-series 1530 T-slot extrusion, 1229.36 mm")
     assert bom["slide-rail-angle-2x2x1-8-728.98"]["name"].startswith("Aluminium angle slide rail")
     assert bom["shelf-rail-angle-2x2x1-8-1381.76"]["name"].startswith("Aluminium angle server shelf rail")
-    assert bom["rack-plate-rear-609.6x685.8x3.175"]["name"].startswith("Laser-cut rear rack plate, 1/8 in aluminium")
+    assert bom["rack-plate-strip-79.375x685.8x3.175"]["name"].startswith("Laser-cut rear rack plate strip, 1/8 in aluminium")
 
     metrics = json.loads((exports / "metrics.json").read_text(encoding="utf-8"))
     assert metrics["cut_list_mm"] == {"1229.36": 4, "609.6": 8, "533.4": 2}
-    assert metrics["sidecar"]["solid_count"] == 140  # 14 + 1 + 2 + 3 + 2 + 118
+    assert metrics["sidecar"]["solid_count"] == 141  # 14 + 2 strips + 2 shelf + 3 plexi + 2 slide + 118
     assert metrics["frame"]["solid_count"] == 14
     # with the 3.175 mm rear rack plate and the 3 mm front plexi: 1387.935 mm long
     assert metrics["sidecar"]["size_mm"] == pytest.approx([615.6, 1387.935, 685.8])

@@ -16,17 +16,17 @@
       "ok": true
     },
     {
-      "detail": "12U (U space 533.4 mm) between the bottom long beams (top Z 76.2) and top long beams (underside Z 609.6); EIA hole columns 465.1248 mm (18.312 in) apart at local X 72.2376 / 537.3624 on the rear plate; mounting face Y -3.175 (plate rear face) to the PC inner face Y 837.76 = 840.935 mm (33.11 in) usable depth (frame bay behind the plate 761.56 mm = 30.0 in); back opening 533.4 x 609.6 mm takes a 19 in panel (482.6 mm) with 25.4 mm each side; plate cutout 450 mm wide = standard 19 in clear opening",
+      "detail": "12U (U space 533.4 mm) between the bottom long beams (top Z 76.2) and top long beams (underside Z 609.6); EIA hole columns 465.1248 mm (18.312 in) apart at local X 72.2376 / 537.3624 on the rear plate; mounting face Y -3.175 (plate rear face) to the PC inner face Y 837.76 = 840.935 mm (33.11 in) usable depth (frame bay behind the plate 761.56 mm = 30.0 in); back opening 533.4 x 609.6 mm takes a 19 in panel (482.6 mm) with 25.4 mm each side; the two plate strips leave 450.85 mm (17.75 in) clear between them",
       "name": "rack_19inch",
       "ok": true
     },
     {
-      "detail": "flat laser-cut rear rack plate (rack-plate-rear-609.6x685.8x3.175): 3.175 mm (1/8 in) aluminium, 609.6 x 685.8 mm, bolted onto the back face of the rear end frame (Y -3.175..0) with 16 x O6.6 holes on the slot centres of the two rear corner verticals (X 19.05 / 590.55) and the bottom/top horizontals (Z 19.05 / 666.75); equipment opening 450 x 533.4 mm (X 79.8..529.8, Z 76.2..609.6) for the server chassis; 72 x 9.5 mm square cage-nut holes (R1.2 corners; 36 per side, 3 per U per column) on the EIA pattern at X 72.2376 / 537.3624, 2.81 mm of plate between the square hole and the opening",
+      "detail": "two narrow laser-cut rear rack plate strips (rack-plate-strip-79.375x685.8x3.175): 3.175 mm (1/8 in) aluminium, 79.375 x 685.8 mm each - left X 0..79.375, right X 530.225..609.6 - bolted onto the back face of the rear end frame (Y -3.175..0); 12 x O6.6 mounting holes on the slot centres (6 per strip: X 19.05 / 590.55 at Z 19.05 / 150 / 300 / 450 / 600 / 666.75 - four into the rear corner uprights and one each into the bottom/top horizontals); clear opening between the strips 450.85 mm (17.75 in), full height - nothing spans across the top or bottom; 36 x 9.5 mm square cage-nut holes per strip (72 total, 3 per U per column, R1.2 corners) on the EIA pattern at X 72.2376 / 537.3624, 2.39 mm of strip inboard of the square hole",
       "name": "rack_plate",
       "ok": true
     },
     {
-      "detail": "provisional angle-stock server shelf rails (shelf-rail-angle-2x2x1-8-1381.76): 2 x 2 x 1/8 in aluminium angle, 1381.76 mm (54.4 in) long, Y 0..1381.76, at X 38.1..88.9 and 520.7..571.5; shelf top face Z 120.65 (bottom of U1; vertical leg Z 69.85..117.475, clears the bottom end-frame horizontals at Z 0..38.1); bolted to the rear end-frame verticals, the mid uprights and the front end-frame verticals (76.2 mm overlap each); bearing 9.10 mm per side under a 450 mm-wide chassis; add one pair per server U",
+      "detail": "provisional angle-stock server shelf rails (shelf-rail-angle-2x2x1-8-1381.76): 2 x 2 x 1/8 in aluminium angle, 1381.76 mm (54.4 in) long, Y 0..1381.76, at X 38.1..88.9 and 520.7..571.5; shelf top face Z 120.65 (bottom of U1; vertical leg Z 69.85..117.475, clears the bottom end-frame horizontals at Z 0..38.1); bolted to the rear end-frame verticals, the mid uprights and the front end-frame verticals (76.2 mm overlap each); bearing 9.52 mm per side under a 450.8 mm-wide chassis (the opening between the rack plate strips); add one pair per server U",
       "name": "shelf_rails",
       "ok": true
     },
@@ -66,7 +66,7 @@
       "ok": true
     },
     {
-      "detail": "all 23 sidecar parts (frame, rack plate, shelf rails, plexi, slide rails, Torrent) have disjoint bounding boxes, touching allowed",
+      "detail": "all 24 sidecar parts (frame, rack plate, shelf rails, plexi, slide rails, Torrent) have disjoint bounding boxes, touching allowed",
       "name": "junctions_disjoint",
       "ok": true
     },
@@ -129,6 +129,15 @@
     "rack_frame_depth": [
       761.56
     ],
+    "rack_opening_width": [
+      450.85
+    ],
+    "rack_plate_strip_height": [
+      685.8
+    ],
+    "rack_plate_strip_width": [
+      79.375
+    ],
     "rack_plate_thickness": [
       3.175
     ],
@@ -188,12 +197,12 @@
   "mass_estimate_kg": {
     "extrusions_kg": 55.69,
     "plexi_kg": 6.9,
-    "rack_plate_kg": 1.47,
+    "rack_plate_kg": 0.87,
     "shelf_rails_kg": 2.33,
-    "sidecar_kg": 67.62,
+    "sidecar_kg": 67.03,
     "slide_rails_kg": 1.23,
     "torrent_kg": 11.1,
-    "total_kg": 78.72
+    "total_kg": 78.13
   },
   "ok": true,
   "rack": {
@@ -201,7 +210,7 @@
       533.4,
       609.6
     ],
-    "clear_opening_mm": 450.0,
+    "clear_opening_mm": 450.85,
     "depth_mm": 840.935,
     "depth_mm_z": [
       76.2,
@@ -216,25 +225,26 @@
     "hole_mm": 9.5,
     "one_u_mm": 44.45,
     "opening_mm": [
-      450.0,
+      450.85,
       533.4
     ],
     "panel_width_mm": 482.6,
     "plate_bolt_hole_mm": 6.6,
-    "plate_bolt_holes": 16,
+    "plate_bolt_holes": 12,
     "plate_holes": 72,
-    "plate_outer_mm": [
-      609.6,
+    "plate_strip_mm": [
+      79.375,
       685.8
     ],
+    "plate_strips": 2,
     "plate_thickness_mm": 3.175,
     "rack_y_mm": [
       -3.175,
       837.76
     ],
     "shelf_bearing_mm": [
-      9.1,
-      9.1
+      9.525,
+      9.525
     ],
     "shelf_top_z_mm": 120.65,
     "u_space_mm": 533.4,

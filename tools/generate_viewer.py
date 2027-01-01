@@ -82,7 +82,7 @@ NODE_CONTROLS: dict[str, tuple[str, str]] = {
     ),
     "rack_plate": (
         "Sidecar",
-        "Flat laser-cut rear rack plate, 1/8 in aluminium: 12U EIA square holes + 450 x 533.4 mm opening",
+        "2 laser-cut rear rack plate strips, 3-1/8 x 27 in x 1/8 in aluminium: 36 EIA square holes each",
     ),
     "shelf_rails": (
         "Sidecar",
@@ -334,8 +334,8 @@ def _manifest() -> dict:
             "lead_html": (
                 "Working concept (v0.5) for a <strong>24 in wide 15-series 1530 sidecar</strong> that parks to "
                 "the left of the Fortney sim rig: raw-silver aluminium extrusion, 3 mm clear plexiglass panels, a "
-                "<strong>flat 1/8 in laser-cut rear rack plate</strong> bolted onto the rear end frame with a "
-                "450 x 533.4 mm equipment opening and 72 square EIA cage-nut holes, dirt-cheap <strong>2 x 2 x 1/8 "
+                "<strong>two narrow 1/8 in laser-cut rear rack plate strips</strong> (3-1/8 x 27 in) bolted onto the "
+                "rear end frame, leaving a 450.85 mm opening with 36 square EIA cage-nut holes each, dirt-cheap <strong>2 x 2 x 1/8 "
                 "in aluminium angle server shelf rails</strong> bolted rear + mid + front, and the <strong>Fractal "
                 "Design Torrent TG inside at the very top with its feet removed</strong> &mdash; 514 mm across, "
                 "9.7 mm each side of the 533.4 mm opening, top face 1.5 in below the top of the frame, glass panel "
@@ -351,7 +351,7 @@ def _manifest() -> dict:
                 {"label": "Frame", "value": "24.0 &times; 54.4 &times; 27.0 in &middot; 610 &times; 1382 &times; 686 mm"},
                 {"label": "1530 cuts", "value": "14 pcs &middot; 4 x 48.4 in + 8 x 24.0 in + 2 x 21.0 in &middot; 10.86 m"},
                 {"label": "Clear opening", "value": "21.0 in &middot; 533.4 mm between the uprights"},
-                {"label": "Rear rack", "value": "12U &middot; 19 in EIA &middot; laser-cut plate &middot; 450 x 533.4 mm opening"},
+                {"label": "Rear rack", "value": "12U &middot; 19 in EIA &middot; 2 laser-cut plate strips &middot; 450.85 mm opening"},
                 {"label": "Shelves", "value": "2 x 2 x 1/8 in angle &middot; 54.4 in &middot; rear + mid + front bolts"},
                 {"label": "Torrent", "value": "inside at top, feet off &middot; 9.7 mm each side &middot; flush with front"},
                 {"label": "Rig motion", "value": "RS ULTIMATE Gen 2 6-DOF &middot; 10 mm swept clearance"},
@@ -369,7 +369,7 @@ def _manifest() -> dict:
                 "Gen 2 bottom assembly and 4 vertical actuators + 3 LG 27GP83B-B monitors; motion kinematics "
                 "mirroring <code>rs-ultimate</code> @ b7fad8a; Torrent TG: <code>fractal-torrent</code> @ 39f40fe, "
                 "modelled with its four feet removed). The 1530 profile is a simplified section; plexiglass panels "
-                "are 3 mm clear acrylic; the 1/8 in laser-cut rack plate and the 2 x 2 x 1/8 in angle PC slide / "
+                "are 3 mm clear acrylic; the 1/8 in laser-cut rack plate strips and the 2 x 2 x 1/8 in angle PC slide / "
                 "server shelf rails are simplified fabrications (one provisional shelf pair shown at U1); no rack "
                 "gear is modelled yet. The rig reference is viewer-only, not part of the sidecar BOM or STEP. See "
                 "<code>docs/SIDECAR_DESIGN.md</code> for dimensions, cut list, motion clearance and open "

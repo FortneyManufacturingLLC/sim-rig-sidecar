@@ -34,13 +34,15 @@ monitors) and holds the electronics that should not vibrate on the rig.
   mid uprights** sit half way along the length between the bottom and top
   long beams (exactly 12U) - the mid bolt station for the shelf rails and
   the PC slide rails.
-- **Rear rack: flat laser-cut plate** - a 1/8" (3.175 mm) aluminium plate,
-  609.6 x 685.8 mm, bolted onto the back face of the rear end frame (the two
-  rear uprights and the bottom/top horizontals). It has a **450.0 x 533.4 mm
-  (17.72" x 21.0") equipment opening** and **72 square cage-nut holes** (36
-  per side, 3 per U per column) at the 465.1248 mm EIA hole columns, plus 16
-  mounting holes. Rack depth from the plate's mounting face to the PC inner
-  face is **840.9 mm (33.11")**.
+- **Rear rack: two narrow laser-cut plates (left + right)** - each a 1/8"
+  (3.175 mm) aluminium strip, **3-1/8" (79.375 mm) wide x 27.0" (685.8 mm)
+  tall**, bolted onto the back face of the rear end frame (4 holes into the
+  rear corner upright + 1 each into the bottom/top horizontals). Nothing
+  spans across the top or bottom between them: the **clear opening between
+  the strips is 450.85 mm (17.75")**, full height. Each strip carries its
+  **36 square cage-nut holes** (3 per U per column, 72 total) at the
+  465.1248 mm EIA hole columns. Rack depth from the strips' mounting face to
+  the PC inner face is **840.9 mm (33.11")**.
 - **Dirt-cheap angle-stock server shelf rails** - two 2" x 2" x 1/8"
   aluminium angle rails per shelf (same stock as the PC slide rails), 54.4"
   long, bolted to the **rear, mid and front uprights** (76.2 mm overlap at
@@ -96,7 +98,7 @@ reference** (rig + RS ULTIMATE motion platform + 3 monitors), **1530 frame**,
 
 <p align="center">
   <img src="docs/images/sidecar-top-deck.png" alt="Top view: the footless Torrent TG sits inside the 24 inch 1530 frame at the top, flush with the front face; the 12U rack bay is at the rear (bottom of image)" width="460">
-  <img src="docs/images/sidecar-rear-rack.png" alt="Rear rack view: the laser-cut rear rack plate with its 450 x 533.4 mm opening and EIA square holes, plus the angle shelf rails and mid uprights" width="460">
+  <img src="docs/images/sidecar-rear-rack.png" alt="Rear rack view: the two narrow laser-cut rear rack plate strips with their EIA square holes either side of a 450.85 mm opening, plus the angle shelf rails and mid uprights" width="460">
 </p>
 
 Regenerate the viewer after geometry changes:
@@ -125,7 +127,7 @@ spec = SIDECAR                       # 24.0 x 54.4 in footprint, 27.0 in tall, 1
 cut_list(spec)                       # {1229.36: 4, 609.6: 8, 533.4: 2}
 report = check_sidecar(spec)         # 14 design-rule checks (17 with the sim-rig bodies)
 model = build_sidecar_assembly(spec) # sidecar + footless Torrent TG inside at the top (sim-rig world frame)
-estimate_mass_kg(spec)               # 55.69 + 1.47 + 2.33 + 6.90 + 1.23 + 11.1 = 78.72 kg
+estimate_mass_kg(spec)               # 55.69 + 0.87 + 2.33 + 6.90 + 1.23 + 11.1 = 78.13 kg
 ```
 
 ## Dimensions (v0.5)
@@ -165,12 +167,12 @@ Total 1530 length **10,861.04 mm (10.861 m)**. No 1530 rack members.
 |---|---|
 | Units | **12U** (1U = 44.45 mm, 533.4 mm between the bottom and top long beams, Z 76.2..609.6) |
 | Mounting columns | 465.1248 mm (18.312 in) EIA-310 spacing, centred: local X 72.2376 / 537.3624 |
-| Rear plate | **1/8" (3.175 mm) aluminium, 609.6 x 685.8 mm**, bolted onto the back face of the rear end frame (Y -3.175..0): 2 x 4 O6.6 holes into the rear corner verticals (X 19.05 / 590.55, Z 110 / 265 / 420 / 575) and 2 x 4 into the bottom/top horizontals (Z 19.05 / 666.75, X 96.35 / 236.35 / 373.25 / 513.25), all on the 1530 slot centres |
-| Plate opening | **450.0 x 533.4 mm** (17.72" x 21.0"), X 79.8..529.8, Z 76.2..609.6, 6 mm corner radius - the server chassis passes through |
-| Plate holes | **72 x 9.5 mm square cage-nut holes** (36 per side, 3 per U at Z 76.2 + u x 44.45 + 6.35 / 22.225 / 38.1 mm, 1.2 mm corner radius); 2.81 mm of plate between the square hole and the opening |
-| Usable rack depth | Y -3.175 (plate mounting face) to 837.76 (PC inner face) = **840.935 mm (33.11")**; frame bay behind the plate 761.56 mm (30.0") |
+| Rear plate strips | **2 x 1/8" (3.175 mm) aluminium, 79.375 x 685.8 mm each** (3-1/8" x 27.0"), bolted onto the back face of the rear end frame (Y -3.175..0): left strip X 0..79.375, right strip X 530.225..609.6. **6 x O6.6 mounting holes per strip** on the slot centres (X 19.05 / 590.55): 4 into the rear corner upright at Z 150 / 300 / 450 / 600 and 1 each into the bottom/top horizontals at Z 19.05 / 666.75 |
+| Clear opening | **450.85 mm (17.75") between the strips, full height** - nothing spans across the top or bottom between them; a 19" panel (482.6 mm) overlaps the strips and its ears land on the hole columns |
+| Plate holes | **36 x 9.5 mm square cage-nut holes per strip** (72 total, 3 per U per column at Z 76.2 + u x 44.45 + 6.35 / 22.225 / 38.1 mm, 1.2 mm corner radius); 2.39 mm of strip inboard of the square hole, 67.49 mm outboard |
+| Usable rack depth | Y -3.175 (strip mounting face) to 837.76 (PC inner face) = **840.935 mm (33.11")**; frame bay behind the strips 761.56 mm (30.0") |
 | Back opening in the frame | 533.4 x 609.6 mm; a 19" panel (482.6 mm) fits with 25.4 mm each side |
-| Shelf rails (provisional) | 2 x **2" x 2" x 1/8" aluminium angle**, 54.4" (1381.76 mm) long, Y 0..1381.76, at X 38.1..88.9 and 520.7..571.5; shelf top face Z **120.65** (bottom of U1; vertical leg Z 69.85..117.475, clears the bottom end-frame horizontals); bolted to the rear end-frame verticals, the mid uprights and the front end-frame verticals (76.2 mm overlap each); 9.1 mm bearing per side under a 450 mm chassis |
+| Shelf rails (provisional) | 2 x **2" x 2" x 1/8" aluminium angle**, 54.4" (1381.76 mm) long, Y 0..1381.76, at X 38.1..88.9 and 520.7..571.5; shelf top face Z **120.65** (bottom of U1; vertical leg Z 69.85..117.475, clears the bottom end-frame horizontals); bolted to the rear end-frame verticals, the mid uprights and the front end-frame verticals (76.2 mm overlap each); 9.525 mm bearing per side under a chassis filling the 450.85 mm opening |
 
 No rack gear is modelled yet. One provisional shelf pair is shown; add a pair
 per server U.
@@ -255,7 +257,7 @@ estimate and open items.
 | `src/sim_rig_sidecar/params.py` | Every dimension as data: `SidecarSpec` (`SIDECAR`), rig reference constants |
 | `src/sim_rig_sidecar/frame.py` | v0.5 1530 layout, 14-piece cut list, placed frame instances incl. mid uprights |
 | `src/sim_rig_sidecar/profiles.py` | 15-series 1530 simplified T-slot section |
-| `src/sim_rig_sidecar/rack_plate.py` | Laser-cut rear rack plate (opening, EIA square holes, mounting holes) |
+| `src/sim_rig_sidecar/rack_plate.py` | Two narrow laser-cut rear rack plate strips (EIA square holes, mounting holes) |
 | `src/sim_rig_sidecar/shelf_rails.py` | Provisional angle-stock server shelf rails |
 | `src/sim_rig_sidecar/plexi.py` | 3 mm plexiglass panels and hole patterns |
 | `src/sim_rig_sidecar/slide_rails.py` | 2" x 2" x 1/8" angle PC slide rails (28.7") |
@@ -266,7 +268,7 @@ estimate and open items.
 | `src/sim_rig_sidecar/model.py` | Placed instances, unique parts, BOM |
 | `src/sim_rig_sidecar/export.py` | Regenerates `exports/` |
 | `tools/generate_viewer.py` | Writes `models/sim-rig-sidecar.glb` and `viewer.json` |
-| `exports/` | `sidecar-frame.step` (14 extrusions), `sim-rig-sidecar.step` (140 solids), `parts/*.step` (26), `fit/sidecar-fit.json`, `bom.json`, `metrics.json`, viewer HTML |
+| `exports/` | `sidecar-frame.step` (14 extrusions), `sim-rig-sidecar.step` (141 solids), `parts/*.step` (26), `fit/sidecar-fit.json`, `bom.json`, `metrics.json`, viewer HTML |
 | `docs/` | `index.html`, `SIDECAR_DESIGN.md`, images |
 | `tests/` | 34 geometry, motion, fit and viewer regression tests |
 

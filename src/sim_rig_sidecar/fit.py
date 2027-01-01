@@ -141,12 +141,12 @@ def shelf_rail_bolt_overlap_mm(spec: SidecarSpec = SIDECAR) -> float:
 
 
 def shelf_rail_bearing_mm(spec: SidecarSpec = SIDECAR) -> tuple[float, float]:
-    """Bearing of a 450 mm-wide chassis on the left/right shelf flanges (mm)."""
+    """Bearing of a chassis filling the opening between the strips on the shelf flanges (mm)."""
     size = spec.shelf_rail_size_mm
-    ox0, _ox1 = spec.rack_plate_opening_x_mm
+    ox0, ox1 = spec.rack_plate_opening_x_mm
     left_inner = spec.rail_short_mm + size
     right_inner = spec.width_mm - spec.rail_short_mm - size
-    return (max(0.0, left_inner - ox0), max(0.0, (spec.width_mm - ox0) - right_inner))
+    return (max(0.0, left_inner - ox0), max(0.0, ox1 - right_inner))
 
 
 def _angle_section_mm2(size: float, thickness: float) -> float:
@@ -155,23 +155,18 @@ def _angle_section_mm2(size: float, thickness: float) -> float:
 
 
 def rack_plate_mass_kg(spec: SidecarSpec = SIDECAR) -> float:
-    """Planning mass of the 1/8" aluminium laser-cut rear rack plate (kg)."""
-    w, h = spec.rack_plate_outer_mm
+    """Planning mass of the two 1/8" aluminium laser-cut rear rack plate strips (kg)."""
+    w, h = spec.rack_plate_strip_mm
     t = spec.rack_plate_mm
     r = spec.rack_plate_corner_mm
     corner_loss = (4.0 - math.pi) * r * r
-    ox0, ox1 = spec.rack_plate_opening_x_mm
-    oz0, oz1 = spec.rack_plate_opening_z_mm
     hole = spec.rack_hole_mm
     hole_area = hole * hole - (4.0 - math.pi) * spec.rack_hole_corner_mm**2
     bolt_area = math.pi * (spec.rack_plate_bolt_hole_mm / 2.0) ** 2
-    area = (
-        (w * h - corner_loss)
-        - ((ox1 - ox0) * (oz1 - oz0) - corner_loss)
-        - len(rack_plate_square_holes_xz(spec)) * hole_area
-        - len(spec.rack_plate_bolt_holes_xz_mm) * bolt_area
-    )
-    return area * t / 1000.0 * ALUMINIUM_DENSITY_G_CM3 / 1000.0
+    n_holes_per_strip = len(spec.rack_hole_z_mm)  # 36 per strip
+    n_bolts_per_strip = len(spec.rack_plate_bolt_z_per_strip_mm)  # 6 per strip
+    area_per_strip = (w * h - corner_loss) - n_holes_per_strip * hole_area - n_bolts_per_strip * bolt_area
+    return 2.0 * area_per_strip * t / 1000.0 * ALUMINIUM_DENSITY_G_CM3 / 1000.0
 
 
 def shelf_rail_mass_kg(spec: SidecarSpec = SIDECAR) -> float:
@@ -211,9 +206,11 @@ def sidecar_boxes_world(
     add("mid-upright-left", 0.0, s, my0, my1, spec.rack_z0_mm, spec.rack_z1_mm)
     add("mid-upright-right", w - s, w, my0, my1, spec.rack_z0_mm, spec.rack_z1_mm)
 
-    # rear laser-cut rack plate (on the back face of the rear end frame)
+    # two narrow rear laser-cut rack plate strips (on the back face of the rear end frame)
     pt = spec.rack_plate_mm
-    add("rack-plate-rear", 0.0, w, -pt, 0.0, 0.0, h)
+    pw = spec.rack_plate_width_mm
+    add("rack-plate-left", 0.0, pw, -pt, 0.0, 0.0, h)
+    add("rack-plate-right", w - pw, w, -pt, 0.0, 0.0, h)
 
     # provisional angle-stock server shelf rails
     sy0, sy1 = spec.shelf_rail_y_mm
@@ -484,28 +481,27 @@ def check_sidecar(
         max(z for _, z in slide_rail_section_pts(spec, True)),
     )
 
-    # rear laser-cut rack plate
-    pw, ph = spec.rack_plate_outer_mm
+    # two narrow laser-cut rear rack plate strips
+    strip_w, strip_h = spec.rack_plate_strip_mm
     pt = spec.rack_plate_mm
-    ox0, ox1 = spec.rack_plate_opening_x_mm
-    oz0, oz1 = spec.rack_plate_opening_z_mm
+    opening_w = spec.rack_opening_width_mm
     sq_holes = rack_plate_square_holes_xz(spec)
     bolt_holes = spec.rack_plate_bolt_holes_xz_mm
-    hole_edge_margin = ox0 - (col_l + spec.rack_hole_mm / 2.0)  # 2.8124
+    hole_edge_margin = strip_w - (col_l + spec.rack_hole_mm / 2.0)  # 2.3874
     plate_hole_ok = (
-        len(sq_holes) == spec.rack_units * 6  # 2 columns x 3 holes x 12U
-        and len(bolt_holes) == 16
+        len(sq_holes) == spec.rack_units * 6  # 36 per strip, 72 total
+        and len(bolt_holes) == 12  # 6 per strip
         and abs(col_r - col_l - EIA_HOLE_COLUMNS_MM) < 0.01
-        and abs((ox1 - ox0) - spec.rack_clear_opening_mm) < 1e-9
-        and abs((oz1 - oz0) - spec.u_stack_mm) < 1e-9
+        and abs(opening_w - (w - 2.0 * strip_w)) < 1e-9
+        and opening_w >= RACK_CLEAR_OPENING_MM - 1e-9
         and abs(spec.rack_clear_opening_mm - RACK_CLEAR_OPENING_MM) < 0.01
         and abs(spec.rack_hole_mm - 9.5) < 1e-9
         and abs(spec.rack_hole_corner_mm - 1.2) < 1e-9
         and abs(pt - 3.175) < 0.01
+        and abs(strip_h - h) < 1e-9
         and abs(sq_holes[0][1] - (spec.rack_z0_mm + 6.35)) < 1e-9
         and abs(sq_holes[-1][1] - (spec.rack_z1_mm - 6.35)) < 1e-9
         and hole_edge_margin >= MIN_PLATE_HOLE_MARGIN_MM
-        and abs(pw - w) < 1e-9 and abs(ph - h) < 1e-9
         and spec.rack_plate_y_mm == (-pt, 0.0)
     )
 
@@ -624,20 +620,22 @@ def check_sidecar(
             f"Y {spec.rack_y1_mm:g} = {spec.rack_depth_mm:g} mm (33.11 in) usable depth (frame bay behind the "
             f"plate {spec.rack_frame_depth_mm:g} mm = 30.0 in); back opening {rack_open_w:g} x {rack_open_h:g} mm "
             f"takes a 19 in panel ({EIA_PANEL_WIDTH_MM:g} mm) with {(rack_open_w - EIA_PANEL_WIDTH_MM) / 2.0:.1f} "
-            f"mm each side; plate cutout {spec.rack_clear_opening_mm:g} mm wide = standard 19 in clear opening",
+            f"mm each side; the two plate strips leave {opening_w:g} mm (17.75 in) clear between them",
         ),
         FitCheck(
             "rack_plate",
             plate_hole_ok,
-            f"flat laser-cut rear rack plate ({rack_plate_key(spec)}): {pt:g} mm (1/8 in) aluminium, "
-            f"{pw:g} x {ph:g} mm, bolted onto the back face of the rear end frame (Y {spec.rack_plate_y_mm[0]:g}.."
-            f"{spec.rack_plate_y_mm[1]:g}) with {len(bolt_holes)} x O{spec.rack_plate_bolt_hole_mm:g} holes on the "
-            f"slot centres of the two rear corner verticals (X {s / 2.0:g} / {w - s / 2.0:g}) and the bottom/top "
-            f"horizontals (Z {s / 2.0:g} / {h - s / 2.0:g}); equipment opening {ox1 - ox0:g} x {oz1 - oz0:g} mm "
-            f"(X {ox0:g}..{ox1:g}, Z {oz0:g}..{oz1:g}) for the server chassis; {len(sq_holes)} x "
-            f"{spec.rack_hole_mm:g} mm square cage-nut holes (R{spec.rack_hole_corner_mm:g} corners; 36 per side, "
-            f"3 per U per column) on the EIA pattern at X {col_l:.4f} / {col_r:.4f}, {hole_edge_margin:.2f} mm of "
-            f"plate between the square hole and the opening",
+            f"two narrow laser-cut rear rack plate strips ({rack_plate_key(spec)}): {pt:g} mm (1/8 in) aluminium, "
+            f"{strip_w:g} x {strip_h:g} mm each - left X 0..{strip_w:g}, right X {w - strip_w:g}..{w:g} - bolted onto "
+            f"the back face of the rear end frame (Y {spec.rack_plate_y_mm[0]:g}..{spec.rack_plate_y_mm[1]:g}); "
+            f"{len(bolt_holes)} x O{spec.rack_plate_bolt_hole_mm:g} mounting holes on the slot centres "
+            f"({len(spec.rack_plate_bolt_z_per_strip_mm)} per strip: X {s / 2.0:g} / {w - s / 2.0:g} at Z "
+            f"{' / '.join(f'{z:g}' for z in spec.rack_plate_bolt_z_per_strip_mm)} - four into the rear corner "
+            f"uprights and one each into the bottom/top horizontals); clear opening between the strips "
+            f"{opening_w:g} mm (17.75 in), full height - nothing spans across the top or bottom; "
+            f"{len(sq_holes) // 2} x {spec.rack_hole_mm:g} mm square cage-nut holes per strip ({len(sq_holes)} total, "
+            f"3 per U per column, R{spec.rack_hole_corner_mm:g} corners) on the EIA pattern at X {col_l:.4f} / "
+            f"{col_r:.4f}, {hole_edge_margin:.2f} mm of strip inboard of the square hole",
         ),
         FitCheck(
             "shelf_rails",
@@ -648,7 +646,7 @@ def check_sidecar(
             f"Z {sh_tz0:g}..{sh_tz1 - spec.shelf_rail_thickness_mm:g}, clears the bottom end-frame horizontals "
             f"at Z 0..{s:g}); bolted to the rear end-frame verticals, the mid uprights and the front end-frame "
             f"verticals ({sh_overlap:.1f} mm overlap each); bearing {sh_bearing_l:.2f} mm per side under a "
-            f"450 mm-wide chassis; add one pair per server U",
+            f"{opening_w:.1f} mm-wide chassis (the opening between the rack plate strips); add one pair per server U",
         ),
         FitCheck(
             "monitor_clearance",
@@ -767,9 +765,12 @@ def check_sidecar(
         "front_side_clearance": [r(side_clearance)],
         "rack_to_pc_gap": [r(spec.rack_to_pc_gap_mm)],
         "rack_clear_opening": [r(spec.rack_clear_opening_mm)],
+        "rack_opening_width": [r(opening_w)],
         "rack_depth": [r(spec.rack_depth_mm)],
         "rack_frame_depth": [r(spec.rack_frame_depth_mm)],
         "rack_plate_thickness": [r(pt)],
+        "rack_plate_strip_width": [r(strip_w)],
+        "rack_plate_strip_height": [r(strip_h)],
         "mid_upright_centre_y": [r(spec.mid_upright_centre_y_mm)],
         "mid_upright_len": [r(spec.mid_upright_len_mm)],
         "rig_swept_left_x": [r(spec.rig_swept_left_x_mm)],
@@ -789,9 +790,10 @@ def check_sidecar(
         "hole_columns_x_mm": [r(v, 4) for v in spec.rack_hole_columns_x_mm],
         "depth_mm_z": [r(spec.rack_z0_mm), r(spec.rack_z1_mm)],
         "rack_y_mm": [r(spec.rack_y0_mm), r(spec.rack_y1_mm)],
-        "clear_opening_mm": r(spec.rack_clear_opening_mm),
-        "opening_mm": [r(ox1 - ox0), r(oz1 - oz0)],
-        "plate_outer_mm": [r(pw), r(ph)],
+        "clear_opening_mm": r(opening_w),
+        "opening_mm": [r(opening_w), r(spec.u_stack_mm)],
+        "plate_strips": 2,
+        "plate_strip_mm": [r(strip_w), r(strip_h)],
         "plate_thickness_mm": r(pt),
         "plate_holes": len(sq_holes),
         "hole_mm": r(spec.rack_hole_mm),

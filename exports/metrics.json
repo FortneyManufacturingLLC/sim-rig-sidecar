@@ -42,6 +42,15 @@
     "rack_frame_depth": [
       761.56
     ],
+    "rack_opening_width": [
+      450.85
+    ],
+    "rack_plate_strip_height": [
+      685.8
+    ],
+    "rack_plate_strip_width": [
+      79.375
+    ],
     "rack_plate_thickness": [
       3.175
     ],
@@ -120,12 +129,12 @@
   "mass_estimate_kg": {
     "extrusions_kg": 55.69,
     "plexi_kg": 6.9,
-    "rack_plate_kg": 1.47,
+    "rack_plate_kg": 0.87,
     "shelf_rails_kg": 2.33,
-    "sidecar_kg": 67.62,
+    "sidecar_kg": 67.03,
     "slide_rails_kg": 1.23,
     "torrent_kg": 11.1,
-    "total_kg": 78.72
+    "total_kg": 78.13
   },
   "parts": {
     "badge": {
@@ -508,9 +517,9 @@
       "solid_count": 1,
       "volume_mm3": 2967000.0
     },
-    "rack-plate-rear-609.6x685.8x3.175": {
+    "rack-plate-strip-79.375x685.8x3.175": {
       "max_mm": [
-        609.6,
+        79.375,
         0.0,
         685.8
       ],
@@ -520,12 +529,12 @@
         0.0
       ],
       "size_mm": [
-        609.6,
+        79.375,
         3.175,
         685.8
       ],
       "solid_count": 1,
-      "volume_mm3": 543170.3912
+      "volume_mm3": 161908.1741
     },
     "rear-fan-mount": {
       "max_mm": [
@@ -628,7 +637,7 @@
       533.4,
       609.6
     ],
-    "clear_opening_mm": 450.0,
+    "clear_opening_mm": 450.85,
     "depth_mm": 840.935,
     "depth_mm_z": [
       76.2,
@@ -643,25 +652,26 @@
     "hole_mm": 9.5,
     "one_u_mm": 44.45,
     "opening_mm": [
-      450.0,
+      450.85,
       533.4
     ],
     "panel_width_mm": 482.6,
     "plate_bolt_hole_mm": 6.6,
-    "plate_bolt_holes": 16,
+    "plate_bolt_holes": 12,
     "plate_holes": 72,
-    "plate_outer_mm": [
-      609.6,
+    "plate_strip_mm": [
+      79.375,
       685.8
     ],
+    "plate_strips": 2,
     "plate_thickness_mm": 3.175,
     "rack_y_mm": [
       -3.175,
       837.76
     ],
     "shelf_bearing_mm": [
-      9.1,
-      9.1
+      9.525,
+      9.525
     ],
     "shelf_top_z_mm": 120.65,
     "u_space_mm": 533.4,
@@ -683,8 +693,8 @@
       1387.935,
       685.8
     ],
-    "solid_count": 140,
-    "volume_mm3": 35508067.8889
+    "solid_count": 141,
+    "volume_mm3": 35288713.8459
   },
   "torrent_origin_world_mm": [
     -916.3,

@@ -121,9 +121,9 @@
   },
   {
     "group": "rack_plate",
-    "name": "Laser-cut rear rack plate, 1/8 in aluminium, 609.6 x 685.8 x 3.175 mm, 12U EIA square holes + 450 x 533.4 mm opening",
-    "part_key": "rack-plate-rear-609.6x685.8x3.175",
-    "qty": 1
+    "name": "Laser-cut rear rack plate strip, 1/8 in aluminium, 79.375 x 685.8 x 3.175 mm, 36 EIA square cage-nut holes",
+    "part_key": "rack-plate-strip-79.375x685.8x3.175",
+    "qty": 2
   },
   {
     "group": "torrent",
